@@ -78,7 +78,8 @@ def score(data, candidates):
             totals[m][str(s)] += nll
     out = {"targets": len(data), "fixed_ppl": table, "models": {}, "audit": audit(data, candidates)}
     for m, group in totals.items():
-        ppl = {s: math.exp(nll / len(data)) for s, nll in group.items()}
+        # A renamed run directory should not change even the last bit of the mean.
+        ppl = {s: math.exp(group[s] / len(data)) for s in sorted(group, key=int)}
         out["models"][m] = {
             "ppl": ppl,
             "total_nll": group,
