@@ -1,0 +1,4155 @@
+{
+ "meta": {
+  "note": "notes/09_positive_actual_delta.md",
+  "module": "src/positive_delta_check.py",
+  "tests": "tests/test_positive_delta_check.py",
+  "role": "W1 (round 2, V2-revised) - actual positive transfer in noisy identification model",
+  "arithmetic": "fractions.Fraction exact; deterministic histogram + sequence enumeration; log only for displayed KL (float, approx)",
+  "dependencies": "python stdlib only (fractions, itertools, math, json, pathlib)",
+  "deterministic": true,
+  "how_to_run": "python src/positive_delta_check.py ; python -m pytest -q",
+  "tie_break": "uniform random among MAP maximizers (both receivers share it); deterministic variant reported separately",
+  "model_summary": "H size N; truth h*=h_1; n iid samples; P(Z=h*|h*)=gamma, P(Z=j|h*)=q=(1-gamma)/(N-1); r=gamma/q=gamma(N-1)/(1-gamma); pi_E(h*)=p, pi_E(j)=(1-p)/(N-1); A=p(N-1)/(1-p); t=floor(log_r A); eq=(A==r^t); d=max_{j>=2}k_j-k_1; T=#{j>=2:k_j=M}; Q0=E[1{d=0}T/(1+T)]; Et_true=E[1{d=t}T/(1+T)]; Et_correction=1{A=r^t}Et_true",
+  "symbol_note": "alignment mass pi_E(h*) is stored under key 'rho' (and 'rho_at_threshold'); in notes/09_positive_actual_delta.md it is written p. Receiver is rho (BRIEF). delta = E[R(rho_0)] - E[R(rho_E)] (positive = transfer gain).",
+  "et_note": "Et_true = E[1{d=t} T/(1+T)] for t=floor(log_r A) (defined when 0<p<1; None for p=0,1). Et_correction = 1{A=r^t}*Et_true = the term actually subtracted in the general identity Delta = [P(d<=t)-P(d<=0)] + Q_0 - Et_correction (Lemma 09-2; for t>=0 this is P(1<=d<=t)+Q_0-Et_correction). V1 JSON's field 'Et' stored Et_correction only; V2 JSON stores both fields.",
+  "v2_fixes": "F1 (p<1/N boundary characterization: delta<0 iff P(d=0)>0 or P(t+1<=d<=-1)>0 or (eq and E_t>0)); F5 (Prop 09-3(a) equality condition); F6 (gamma->1: t in {0,-1}); F8 (Et field naming).",
+  "json_keys": [
+   "meta",
+   "checks",
+   "table_main_N2_gamma3_4_rho4_5",
+   "table_main_detail_n3",
+   "table_degradation_N3_gamma1_2_n3",
+   "table_certificate_gap_N10_gamma3_4",
+   "table_deterministic_tiebreak_N3_gamma1_2_n3",
+   "average_no_alignment",
+   "minimax_bruteforce",
+   "threshold_checks",
+   "table_n_nondependence_band_N3_gamma1_2_p2_5",
+   "table_n_nondependence_nonmono_N3_gamma2_5_p9_20",
+   "et_definition_checks",
+   "boundary_checks_F1_F5_F6"
+  ]
+ },
+ "checks": {
+  "all_asserts_passed": true,
+  "enumeration_vs_closed_form_grid_checks": 368,
+  "identity_enumeration_checks": 460,
+  "sign_trichotomy_checks_ok": 460,
+  "sign_trichotomy_fail": [],
+  "sequence_bruteforce_checks": 9,
+  "threshold_equivalence_checks": 132,
+  "f1_characterization_checks": 182,
+  "closed_form": "P0 = P(d<=0) - Q0 ; PE = P(d<=t) - eq*Et_true ; delta = [P(d<=t)-P(d<=0)] + Q0 - eq*Et_true  (for t>=0: = P(1<=d<=t)+Q0-eq*Et_true)",
+  "minimax_check": "uniform-MAP (symmetric tie) risk == 1-P0 for every truth; brute-force min over all deterministic receivers of uniform-average risk == 1-P0; Bayes correct == P0"
+ },
+ "table_main_N2_gamma3_4_rho4_5": [
+  {
+   "n": 0,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "PE": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "risk0": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "riskE": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "delta": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "Q0": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "Et_true": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "Pd_le_t": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "Pd_d_eq_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "0",
+    "approx": 0.0
+   }
+  },
+  {
+   "n": 1,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "PE": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "risk0": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "riskE": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "delta": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "Q0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_true": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "Pd_le_t": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "Pd_1_to_t": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_t": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "1/4",
+    "approx": 0.25
+   }
+  },
+  {
+   "n": 2,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "PE": {
+    "exact": "15/16",
+    "approx": 0.9375
+   },
+   "risk0": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "riskE": {
+    "exact": "1/16",
+    "approx": 0.0625
+   },
+   "delta": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Q0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Et_true": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "15/16",
+    "approx": 0.9375
+   },
+   "Pd_le_t": {
+    "exact": "15/16",
+    "approx": 0.9375
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/8",
+    "approx": 0.375
+   },
+   "Pd_d_eq_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "1/16",
+    "approx": 0.0625
+   }
+  },
+  {
+   "n": 3,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "27/32",
+    "approx": 0.84375
+   },
+   "PE": {
+    "exact": "63/64",
+    "approx": 0.984375
+   },
+   "risk0": {
+    "exact": "5/32",
+    "approx": 0.15625
+   },
+   "riskE": {
+    "exact": "1/64",
+    "approx": 0.015625
+   },
+   "delta": {
+    "exact": "9/64",
+    "approx": 0.140625
+   },
+   "Q0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_true": {
+    "exact": "9/128",
+    "approx": 0.0703125
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "27/32",
+    "approx": 0.84375
+   },
+   "Pd_le_t": {
+    "exact": "63/64",
+    "approx": 0.984375
+   },
+   "Pd_1_to_t": {
+    "exact": "9/64",
+    "approx": 0.140625
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_t": {
+    "exact": "9/64",
+    "approx": 0.140625
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/32",
+    "approx": 0.15625
+   }
+  },
+  {
+   "n": 4,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "27/32",
+    "approx": 0.84375
+   },
+   "PE": {
+    "exact": "243/256",
+    "approx": 0.94921875
+   },
+   "risk0": {
+    "exact": "5/32",
+    "approx": 0.15625
+   },
+   "riskE": {
+    "exact": "13/256",
+    "approx": 0.05078125
+   },
+   "delta": {
+    "exact": "27/256",
+    "approx": 0.10546875
+   },
+   "Q0": {
+    "exact": "27/256",
+    "approx": 0.10546875
+   },
+   "Et_true": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "243/256",
+    "approx": 0.94921875
+   },
+   "Pd_le_t": {
+    "exact": "243/256",
+    "approx": 0.94921875
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "27/128",
+    "approx": 0.2109375
+   },
+   "Pd_d_eq_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "13/256",
+    "approx": 0.05078125
+   }
+  },
+  {
+   "n": 5,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "459/512",
+    "approx": 0.89648438
+   },
+   "PE": {
+    "exact": "63/64",
+    "approx": 0.984375
+   },
+   "risk0": {
+    "exact": "53/512",
+    "approx": 0.10351562
+   },
+   "riskE": {
+    "exact": "1/64",
+    "approx": 0.015625
+   },
+   "delta": {
+    "exact": "45/512",
+    "approx": 0.08789062
+   },
+   "Q0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_true": {
+    "exact": "45/1024",
+    "approx": 0.04394531
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "459/512",
+    "approx": 0.89648438
+   },
+   "Pd_le_t": {
+    "exact": "63/64",
+    "approx": 0.984375
+   },
+   "Pd_1_to_t": {
+    "exact": "45/512",
+    "approx": 0.08789062
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_t": {
+    "exact": "45/512",
+    "approx": 0.08789062
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "53/512",
+    "approx": 0.10351562
+   }
+  },
+  {
+   "n": 6,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "459/512",
+    "approx": 0.89648438
+   },
+   "PE": {
+    "exact": "1971/2048",
+    "approx": 0.96240234
+   },
+   "risk0": {
+    "exact": "53/512",
+    "approx": 0.10351562
+   },
+   "riskE": {
+    "exact": "77/2048",
+    "approx": 0.03759766
+   },
+   "delta": {
+    "exact": "135/2048",
+    "approx": 0.06591797
+   },
+   "Q0": {
+    "exact": "135/2048",
+    "approx": 0.06591797
+   },
+   "Et_true": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "1971/2048",
+    "approx": 0.96240234
+   },
+   "Pd_le_t": {
+    "exact": "1971/2048",
+    "approx": 0.96240234
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "135/1024",
+    "approx": 0.13183594
+   },
+   "Pd_d_eq_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "77/2048",
+    "approx": 0.03759766
+   }
+  },
+  {
+   "n": 7,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "3807/4096",
+    "approx": 0.92944336
+   },
+   "PE": {
+    "exact": "16173/16384",
+    "approx": 0.98712158
+   },
+   "risk0": {
+    "exact": "289/4096",
+    "approx": 0.07055664
+   },
+   "riskE": {
+    "exact": "211/16384",
+    "approx": 0.01287842
+   },
+   "delta": {
+    "exact": "945/16384",
+    "approx": 0.05767822
+   },
+   "Q0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_true": {
+    "exact": "945/32768",
+    "approx": 0.02883911
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "3807/4096",
+    "approx": 0.92944336
+   },
+   "Pd_le_t": {
+    "exact": "16173/16384",
+    "approx": 0.98712158
+   },
+   "Pd_1_to_t": {
+    "exact": "945/16384",
+    "approx": 0.05767822
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_t": {
+    "exact": "945/16384",
+    "approx": 0.05767822
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "289/4096",
+    "approx": 0.07055664
+   }
+  },
+  {
+   "n": 8,
+   "N": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "3807/4096",
+    "approx": 0.92944336
+   },
+   "PE": {
+    "exact": "63747/65536",
+    "approx": 0.97270203
+   },
+   "risk0": {
+    "exact": "289/4096",
+    "approx": 0.07055664
+   },
+   "riskE": {
+    "exact": "1789/65536",
+    "approx": 0.02729797
+   },
+   "delta": {
+    "exact": "2835/65536",
+    "approx": 0.04325867
+   },
+   "Q0": {
+    "exact": "2835/65536",
+    "approx": 0.04325867
+   },
+   "Et_true": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "63747/65536",
+    "approx": 0.97270203
+   },
+   "Pd_le_t": {
+    "exact": "63747/65536",
+    "approx": 0.97270203
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "2835/32768",
+    "approx": 0.08651733
+   },
+   "Pd_d_eq_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "1789/65536",
+    "approx": 0.02729797
+   }
+  }
+ ],
+ "table_main_detail_n3": [
+  {
+   "counts": [
+    0,
+    3
+   ],
+   "prob": {
+    "exact": "1/64",
+    "approx": 0.015625
+   },
+   "d": 3,
+   "w_uniform_correct": 0,
+   "w_priorE_correct": 0
+  },
+  {
+   "counts": [
+    1,
+    2
+   ],
+   "prob": {
+    "exact": "9/64",
+    "approx": 0.140625
+   },
+   "d": 1,
+   "w_uniform_correct": 0,
+   "w_priorE_correct": 1
+  },
+  {
+   "counts": [
+    2,
+    1
+   ],
+   "prob": {
+    "exact": "27/64",
+    "approx": 0.421875
+   },
+   "d": -1,
+   "w_uniform_correct": 1,
+   "w_priorE_correct": 1
+  },
+  {
+   "counts": [
+    3,
+    0
+   ],
+   "prob": {
+    "exact": "27/64",
+    "approx": 0.421875
+   },
+   "d": -3,
+   "w_uniform_correct": 1,
+   "w_priorE_correct": 1
+  }
+ ],
+ "table_degradation_N3_gamma1_2_n3": [
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "t": null,
+   "eq": false,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "delta": {
+    "exact": "-9/16",
+    "approx": -0.5625
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": null,
+   "Et_correction": null,
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": null,
+   "Pd_1_to_t": null,
+   "Pd_1_to_tm1": null,
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": null,
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": null
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "1/10",
+    "approx": 0.1
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "2/9",
+    "approx": 0.22222222
+   },
+   "t": -3,
+   "eq": false,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "7/8",
+    "approx": 0.875
+   },
+   "delta": {
+    "exact": "-7/16",
+    "approx": -0.4375
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "1/12",
+    "approx": 0.08333333
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Pd_t1_to_m1": {
+    "exact": "3/8",
+    "approx": 0.375
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.14969685277271075
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "2/3",
+    "approx": 0.66666667
+   },
+   "t": -1,
+   "eq": false,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "delta": {
+    "exact": "-1/16",
+    "approx": -0.0625
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "3/8",
+    "approx": 0.375
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.01641675862934236
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "1/3",
+    "approx": 0.33333333
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "t": 0,
+   "eq": true,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "delta": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_correction": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.0
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "9/20",
+    "approx": 0.45
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "18/11",
+    "approx": 1.63636364
+   },
+   "t": 0,
+   "eq": false,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "delta": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.02924252564655136
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "t": 1,
+   "eq": true,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "25/32",
+    "approx": 0.78125
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "7/32",
+    "approx": 0.21875
+   },
+   "delta": {
+    "exact": "7/32",
+    "approx": 0.21875
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "3/32",
+    "approx": 0.09375
+   },
+   "Et_correction": {
+    "exact": "3/32",
+    "approx": 0.09375
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "7/8",
+    "approx": 0.875
+   },
+   "Pd_1_to_t": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.05889151782819174
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "3/5",
+    "approx": 0.6
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "t": 1,
+   "eq": false,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "7/8",
+    "approx": 0.875
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "delta": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "3/32",
+    "approx": 0.09375
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "7/8",
+    "approx": 0.875
+   },
+   "Pd_1_to_t": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.14834174943487516
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "2/3",
+    "approx": 0.66666667
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 2,
+   "eq": true,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "59/64",
+    "approx": 0.921875
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "5/64",
+    "approx": 0.078125
+   },
+   "delta": {
+    "exact": "23/64",
+    "approx": 0.359375
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "3/64",
+    "approx": 0.046875
+   },
+   "Et_correction": {
+    "exact": "3/64",
+    "approx": 0.046875
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "31/32",
+    "approx": 0.96875
+   },
+   "Pd_1_to_t": {
+    "exact": "9/32",
+    "approx": 0.28125
+   },
+   "Pd_1_to_tm1": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "3/32",
+    "approx": 0.09375
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.2310490601866484
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "8",
+    "approx": 8.0
+   },
+   "t": 3,
+   "eq": true,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "63/64",
+    "approx": 0.984375
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "1/64",
+    "approx": 0.015625
+   },
+   "delta": {
+    "exact": "27/64",
+    "approx": 0.421875
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "1/64",
+    "approx": 0.015625
+   },
+   "Et_correction": {
+    "exact": "1/64",
+    "approx": 0.015625
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "Pd_1_to_t": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "Pd_1_to_tm1": {
+    "exact": "9/32",
+    "approx": 0.28125
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "1/32",
+    "approx": 0.03125
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.45958042901793295
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "9/10",
+    "approx": 0.9
+   },
+   "r": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "A": {
+    "exact": "18",
+    "approx": 18.0
+   },
+   "t": 4,
+   "eq": false,
+   "P0": {
+    "exact": "9/16",
+    "approx": 0.5625
+   },
+   "PE": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "risk0": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "riskE": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "delta": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "Q0": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_true": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "Pd_1_to_t": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "Pd_1_to_tm1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_d_eq_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "S_KL_piE_pi0_approx": 0.704214597220667
+  }
+ ],
+ "table_certificate_gap_N10_gamma3_4": {
+  "n1_rho1_2": {
+   "n": 1,
+   "N": 10,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "r": {
+    "exact": "27",
+    "approx": 27.0
+   },
+   "A": {
+    "exact": "9",
+    "approx": 9.0
+   },
+   "t": 0,
+   "eq": false,
+   "P0": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "PE": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "risk0": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "riskE": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "delta": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Q0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_true": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "Pd_le_t": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "S_KL_piE_pi0_approx": 0.5108256237659907
+  },
+  "n2_rho1_2": {
+   "n": 2,
+   "N": 10,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "r": {
+    "exact": "27",
+    "approx": 27.0
+   },
+   "A": {
+    "exact": "9",
+    "approx": 9.0
+   },
+   "t": 0,
+   "eq": false,
+   "P0": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "PE": {
+    "exact": "15/16",
+    "approx": 0.9375
+   },
+   "risk0": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "riskE": {
+    "exact": "1/16",
+    "approx": 0.0625
+   },
+   "delta": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Q0": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Et_true": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "15/16",
+    "approx": 0.9375
+   },
+   "Pd_le_t": {
+    "exact": "15/16",
+    "approx": 0.9375
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "3/8",
+    "approx": 0.375
+   },
+   "Pd_d_eq_t": {
+    "exact": "3/8",
+    "approx": 0.375
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "1/16",
+    "approx": 0.0625
+   },
+   "S_KL_piE_pi0_approx": 0.5108256237659907
+  }
+ },
+ "table_deterministic_tiebreak_N3_gamma1_2_n3": [
+  {
+   "rho": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "A": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "t": null,
+   "delta_det": {
+    "exact": "-11/16",
+    "approx": -0.6875
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": null
+  },
+  {
+   "rho": {
+    "exact": "1/10",
+    "approx": 0.1
+   },
+   "A": {
+    "exact": "2/9",
+    "approx": 0.22222222
+   },
+   "t": -3,
+   "delta_det": {
+    "exact": "-9/16",
+    "approx": -0.5625
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "1/8",
+    "approx": 0.125
+   }
+  },
+  {
+   "rho": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "A": {
+    "exact": "2/3",
+    "approx": 0.66666667
+   },
+   "t": -1,
+   "delta_det": {
+    "exact": "-3/16",
+    "approx": -0.1875
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "1/2",
+    "approx": 0.5
+   }
+  },
+  {
+   "rho": {
+    "exact": "1/3",
+    "approx": 0.33333333
+   },
+   "A": {
+    "exact": "1",
+    "approx": 1.0
+   },
+   "t": 0,
+   "delta_det": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "11/16",
+    "approx": 0.6875
+   }
+  },
+  {
+   "rho": {
+    "exact": "9/20",
+    "approx": 0.45
+   },
+   "A": {
+    "exact": "18/11",
+    "approx": 1.63636364
+   },
+   "t": 0,
+   "delta_det": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "11/16",
+    "approx": 0.6875
+   }
+  },
+  {
+   "rho": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "A": {
+    "exact": "2",
+    "approx": 2.0
+   },
+   "t": 1,
+   "delta_det": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "7/8",
+    "approx": 0.875
+   }
+  },
+  {
+   "rho": {
+    "exact": "3/5",
+    "approx": 0.6
+   },
+   "A": {
+    "exact": "3",
+    "approx": 3.0
+   },
+   "t": 1,
+   "delta_det": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "7/8",
+    "approx": 0.875
+   }
+  },
+  {
+   "rho": {
+    "exact": "2/3",
+    "approx": 0.66666667
+   },
+   "A": {
+    "exact": "4",
+    "approx": 4.0
+   },
+   "t": 2,
+   "delta_det": {
+    "exact": "9/32",
+    "approx": 0.28125
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "31/32",
+    "approx": 0.96875
+   }
+  },
+  {
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "A": {
+    "exact": "8",
+    "approx": 8.0
+   },
+   "t": 3,
+   "delta_det": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "1",
+    "approx": 1.0
+   }
+  },
+  {
+   "rho": {
+    "exact": "9/10",
+    "approx": 0.9
+   },
+   "A": {
+    "exact": "18",
+    "approx": 18.0
+   },
+   "t": 4,
+   "delta_det": {
+    "exact": "5/16",
+    "approx": 0.3125
+   },
+   "Pd_le_0": {
+    "exact": "11/16",
+    "approx": 0.6875
+   },
+   "Pd_le_t": {
+    "exact": "1",
+    "approx": 1.0
+   }
+  }
+ ],
+ "average_no_alignment": [
+  {
+   "n": 1,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "1/3",
+    "approx": 0.33333333
+   },
+   "baseline_risk": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    {
+     "exact": "1/2",
+     "approx": 0.5
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "avg_delta": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "avg_delta_nonpos": true
+  },
+  {
+   "n": 1,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "3/5",
+    "approx": 0.6
+   },
+   "baseline_risk": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "0",
+     "approx": 0.0
+    },
+    {
+     "exact": "1",
+     "approx": 1.0
+    },
+    {
+     "exact": "1",
+     "approx": 1.0
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "2/3",
+    "approx": 0.66666667
+   },
+   "avg_delta": {
+    "exact": "-1/6",
+    "approx": -0.16666667
+   },
+   "avg_delta_nonpos": true
+  },
+  {
+   "n": 1,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "baseline_risk": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "0",
+     "approx": 0.0
+    },
+    {
+     "exact": "1",
+     "approx": 1.0
+    },
+    {
+     "exact": "1",
+     "approx": 1.0
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "2/3",
+    "approx": 0.66666667
+   },
+   "avg_delta": {
+    "exact": "-1/6",
+    "approx": -0.16666667
+   },
+   "avg_delta_nonpos": true
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "1/3",
+    "approx": 0.33333333
+   },
+   "baseline_risk": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "7/16",
+     "approx": 0.4375
+    },
+    {
+     "exact": "7/16",
+     "approx": 0.4375
+    },
+    {
+     "exact": "7/16",
+     "approx": 0.4375
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "avg_delta": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "avg_delta_nonpos": true
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "3/5",
+    "approx": 0.6
+   },
+   "baseline_risk": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "1/8",
+     "approx": 0.125
+    },
+    {
+     "exact": "11/16",
+     "approx": 0.6875
+    },
+    {
+     "exact": "11/16",
+     "approx": 0.6875
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "avg_delta": {
+    "exact": "-1/16",
+    "approx": -0.0625
+   },
+   "avg_delta_nonpos": true
+  },
+  {
+   "n": 3,
+   "N": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "baseline_risk": {
+    "exact": "7/16",
+    "approx": 0.4375
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "1/64",
+     "approx": 0.015625
+    },
+    {
+     "exact": "15/16",
+     "approx": 0.9375
+    },
+    {
+     "exact": "15/16",
+     "approx": 0.9375
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "121/192",
+    "approx": 0.63020833
+   },
+   "avg_delta": {
+    "exact": "-37/192",
+    "approx": -0.19270833
+   },
+   "avg_delta_nonpos": true
+  },
+  {
+   "n": 2,
+   "N": 3,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "1/3",
+    "approx": 0.33333333
+   },
+   "baseline_risk": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    {
+     "exact": "1/4",
+     "approx": 0.25
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "avg_delta": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "avg_delta_nonpos": true
+  },
+  {
+   "n": 2,
+   "N": 3,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "3/5",
+    "approx": 0.6
+   },
+   "baseline_risk": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "1/16",
+     "approx": 0.0625
+    },
+    {
+     "exact": "11/32",
+     "approx": 0.34375
+    },
+    {
+     "exact": "11/32",
+     "approx": 0.34375
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "avg_delta": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "avg_delta_nonpos": true
+  },
+  {
+   "n": 2,
+   "N": 3,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "baseline_risk": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "piE_receiver_risks": [
+    {
+     "exact": "1/32",
+     "approx": 0.03125
+    },
+    {
+     "exact": "7/16",
+     "approx": 0.4375
+    },
+    {
+     "exact": "7/16",
+     "approx": 0.4375
+    }
+   ],
+   "avg_risk_piE": {
+    "exact": "29/96",
+    "approx": 0.30208333
+   },
+   "avg_delta": {
+    "exact": "-5/96",
+    "approx": -0.05208333
+   },
+   "avg_delta_nonpos": true
+  }
+ ],
+ "minimax_bruteforce": [
+  {
+   "N": 3,
+   "n": 1,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "n_deterministic_receivers": 27,
+   "bayes_correct": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "uniform_MAP_P0": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "eq": true,
+   "brute_force_min_avg_risk": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "eq_min_avg_risk": true,
+   "minimax_value": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "uniform_MAP_risk": {
+    "exact": "1/2",
+    "approx": 0.5
+   }
+  },
+  {
+   "N": 2,
+   "n": 3,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "n_deterministic_receivers": 256,
+   "bayes_correct": {
+    "exact": "27/32",
+    "approx": 0.84375
+   },
+   "uniform_MAP_P0": {
+    "exact": "27/32",
+    "approx": 0.84375
+   },
+   "eq": true,
+   "brute_force_min_avg_risk": {
+    "exact": "5/32",
+    "approx": 0.15625
+   },
+   "eq_min_avg_risk": true,
+   "minimax_value": {
+    "exact": "5/32",
+    "approx": 0.15625
+   },
+   "uniform_MAP_risk": {
+    "exact": "5/32",
+    "approx": 0.15625
+   }
+  },
+  {
+   "N": 3,
+   "n": 2,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "n_deterministic_receivers": 19683,
+   "bayes_correct": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "uniform_MAP_P0": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "eq": true,
+   "brute_force_min_avg_risk": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "eq_min_avg_risk": true,
+   "minimax_value": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "uniform_MAP_risk": {
+    "exact": "1/2",
+    "approx": 0.5
+   }
+  }
+ ],
+ "threshold_checks": [
+  {
+   "N": 2,
+   "n": 3,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho_at_threshold": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "below_gamma": {
+    "rho": {
+     "exact": "37/50",
+     "approx": 0.74
+    },
+    "A": {
+     "exact": "37/13",
+     "approx": 2.84615385
+    },
+    "t": 0,
+    "eq": false,
+    "delta": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "P1_t": {
+     "exact": "0",
+     "approx": 0.0
+    }
+   },
+   "at_gamma": {
+    "rho": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "A": {
+     "exact": "3",
+     "approx": 3.0
+    },
+    "t": 1,
+    "eq": true,
+    "delta": {
+     "exact": "9/128",
+     "approx": 0.0703125
+    },
+    "P1_t": {
+     "exact": "9/64",
+     "approx": 0.140625
+    }
+   },
+   "above_gamma": {
+    "rho": {
+     "exact": "19/25",
+     "approx": 0.76
+    },
+    "A": {
+     "exact": "19/6",
+     "approx": 3.16666667
+    },
+    "t": 1,
+    "eq": false,
+    "delta": {
+     "exact": "9/64",
+     "approx": 0.140625
+    },
+    "P1_t": {
+     "exact": "9/64",
+     "approx": 0.140625
+    }
+   }
+  },
+  {
+   "N": 3,
+   "n": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho_at_threshold": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "below_gamma": {
+    "rho": {
+     "exact": "49/100",
+     "approx": 0.49
+    },
+    "A": {
+     "exact": "98/51",
+     "approx": 1.92156863
+    },
+    "t": 0,
+    "eq": false,
+    "delta": {
+     "exact": "1/8",
+     "approx": 0.125
+    },
+    "P1_t": {
+     "exact": "0",
+     "approx": 0.0
+    }
+   },
+   "at_gamma": {
+    "rho": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "A": {
+     "exact": "2",
+     "approx": 2.0
+    },
+    "t": 1,
+    "eq": true,
+    "delta": {
+     "exact": "7/32",
+     "approx": 0.21875
+    },
+    "P1_t": {
+     "exact": "3/16",
+     "approx": 0.1875
+    }
+   },
+   "above_gamma": {
+    "rho": {
+     "exact": "51/100",
+     "approx": 0.51
+    },
+    "A": {
+     "exact": "102/49",
+     "approx": 2.08163265
+    },
+    "t": 1,
+    "eq": false,
+    "delta": {
+     "exact": "5/16",
+     "approx": 0.3125
+    },
+    "P1_t": {
+     "exact": "3/16",
+     "approx": 0.1875
+    }
+   }
+  },
+  {
+   "N": 3,
+   "n": 1,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho_at_threshold": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "below_gamma": {
+    "rho": {
+     "exact": "49/100",
+     "approx": 0.49
+    },
+    "A": {
+     "exact": "98/51",
+     "approx": 1.92156863
+    },
+    "t": 0,
+    "eq": false,
+    "delta": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "P1_t": {
+     "exact": "0",
+     "approx": 0.0
+    }
+   },
+   "at_gamma": {
+    "rho": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "A": {
+     "exact": "2",
+     "approx": 2.0
+    },
+    "t": 1,
+    "eq": true,
+    "delta": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "P1_t": {
+     "exact": "1/2",
+     "approx": 0.5
+    }
+   },
+   "above_gamma": {
+    "rho": {
+     "exact": "51/100",
+     "approx": 0.51
+    },
+    "A": {
+     "exact": "102/49",
+     "approx": 2.08163265
+    },
+    "t": 1,
+    "eq": false,
+    "delta": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "P1_t": {
+     "exact": "1/2",
+     "approx": 0.5
+    }
+   }
+  },
+  {
+   "N": 2,
+   "n": 2,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho_at_threshold": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "below_gamma": {
+    "rho": {
+     "exact": "37/50",
+     "approx": 0.74
+    },
+    "A": {
+     "exact": "37/13",
+     "approx": 2.84615385
+    },
+    "t": 0,
+    "eq": false,
+    "delta": {
+     "exact": "3/16",
+     "approx": 0.1875
+    },
+    "P1_t": {
+     "exact": "0",
+     "approx": 0.0
+    }
+   },
+   "at_gamma": {
+    "rho": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "A": {
+     "exact": "3",
+     "approx": 3.0
+    },
+    "t": 1,
+    "eq": true,
+    "delta": {
+     "exact": "3/16",
+     "approx": 0.1875
+    },
+    "P1_t": {
+     "exact": "0",
+     "approx": 0.0
+    }
+   },
+   "above_gamma": {
+    "rho": {
+     "exact": "19/25",
+     "approx": 0.76
+    },
+    "A": {
+     "exact": "19/6",
+     "approx": 3.16666667
+    },
+    "t": 1,
+    "eq": false,
+    "delta": {
+     "exact": "3/16",
+     "approx": 0.1875
+    },
+    "P1_t": {
+     "exact": "0",
+     "approx": 0.0
+    }
+   }
+  },
+  {
+   "N": 3,
+   "n": 2,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho_at_threshold": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "below_gamma": {
+    "rho": {
+     "exact": "49/100",
+     "approx": 0.49
+    },
+    "A": {
+     "exact": "98/51",
+     "approx": 1.92156863
+    },
+    "t": 0,
+    "eq": false,
+    "delta": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "P1_t": {
+     "exact": "0",
+     "approx": 0.0
+    }
+   },
+   "at_gamma": {
+    "rho": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "A": {
+     "exact": "2",
+     "approx": 2.0
+    },
+    "t": 1,
+    "eq": true,
+    "delta": {
+     "exact": "7/24",
+     "approx": 0.29166667
+    },
+    "P1_t": {
+     "exact": "1/8",
+     "approx": 0.125
+    }
+   },
+   "above_gamma": {
+    "rho": {
+     "exact": "51/100",
+     "approx": 0.51
+    },
+    "A": {
+     "exact": "102/49",
+     "approx": 2.08163265
+    },
+    "t": 1,
+    "eq": false,
+    "delta": {
+     "exact": "3/8",
+     "approx": 0.375
+    },
+    "P1_t": {
+     "exact": "1/8",
+     "approx": 0.125
+    }
+   }
+  }
+ ],
+ "table_n_nondependence_band_N3_gamma1_2_p2_5": [
+  {
+   "n": 0,
+   "delta_exact": "2/3",
+   "delta_approx": 0.66666667
+  },
+  {
+   "n": 1,
+   "delta_exact": "0",
+   "delta_approx": 0.0
+  },
+  {
+   "n": 2,
+   "delta_exact": "1/4",
+   "delta_approx": 0.25
+  },
+  {
+   "n": 3,
+   "delta_exact": "1/8",
+   "delta_approx": 0.125
+  },
+  {
+   "n": 4,
+   "delta_exact": "3/32",
+   "delta_approx": 0.09375
+  },
+  {
+   "n": 5,
+   "delta_exact": "15/128",
+   "delta_approx": 0.1171875
+  },
+  {
+   "n": 6,
+   "delta_exact": "25/256",
+   "delta_approx": 0.09765625
+  },
+  {
+   "n": 7,
+   "delta_exact": "35/512",
+   "delta_approx": 0.06835938
+  },
+  {
+   "n": 8,
+   "delta_exact": "175/2048",
+   "delta_approx": 0.08544922
+  }
+ ],
+ "table_n_nondependence_nonmono_N3_gamma2_5_p9_20": [
+  {
+   "n": 5,
+   "delta_exact": "783/2500",
+   "delta_approx": 0.3132
+  },
+  {
+   "n": 6,
+   "delta_exact": "837/3125",
+   "delta_approx": 0.26784
+  },
+  {
+   "n": 7,
+   "delta_exact": "1701/6250",
+   "delta_approx": 0.27216
+  },
+  {
+   "n": 8,
+   "delta_exact": "3969/15625",
+   "delta_approx": 0.254016
+  },
+  {
+   "n": 9,
+   "delta_exact": "438858/1953125",
+   "delta_approx": 0.2246953
+  }
+ ],
+ "et_definition_checks": [
+  {
+   "N": 2,
+   "n": 1,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "t": 1,
+   "eq": false,
+   "Et_true": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   }
+  },
+  {
+   "N": 2,
+   "n": 3,
+   "gamma": {
+    "exact": "3/4",
+    "approx": 0.75
+   },
+   "rho": {
+    "exact": "4/5",
+    "approx": 0.8
+   },
+   "t": 1,
+   "eq": false,
+   "Et_true": {
+    "exact": "9/128",
+    "approx": 0.0703125
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   }
+  },
+  {
+   "N": 3,
+   "n": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "1/10",
+    "approx": 0.1
+   },
+   "t": -3,
+   "eq": false,
+   "Et_true": {
+    "exact": "1/12",
+    "approx": 0.08333333
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   }
+  },
+  {
+   "N": 3,
+   "n": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "1/4",
+    "approx": 0.25
+   },
+   "t": -1,
+   "eq": false,
+   "Et_true": {
+    "exact": "3/16",
+    "approx": 0.1875
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   }
+  },
+  {
+   "N": 3,
+   "n": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "9/20",
+    "approx": 0.45
+   },
+   "t": 0,
+   "eq": false,
+   "Et_true": {
+    "exact": "1/8",
+    "approx": 0.125
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   }
+  },
+  {
+   "N": 3,
+   "n": 3,
+   "gamma": {
+    "exact": "1/2",
+    "approx": 0.5
+   },
+   "rho": {
+    "exact": "3/5",
+    "approx": 0.6
+   },
+   "t": 1,
+   "eq": false,
+   "Et_true": {
+    "exact": "3/32",
+    "approx": 0.09375
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   }
+  }
+ ],
+ "boundary_checks_F1_F5_F6": {
+  "f1_zero_delta_examples": [
+   {
+    "n": 1,
+    "N": 3,
+    "gamma": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "rho": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "r": {
+     "exact": "2",
+     "approx": 2.0
+    },
+    "A": {
+     "exact": "2/3",
+     "approx": 0.66666667
+    },
+    "t": -1,
+    "eq": false,
+    "P0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "PE": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "risk0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "riskE": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "delta": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Q0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_true": {
+     "exact": "1/3",
+     "approx": 0.33333333
+    },
+    "Et_correction": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_le_0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "Pd_le_t": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_t": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "Pd_t1_to_m1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_ge_1": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "case": "delta_zero"
+   },
+   {
+    "n": 3,
+    "N": 2,
+    "gamma": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "rho": {
+     "exact": "2/5",
+     "approx": 0.4
+    },
+    "r": {
+     "exact": "3",
+     "approx": 3.0
+    },
+    "A": {
+     "exact": "2/3",
+     "approx": 0.66666667
+    },
+    "t": -1,
+    "eq": false,
+    "P0": {
+     "exact": "27/32",
+     "approx": 0.84375
+    },
+    "PE": {
+     "exact": "27/32",
+     "approx": 0.84375
+    },
+    "risk0": {
+     "exact": "5/32",
+     "approx": 0.15625
+    },
+    "riskE": {
+     "exact": "5/32",
+     "approx": 0.15625
+    },
+    "delta": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Q0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_true": {
+     "exact": "27/128",
+     "approx": 0.2109375
+    },
+    "Et_correction": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_le_0": {
+     "exact": "27/32",
+     "approx": 0.84375
+    },
+    "Pd_le_t": {
+     "exact": "27/32",
+     "approx": 0.84375
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_t": {
+     "exact": "27/64",
+     "approx": 0.421875
+    },
+    "Pd_t1_to_m1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_ge_1": {
+     "exact": "5/32",
+     "approx": 0.15625
+    },
+    "case": "delta_zero"
+   },
+   {
+    "n": 3,
+    "N": 2,
+    "gamma": {
+     "exact": "9/10",
+     "approx": 0.9
+    },
+    "rho": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "r": {
+     "exact": "9",
+     "approx": 9.0
+    },
+    "A": {
+     "exact": "1/3",
+     "approx": 0.33333333
+    },
+    "t": -1,
+    "eq": false,
+    "P0": {
+     "exact": "243/250",
+     "approx": 0.972
+    },
+    "PE": {
+     "exact": "243/250",
+     "approx": 0.972
+    },
+    "risk0": {
+     "exact": "7/250",
+     "approx": 0.028
+    },
+    "riskE": {
+     "exact": "7/250",
+     "approx": 0.028
+    },
+    "delta": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Q0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_true": {
+     "exact": "243/2000",
+     "approx": 0.1215
+    },
+    "Et_correction": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_le_0": {
+     "exact": "243/250",
+     "approx": 0.972
+    },
+    "Pd_le_t": {
+     "exact": "243/250",
+     "approx": 0.972
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_t": {
+     "exact": "243/1000",
+     "approx": 0.243
+    },
+    "Pd_t1_to_m1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_ge_1": {
+     "exact": "7/250",
+     "approx": 0.028
+    },
+    "case": "delta_zero"
+   },
+   {
+    "n": 1,
+    "N": 3,
+    "gamma": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "rho": {
+     "exact": "1/10",
+     "approx": 0.1
+    },
+    "r": {
+     "exact": "6",
+     "approx": 6.0
+    },
+    "A": {
+     "exact": "2/9",
+     "approx": 0.22222222
+    },
+    "t": -1,
+    "eq": false,
+    "P0": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "PE": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "risk0": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "riskE": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "delta": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Q0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_true": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "Et_correction": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_le_0": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_le_t": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_t": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_t1_to_m1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_ge_1": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "case": "delta_zero"
+   }
+  ],
+  "f1_negative_examples": [
+   {
+    "n": 1,
+    "N": 2,
+    "gamma": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "rho": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "r": {
+     "exact": "3",
+     "approx": 3.0
+    },
+    "A": {
+     "exact": "1/3",
+     "approx": 0.33333333
+    },
+    "t": -1,
+    "eq": true,
+    "P0": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "PE": {
+     "exact": "3/8",
+     "approx": 0.375
+    },
+    "risk0": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "riskE": {
+     "exact": "5/8",
+     "approx": 0.625
+    },
+    "delta": {
+     "exact": "-3/8",
+     "approx": -0.375
+    },
+    "Q0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_true": {
+     "exact": "3/8",
+     "approx": 0.375
+    },
+    "Et_correction": {
+     "exact": "3/8",
+     "approx": 0.375
+    },
+    "Pd_le_0": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_le_t": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_t": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_t1_to_m1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_ge_1": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "case": "delta_negative"
+   },
+   {
+    "n": 1,
+    "N": 2,
+    "gamma": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "rho": {
+     "exact": "1/10",
+     "approx": 0.1
+    },
+    "r": {
+     "exact": "3",
+     "approx": 3.0
+    },
+    "A": {
+     "exact": "1/9",
+     "approx": 0.11111111
+    },
+    "t": -2,
+    "eq": true,
+    "P0": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "PE": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "risk0": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "riskE": {
+     "exact": "1",
+     "approx": 1.0
+    },
+    "delta": {
+     "exact": "-3/4",
+     "approx": -0.75
+    },
+    "Q0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_true": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_correction": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_le_0": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_le_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_t1_to_m1": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_ge_1": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "case": "delta_negative"
+   },
+   {
+    "n": 2,
+    "N": 3,
+    "gamma": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "rho": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "r": {
+     "exact": "2",
+     "approx": 2.0
+    },
+    "A": {
+     "exact": "2/3",
+     "approx": 0.66666667
+    },
+    "t": -1,
+    "eq": false,
+    "P0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "PE": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "risk0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "riskE": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "delta": {
+     "exact": "-1/4",
+     "approx": -0.25
+    },
+    "Q0": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "Et_true": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_correction": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_le_0": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "Pd_le_t": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "Pd_d_eq_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_t1_to_m1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_ge_1": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "case": "delta_negative"
+   },
+   {
+    "n": 2,
+    "N": 2,
+    "gamma": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "rho": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "r": {
+     "exact": "3",
+     "approx": 3.0
+    },
+    "A": {
+     "exact": "1/3",
+     "approx": 0.33333333
+    },
+    "t": -1,
+    "eq": true,
+    "P0": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "PE": {
+     "exact": "9/16",
+     "approx": 0.5625
+    },
+    "risk0": {
+     "exact": "1/4",
+     "approx": 0.25
+    },
+    "riskE": {
+     "exact": "7/16",
+     "approx": 0.4375
+    },
+    "delta": {
+     "exact": "-3/16",
+     "approx": -0.1875
+    },
+    "Q0": {
+     "exact": "3/16",
+     "approx": 0.1875
+    },
+    "Et_true": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_correction": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_le_0": {
+     "exact": "15/16",
+     "approx": 0.9375
+    },
+    "Pd_le_t": {
+     "exact": "9/16",
+     "approx": 0.5625
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "3/8",
+     "approx": 0.375
+    },
+    "Pd_d_eq_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_t1_to_m1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_ge_1": {
+     "exact": "1/16",
+     "approx": 0.0625
+    },
+    "case": "delta_negative"
+   },
+   {
+    "n": 1,
+    "N": 3,
+    "gamma": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "rho": {
+     "exact": "1/10",
+     "approx": 0.1
+    },
+    "r": {
+     "exact": "2",
+     "approx": 2.0
+    },
+    "A": {
+     "exact": "2/9",
+     "approx": 0.22222222
+    },
+    "t": -3,
+    "eq": false,
+    "P0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "PE": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "risk0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "riskE": {
+     "exact": "1",
+     "approx": 1.0
+    },
+    "delta": {
+     "exact": "-1/2",
+     "approx": -0.5
+    },
+    "Q0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_true": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Et_correction": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_le_0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "Pd_le_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_1_to_tm1": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_0": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_d_eq_t": {
+     "exact": "0",
+     "approx": 0.0
+    },
+    "Pd_t1_to_m1": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "Pd_ge_1": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "case": "delta_negative"
+   }
+  ],
+  "f1_characterization_checks": 182,
+  "f5_equality_rows": [
+   {
+    "N": 3,
+    "n": 3,
+    "gamma": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "per_truth_risks": [
+     {
+      "exact": "5/16",
+      "approx": 0.3125
+     },
+     {
+      "exact": "1/2",
+      "approx": 0.5
+     },
+     {
+      "exact": "1/2",
+      "approx": 0.5
+     }
+    ],
+    "avg_risk": {
+     "exact": "7/16",
+     "approx": 0.4375
+    },
+    "baseline_1_minus_P0": {
+     "exact": "7/16",
+     "approx": 0.4375
+    },
+    "equal": true,
+    "case": "deterministic smallest-index tie (Prop 09-3(a) equality)"
+   },
+   {
+    "N": 3,
+    "n": 2,
+    "gamma": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "per_truth_risks": [
+     {
+      "exact": "1/4",
+      "approx": 0.25
+     },
+     {
+      "exact": "1/2",
+      "approx": 0.5
+     },
+     {
+      "exact": "3/4",
+      "approx": 0.75
+     }
+    ],
+    "avg_risk": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "baseline_1_minus_P0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "equal": true,
+    "case": "deterministic smallest-index tie (Prop 09-3(a) equality)"
+   },
+   {
+    "N": 2,
+    "n": 3,
+    "gamma": {
+     "exact": "3/4",
+     "approx": 0.75
+    },
+    "per_truth_risks": [
+     {
+      "exact": "5/32",
+      "approx": 0.15625
+     },
+     {
+      "exact": "5/32",
+      "approx": 0.15625
+     }
+    ],
+    "avg_risk": {
+     "exact": "5/32",
+     "approx": 0.15625
+    },
+    "baseline_1_minus_P0": {
+     "exact": "5/32",
+     "approx": 0.15625
+    },
+    "equal": true,
+    "case": "deterministic smallest-index tie (Prop 09-3(a) equality)"
+   },
+   {
+    "N": 3,
+    "n": 1,
+    "gamma": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "per_truth_risks": [
+     {
+      "exact": "1/2",
+      "approx": 0.5
+     },
+     {
+      "exact": "1/2",
+      "approx": 0.5
+     },
+     {
+      "exact": "1/2",
+      "approx": 0.5
+     }
+    ],
+    "avg_risk": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "baseline_1_minus_P0": {
+     "exact": "1/2",
+     "approx": 0.5
+    },
+    "equal": true,
+    "case": "deterministic smallest-index tie (Prop 09-3(a) equality)"
+   }
+  ],
+  "f6_gamma_to_1": {
+   "n": 2,
+   "N": 3,
+   "gamma": {
+    "exact": "9999/10000",
+    "approx": 0.9999
+   },
+   "rho": {
+    "exact": "1/10",
+    "approx": 0.1
+   },
+   "r": {
+    "exact": "19998",
+    "approx": 19998.0
+   },
+   "A": {
+    "exact": "2/9",
+    "approx": 0.22222222
+   },
+   "t": -1,
+   "eq": false,
+   "P0": {
+    "exact": "9999/10000",
+    "approx": 0.9999
+   },
+   "PE": {
+    "exact": "99980001/100000000",
+    "approx": 0.99980001
+   },
+   "risk0": {
+    "exact": "1/10000",
+    "approx": 0.0001
+   },
+   "riskE": {
+    "exact": "19999/100000000",
+    "approx": 0.00019999
+   },
+   "delta": {
+    "exact": "-9999/100000000",
+    "approx": -9.999e-05
+   },
+   "Q0": {
+    "exact": "9999/100000000",
+    "approx": 9.999e-05
+   },
+   "Et_true": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Et_correction": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_le_0": {
+    "exact": "99999999/100000000",
+    "approx": 0.99999999
+   },
+   "Pd_le_t": {
+    "exact": "99980001/100000000",
+    "approx": 0.99980001
+   },
+   "Pd_1_to_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_1_to_tm1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_d_eq_0": {
+    "exact": "9999/50000000",
+    "approx": 0.00019998
+   },
+   "Pd_d_eq_t": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_t1_to_m1": {
+    "exact": "0",
+    "approx": 0.0
+   },
+   "Pd_ge_1": {
+    "exact": "1/100000000",
+    "approx": 1e-08
+   },
+   "case": "gamma->1, p<1/N: t=-1, delta=-9999/1e8"
+  }
+ }
+}

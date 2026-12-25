@@ -1,0 +1,48 @@
+[
+ {
+  "arm": "conv_pm",
+  "seed": 0,
+  "params": 867456,
+  "steps": 20,
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "bs": 64,
+  "seq": 256,
+  "lr": 0.001,
+  "elapsed_s": 1.13,
+  "tok_per_s": 290501,
+  "history": [
+   {
+    "step": 20,
+    "train_loss": 5.271500420570374,
+    "val_loss": 4.795925935109456,
+    "val_ppl": 121.01638324007294,
+    "elapsed": 1.1278250217437744
+   }
+  ]
+ },
+ {
+  "arm": "attn_conv_pm",
+  "seed": 0,
+  "params": 1129600,
+  "steps": 20,
+  "d": 128,
+  "layers": 4,
+  "heads": 4,
+  "bs": 64,
+  "seq": 256,
+  "lr": 0.001,
+  "elapsed_s": 1.48,
+  "tok_per_s": 221558,
+  "history": [
+   {
+    "step": 20,
+    "train_loss": 5.19443027973175,
+    "val_loss": 4.816740989685059,
+    "val_ppl": 123.56174488150103,
+    "elapsed": 1.4788784980773926
+   }
+  ]
+ }
+]

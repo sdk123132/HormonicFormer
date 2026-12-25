@@ -1,0 +1,340 @@
+{
+  "schema": "11_conditional_receiver_theory/v1",
+  "note": "notes/11_conditional_receiver_theory.md",
+  "method": "pure stdlib Python 3 + fractions.Fraction; deterministic; no network/time/random; read-only inputs from 14_条件承接RSI; independent recomputation of exact rational fixtures and ledger predicate counts",
+  "symbols": {
+    "tau_TOL": "1e-9 (14 TOL)",
+    "p_free": 2,
+    "public_n0": 2,
+    "probe_budget_k": 1,
+    "probe_grid": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "holdout_x": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "lemma_1_in_family_fallback_exact": {
+    "note": "Baseline OLD in 14 protocol always abstains on two public points (affine and quadratic_unit both exact); fallback quadratic_unit fit from public pair (x=0,1): q(x)=x^2+(y1-y0-1)x+y0. Values are exact Fractions of MAE on holdout x=2..5; per_x errors are |q(x)-f_t(x)|.",
+    "C2": {
+      "affine_neg_world": {
+        "fallback_each_x": [
+          "2",
+          "6",
+          "12",
+          "20"
+        ],
+        "fallback_mae_exact": "10",
+        "fallback_mae_float": 10,
+        "baseline": "OLD",
+        "receiver_mae": 0,
+        "receiver_gain": 10,
+        "active_choice": "affine"
+      },
+      "quadratic_shift_world": {
+        "fallback_each_x": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "fallback_mae_exact": "0",
+        "fallback_mae_float": 0,
+        "baseline": "OLD",
+        "receiver_mae": 0,
+        "receiver_gain": 0,
+        "active_choice": "quadratic_unit"
+      },
+      "offset_world": {
+        "fallback_each_x": [
+          "2",
+          "6",
+          "12",
+          "20"
+        ],
+        "fallback_mae_exact": "10",
+        "fallback_mae_float": 10,
+        "baseline": "OLD",
+        "receiver_mae": 10,
+        "receiver_gain": 0,
+        "active_choice": null,
+        "abstained": true
+      }
+    },
+    "C3": {
+      "c3_affine_world": {
+        "fallback_each_x": [
+          "2",
+          "6",
+          "12",
+          "20"
+        ],
+        "fallback_mae_exact": "10",
+        "fallback_mae_float": 10,
+        "baseline": "OLD",
+        "receiver_mae": 0,
+        "receiver_gain": 10,
+        "active_choice": "affine"
+      },
+      "c3_quadratic_world": {
+        "fallback_each_x": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "fallback_mae_exact": "0",
+        "fallback_mae_float": 0,
+        "baseline": "OLD",
+        "receiver_mae": 0,
+        "receiver_gain": 0,
+        "active_choice": "quadratic_unit"
+      },
+      "c3_const_world": {
+        "fallback_each_x": [
+          "2",
+          "6",
+          "12",
+          "20"
+        ],
+        "fallback_mae_exact": "10",
+        "fallback_mae_float": 10,
+        "baseline": "OLD",
+        "receiver_mae": 10,
+        "receiver_gain": 0,
+        "active_choice": null,
+        "abstained": true
+      }
+    }
+  },
+  "C4_C5_ledger": {
+    "C4_diffs": {
+      "c4_affine_world": 0,
+      "c4_offset_world": 10,
+      "c4_quadratic_world": 0
+    },
+    "C4_total_diff": 10,
+    "C4_baseline_note": "C4 baseline is parent RECEIVER (1 probe, no tiebreak), not OLD; on c4_offset_world parent abstains -> quadratic fallback MAE 10; descendant tiebreak selects offset -> 0. On affine/quadratic parent already selects exact -> both 0.",
+    "C5_gen_diffs": {
+      "c5_affine_world": {
+        "G0_to_G1": 0,
+        "G1_to_G2": 0,
+        "G2_to_G3": 0
+      },
+      "c5_offset_world": {
+        "G0_to_G1": 10,
+        "G1_to_G2": 0,
+        "G2_to_G3": 0
+      },
+      "c5_quadratic_world": {
+        "G0_to_G1": 0,
+        "G1_to_G2": 0,
+        "G2_to_G3": 0
+      }
+    },
+    "C5_total_g1_gain": 10,
+    "C5_total_g3_gain": 10,
+    "C5_verdict": "C5_SATURATED_AFTER_G1"
+  },
+  "structural_zero_witness_exact_rational_worlds": {
+    "note": "O_* = public x={0,1} + probe x=6 (m=3 distinct x; p=2 per candidate family). Each residual is sum |pred-y| on O_* for the candidate fitted on the first two distinct points (offset uses mean of all 3, matching 14 fit_candidate). All minima > TOL=1e-9, so consistent set C_E(O_*)=empty -> abstain -> fallback.",
+    "c6_denom_shift_world": {
+      "truth": "(2x+1)/(x+2)",
+      "family": "old3 + rational_linear_v1",
+      "residuals": {
+        "affine": "15/8",
+        "offset": "7/6",
+        "quadratic_unit": "255/8",
+        "rational_linear_v1": "15/56"
+      },
+      "min_residual_exact": "15/56",
+      "min_residual_float": 0.26785714285714285,
+      "all_gt_TOL": true,
+      "fallback_mae_exact": "6059/560",
+      "fallback_mae_float": 10.819642857142858,
+      "ledger_mae": 10.819642857143
+    },
+    "c6_quad_numerator_world": {
+      "truth": "(x^2+1)/(x+2)",
+      "family": "old3 + rational_linear_v1",
+      "residuals": {
+        "affine": "25/8",
+        "offset": "97/18",
+        "quadratic_unit": "215/8",
+        "rational_linear_v1": "215/56"
+      },
+      "min_residual_exact": "25/8",
+      "min_residual_float": 3.125,
+      "all_gt_TOL": true,
+      "fallback_mae_exact": "967/112",
+      "fallback_mae_float": 8.633928571428571,
+      "ledger_mae": 8.633928571429
+    },
+    "c6_far_pole_world": {
+      "truth": "(3x-2)/(x+5)",
+      "family": "old3 + rational_linear_v1",
+      "residuals": {
+        "affine": "17/11",
+        "offset": "1037/495",
+        "quadratic_unit": "347/11",
+        "rational_linear_v1": "68/77"
+      },
+      "min_residual_exact": "68/77",
+      "min_residual_float": 0.8831168831168831,
+      "all_gt_TOL": true,
+      "fallback_mae_exact": "107039/10080",
+      "fallback_mae_float": 10.618948412698412,
+      "ledger_mae": 10.618948412698
+    },
+    "c7_denom_shift_quad_world": {
+      "truth": "(2x^2+1)/(x+3)",
+      "family": "old3 + rational_quad_v1",
+      "residuals": {
+        "affine": "95/18",
+        "offset": "545/54",
+        "quadratic_unit": "445/18",
+        "rational_quad_v1": "25/9"
+      },
+      "min_residual_exact": "25/9",
+      "min_residual_float": 2.7777777777777777,
+      "all_gt_TOL": true,
+      "fallback_mae_exact": "8711/1120",
+      "fallback_mae_float": 7.777678571428571,
+      "ledger_mae": 7.777678571429
+    }
+  },
+  "structural_zero_ledger_counts": {
+    "predicate": "ZERO_EQ(row): |gain|<=TOL and |new_mae-old_mae|<=TOL and (new_chosen in {quadratic_unit, quadratic_unit_fallback} where the field exists) and len(new_probes)<=k; C6 JSON has no new_chosen field, its fallback=quadratic_unit is taken from docs/0033 and the independent audit decide path",
+    "C6": {
+      "n_cells": 3,
+      "n_zero_pred_true": 3,
+      "worlds": [
+        "c6_denom_shift_world",
+        "c6_quad_numerator_world",
+        "c6_far_pole_world"
+      ],
+      "probes_each": [
+        6
+      ],
+      "gain_each": 0
+    },
+    "C7_2": {
+      "n_cells": 3,
+      "n_zero_pred_true": 3,
+      "probes_each": [
+        6
+      ],
+      "gain_each": 0,
+      "chosen_each": "quadratic_unit"
+    },
+    "C8_2": {
+      "n_cells": 27,
+      "n_zero_pred_true": 27,
+      "cross_cells": 18,
+      "out_of_family_cells": 9,
+      "probes_each": [
+        6
+      ],
+      "new_chosen_each": "quadratic_unit_fallback",
+      "cross_regression": false
+    },
+    "total_zero_gain_cells": 33,
+    "total_zero_pred_true": 33,
+    "cost_matched_cells": 33,
+    "old_probes_equal_new_probes": true,
+    "Z0_prime_note": "Delta_inh=0 additionally requires the probe-matched no-heritage baseline h_0^(k) to fall back to h_fb (Z0'). In 14's 33 out-of-family cells old_probes==new_probes==[6.0] and both arms follow probe->C=empty->fallback, so (Z0') holds there.",
+    "C7_2_chosen_disambiguation": "quadratic_unit residual on O_* = 445/18 (>TOL) for c7_denom_shift_quad_world (exact); exp/sqrt residuals >>TOL; hence chosen=quadratic_unit must be fallback, consistent with docs/0036."
+  },
+  "C7_2_and_C8_2_readings_from_frozen_json": {
+    "C6_verdict": "B2_GENERALIZATION_BOUNDED",
+    "C6_worlds_mae": {
+      "c6_denom_shift_world": 10.819642857143,
+      "c6_quad_numerator_world": 8.633928571429,
+      "c6_far_pole_world": 10.618948412698
+    },
+    "C7_2_verdict": "C7_GENERALIZATION_BOUNDED",
+    "C7_2_worlds": {
+      "c7_denom_shift_quad_world": {
+        "old_mae": 7.777678571429,
+        "new_mae": 7.777678571429,
+        "gain": 0,
+        "old_chosen": "quadratic_unit",
+        "new_chosen": "quadratic_unit",
+        "probes": [
+          6
+        ]
+      },
+      "c7_exp_shift_world": {
+        "old_mae": 8.262249514597,
+        "new_mae": 8.262249514597,
+        "gain": 0,
+        "old_chosen": "quadratic_unit",
+        "new_chosen": "quadratic_unit",
+        "probes": [
+          6
+        ]
+      },
+      "c7_sqrt_shift_world": {
+        "old_mae": 10.690690672686,
+        "new_mae": 10.690690672686,
+        "gain": 0,
+        "old_chosen": "quadratic_unit",
+        "new_chosen": "quadratic_unit",
+        "probes": [
+          6
+        ]
+      }
+    },
+    "C8_2_verdict": "C8_GENERALIZATION_BOUNDED",
+    "C8_2_cross_regression": false,
+    "C8_2_unified_out_of_family_mae": {
+      "c8_x_log_shift_world": {
+        "old_mae_each_branch": 10.857849171958,
+        "new_mae_each_branch": 10.857849171958,
+        "gain": 0
+      },
+      "c8_x_mixed_exp_sqrt_world": {
+        "old_mae_each_branch": 9.01417234457,
+        "new_mae_each_branch": 9.01417234457,
+        "gain": 0
+      },
+      "c8_x_piecewise_quad_world": {
+        "old_mae_each_branch": 4.75,
+        "new_mae_each_branch": 4.75,
+        "gain": 0
+      }
+    },
+    "C8_2_out_of_family_gains_length": 9,
+    "C8_2_cross_gain_cells_zero": 18,
+    "C8_2_out_of_family_gain_cells_zero": 9
+  },
+  "in_family_positive_anchors_cited": {
+    "C2_gains_by_world": {
+      "affine_neg_world": 10,
+      "quadratic_shift_world": 0,
+      "offset_world": 0
+    },
+    "C2_total_gain": 10,
+    "C3_gains_by_world": {
+      "c3_affine_world": 10,
+      "c3_quadratic_world": 0,
+      "c3_const_world": 0
+    },
+    "C3_total_gain": 10,
+    "C4_total_diff": 10,
+    "C5_g1_gain": 10,
+    "C5_g3_gain": 10,
+    "C5b_B2_total_gain": 33.95,
+    "C7_1_total_gain": 22.1,
+    "C8_1_E1_gain": 11.103391271853,
+    "C8_1_E2_gain": 30.259432147092,
+    "C8_1_E3_gain": 28.484027777778
+  }
+}

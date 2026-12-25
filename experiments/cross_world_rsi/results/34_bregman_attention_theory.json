@@ -1,0 +1,1221 @@
+{
+  "meta": {
+    "agent": "W10",
+    "round": 5,
+    "date": "2026-12-25",
+    "subject": "01_新框架 Bregman attention G2 failure: mathematical failure/feasibility conditions",
+    "note": "notes/34_bregman_attention_theory.md",
+    "scope": "read-only inspection of 01_新框架; no network, no git, no GPU; pure-stdlib toy; CPU-only checkpoint reads",
+    "revision": "V9-review-fixed (2026-12-25): M1/M2/M3 + m1-m12; see notes/34 section 7 and review_response",
+    "files": [
+      "notes/34_bregman_attention_theory.md",
+      "results/34_bregman_attention_theory.json",
+      "src/bregman_check.py",
+      "tests/test_bregman_check.py"
+    ],
+    "premise_statement": "psi=0.5||x||^2 => D(k||q)=0.5||k-q||^2 => -D/T equivalent to q.k/T because -0.5||q||^2 is a row constant"
+  },
+  "premise_correction": {
+    "claim_in_brief": "psi=0.5||x||^2 => D(k||q)=0.5||k-q||^2 => -D/T equivalent to q.k/T because -0.5||q||^2 is a row constant",
+    "verdict": "FALSE: the q-term drops under row softmax, the key term -0.5||k_j||^2 does NOT. Exact identity: -D/T = (q.k - 0.5||k||^2)/T - 0.5||q||^2/T. Equivalence to softmax(q.k/T) iff ||k_j||^2 is constant over j in each row support.",
+    "corroboration": "roadmap_71be84b3.md section 1.2 and 2.4 (G0 test compares to softmax(QK^T/sqrt(d) - ||K||^2/(2 sqrt(d)))); tests/test_attention_baseline.py hand_baseline"
+  },
+  "g2_reported": {
+    "ppl_test_bregman_trained": 221.92853041208267,
+    "ppl_test_gpt2_frozen": 24.35685365462917,
+    "ppl_test_psi_zero": 648.660103475646,
+    "ratio_trained_over_frozen_reported": 9.112,
+    "g1_hessian_mean": 0.579044047743082,
+    "g1_pass": true,
+    "g2_pass": false,
+    "source": "checkpoints/k2_k3_k4_results.json, checkpoints/k2_k5_results.json, report/BLOCKED_G2.md",
+    "g1_per_layer_min": 0.19841299951076508,
+    "g1_per_layer_max": 0.9731510877609253,
+    "g1_min_layer": 11,
+    "g1_max_layer": 6
+  },
+  "implementation_facts": {
+    "g2_run_architecture": {
+      "evidence": "transformer.h.*.attn.psi.W shape (256, 64) in checkpoints/s3_step_995.pt and bregman_gpt2_quick.pt",
+      "psi": "psi(x)=0.5||x||^2 + sum_{m=1}^{256} softplus(w_m.x + b_m), dim=64 (head_dim)",
+      "heads": 12,
+      "head_dim": 64,
+      "layers": 12,
+      "temperature": "sqrt(64)=8 (fixed)",
+      "sharing": "one psi per layer, shared by all heads; applied per head on [B,H,S,64] q,k",
+      "trainable_params": 199680,
+      "trainable": "psi only (c_attn/c_proj/backbone frozen), AdamW lr=5e-4, 995..999 steps of quick run"
+    },
+    "checkpoint_matches_g2": "CPU reconstruction with s3_step_995.pt on 512 WikiText-2 test tokens gives loss 5.2668; last logged train loss at step 999 is 5.2573 and psi_zero reconstruction gives PPL 656.57 vs pooled reported 648.66",
+    "file_timeline_local": {
+      "s3_step_995.pt": "2026-06-30 17:54:41",
+      "bregman_gpt2_quick.pt": "2026-06-30 14:41:05 (step 500; val PPL 234.8301)",
+      "BLOCKED_G2.md": "2026-06-30 18:26:20",
+      "k2_k5_results.json": "2026-06-30 18:26:00",
+      "attention.py": "2026-06-30 18:42:18 (POST-DATES BLOCKED_G2)",
+      "train.py": "2026-06-30 18:34:01",
+      "model.py": "2026-06-30 18:32:06"
+    },
+    "current_attention_py_deviation": {
+      "behavior": "single-head Bregman on full dim=768 q/k; T=sqrt(768)=27.712; psi dim=768",
+      "status": "post-hoc change after G2 was blocked; cannot load the 64-dim trained psi; tests/test_attention_baseline.py still implements per-head baseline (H heads, T=sqrt(head_dim)); a re-run of G2 under current attention.py is a DIFFERENT architecture and G0 test would not match",
+      "note": "docstring says 'matching the user request for per-layer psi'",
+      "param_count_note": "G2 版 per-head psi 参数 12*(256*64+256)=199,680（train.py expected=199_680）；当前 dim=768 版为 12*(256*768+256)=2,362,368（11.8x，会触发 train.py 的 >5% WARNING）",
+      "loading_note": "PyTorch load_state_dict(strict=False) 只忽略缺失/多余键，不忽略 shape 不匹配；当前 768 维 psi 无法加载 64 维 checkpoint"
+    }
+  },
+  "cpu_reproduction": {
+    "setup": "reconstructed roadmap per-head Bregman attention in-memory on HF gpt2-small (CPU, no_grad), T=8, psi dim=64, checkpoint s3_step_995.pt; token slices from wikitext2_test_tokens.pt",
+    "slices": [
+      [
+        0,
+        1
+      ],
+      [
+        100,
+        101
+      ],
+      [
+        200,
+        201
+      ]
+    ],
+    "per_slice_losses": {
+      "rows_[0,1]": {
+        "std": 3.8093,
+        "zero": 6.487,
+        "trained": 5.2668
+      },
+      "rows_[100,101]": {
+        "std": 3.732,
+        "zero": 6.2051,
+        "trained": 5.3249
+      },
+      "rows_[200,201]": {
+        "std": 3.4279,
+        "zero": 6.1254,
+        "trained": 4.8572
+      }
+    },
+    "multislice_mean": {
+      "std": {
+        "loss": 3.6564,
+        "ppl": 38.72
+      },
+      "zero": {
+        "loss": 6.2725,
+        "ppl": 529.8
+      },
+      "trained": {
+        "loss": 5.1496,
+        "ppl": 172.37
+      }
+    },
+    "standard_gpt2": {
+      "loss": 3.8093,
+      "ppl": 45.12
+    },
+    "psi_zero_quadratic": {
+      "loss": 6.487,
+      "ppl": 656.57
+    },
+    "trained_s3_step_995": {
+      "loss": 5.2668,
+      "ppl": 193.79
+    },
+    "slice_vs_pooled_relative_deltas": {
+      "slice_minus_std_zero": 2.6777,
+      "pooled_ln_ratio_zero": 3.2821,
+      "captured_fraction_zero": 0.816,
+      "slice_minus_std_trained": 1.4575,
+      "pooled_ln_ratio_trained": 2.2095,
+      "captured_fraction_trained": 0.66,
+      "std_slice_over_pooled_ppl": 1.852,
+      "trained_slice_over_pooled_ppl": 0.873,
+      "psi_zero_slice_over_pooled_ppl": 1.012
+    },
+    "validation_honest": "切片与 pooled 不可直接比且偏移方向翻转（标准 1.85x 更难；trained 0.873x 更易）；656.57≈648.66 不能单独当强证据。3 切片均值 3.6564/6.2725/5.1496 与 pooled 24.36/648.66/221.93 的排序一致，片内相对差值捕获 pooled 对数差的 81.6%/66.0%，trained loss 5.15-5.32 与 01 日志末步 train loss 5.2573 同量级",
+    "reproducible_from": "python src/bregman_check.py --torch-repro (可选；CPU 只读；需 torch + 本地 HF gpt2 缓存 + 01 checkpoints；确定性 seed)"
+  },
+  "ablation_key_penalty_logits_formula": "logits = (q.k - alpha * 0.5||k||^2)/T, frozen GPT-2, T=8, same 512 tokens",
+  "ablation_alpha_sweep_T8": {
+    "note": "rows [0,1], 2x256 tokens, frozen GPT-2, T=8; rerun via --torch-repro",
+    "reproducible_from": "python src/bregman_check.py --torch-repro (可选；CPU 只读；需 torch + 本地 HF gpt2 缓存 + 01 checkpoints；确定性 seed)",
+    "values": {
+      "0.0": {
+        "loss": 3.8093,
+        "ppl": 45.12
+      },
+      "0.1": {
+        "loss": 4.3083,
+        "ppl": 74.31
+      },
+      "0.25": {
+        "loss": 5.2343,
+        "ppl": 187.6
+      },
+      "0.5": {
+        "loss": 5.9827,
+        "ppl": 396.53
+      },
+      "0.75": {
+        "loss": 6.2969,
+        "ppl": 542.88
+      },
+      "1.0": {
+        "loss": 6.487,
+        "ppl": 656.57
+      }
+    }
+  },
+  "ablation_temperature_sweep_alpha1": {
+    "note": "rows [0,1], 2x256 tokens, alpha=1; rerun via --torch-repro",
+    "reproducible_from": "python src/bregman_check.py --torch-repro (可选；CPU 只读；需 torch + 本地 HF gpt2 缓存 + 01 checkpoints；确定性 seed)",
+    "values": {
+      "4.0": {
+        "loss": 7.1014,
+        "ppl": 1213.63
+      },
+      "8.0": {
+        "loss": 6.487,
+        "ppl": 656.57
+      },
+      "16.0": {
+        "loss": 6.3573,
+        "ppl": 576.71
+      },
+      "32.0": {
+        "loss": 7.1564,
+        "ppl": 1282.23
+      },
+      "64.0": {
+        "loss": 7.9316,
+        "ppl": 2783.86
+      }
+    }
+  },
+  "checkpoint_spectrum_s3_step_995": {
+    "setup": "eigvalsh(H(q)) for H=I+sum sigma'(z) w w^T at 512 samples q~N(0,I_64); lamH_ub = 1+0.25*eigW_max; fro_dev_mean = mean ||H-I||_F ||I||_F^{-1} at same q",
+    "init_row_norm_reference": 0.08,
+    "layers": [
+      {
+        "layer": 0,
+        "W_fro": 6.882,
+        "rowmed": 0.412,
+        "rowmax": 0.646,
+        "eigW_max": 16.417,
+        "lamH_ub": 5.104,
+        "lamH_mean": 4.922,
+        "lamH_max": 5.074,
+        "kappa_mean": 4.922,
+        "kappa_max": 5.074,
+        "trace_dev_mean": 11.23,
+        "fro_dev_mean": 0.6596
+      },
+      {
+        "layer": 1,
+        "W_fro": 9.121,
+        "rowmed": 0.563,
+        "rowmax": 0.72,
+        "eigW_max": 26.471,
+        "lamH_ub": 7.618,
+        "lamH_mean": 7.174,
+        "lamH_max": 7.545,
+        "kappa_mean": 7.174,
+        "kappa_max": 7.544,
+        "trace_dev_mean": 19.31,
+        "fro_dev_mean": 1.0432
+      },
+      {
+        "layer": 2,
+        "W_fro": 8.295,
+        "rowmed": 0.514,
+        "rowmax": 0.677,
+        "eigW_max": 22.489,
+        "lamH_ub": 6.622,
+        "lamH_mean": 6.282,
+        "lamH_max": 6.579,
+        "kappa_mean": 6.281,
+        "kappa_max": 6.579,
+        "trace_dev_mean": 16.11,
+        "fro_dev_mean": 0.9335
+      },
+      {
+        "layer": 3,
+        "W_fro": 9.034,
+        "rowmed": 0.548,
+        "rowmax": 0.833,
+        "eigW_max": 35.235,
+        "lamH_ub": 9.809,
+        "lamH_mean": 9.198,
+        "lamH_max": 9.74,
+        "kappa_mean": 9.196,
+        "kappa_max": 9.738,
+        "trace_dev_mean": 18.81,
+        "fro_dev_mean": 1.256
+      },
+      {
+        "layer": 4,
+        "W_fro": 10.204,
+        "rowmed": 0.627,
+        "rowmax": 0.836,
+        "eigW_max": 65.457,
+        "lamH_ub": 17.364,
+        "lamH_mean": 16.007,
+        "lamH_max": 17.241,
+        "kappa_mean": 16.006,
+        "kappa_max": 17.24,
+        "trace_dev_mean": 23.75,
+        "fro_dev_mean": 1.9722
+      },
+      {
+        "layer": 5,
+        "W_fro": 10.101,
+        "rowmed": 0.625,
+        "rowmax": 0.792,
+        "eigW_max": 47.094,
+        "lamH_ub": 12.774,
+        "lamH_mean": 11.732,
+        "lamH_max": 12.704,
+        "kappa_mean": 11.732,
+        "kappa_max": 12.704,
+        "trace_dev_mean": 23,
+        "fro_dev_mean": 1.6524
+      },
+      {
+        "layer": 6,
+        "W_fro": 9.948,
+        "rowmed": 0.609,
+        "rowmax": 0.979,
+        "eigW_max": 52.468,
+        "lamH_ub": 14.117,
+        "lamH_mean": 12.887,
+        "lamH_max": 14.062,
+        "kappa_mean": 12.886,
+        "kappa_max": 14.061,
+        "trace_dev_mean": 22.35,
+        "fro_dev_mean": 1.6485
+      },
+      {
+        "layer": 7,
+        "W_fro": 11.466,
+        "rowmed": 0.685,
+        "rowmax": 1.012,
+        "eigW_max": 49.982,
+        "lamH_ub": 13.496,
+        "lamH_mean": 12.143,
+        "lamH_max": 13.342,
+        "kappa_mean": 12.142,
+        "kappa_max": 13.341,
+        "trace_dev_mean": 28.97,
+        "fro_dev_mean": 1.7465
+      },
+      {
+        "layer": 8,
+        "W_fro": 11.388,
+        "rowmed": 0.704,
+        "rowmax": 1.092,
+        "eigW_max": 55.336,
+        "lamH_ub": 14.834,
+        "lamH_mean": 13.334,
+        "lamH_max": 14.686,
+        "kappa_mean": 13.331,
+        "kappa_max": 14.684,
+        "trace_dev_mean": 28.76,
+        "fro_dev_mean": 1.7967
+      },
+      {
+        "layer": 9,
+        "W_fro": 11.216,
+        "rowmed": 0.702,
+        "rowmax": 0.876,
+        "eigW_max": 36.47,
+        "lamH_ub": 10.117,
+        "lamH_mean": 9.192,
+        "lamH_max": 9.984,
+        "kappa_mean": 9.191,
+        "kappa_max": 9.983,
+        "trace_dev_mean": 28.04,
+        "fro_dev_mean": 1.4762
+      },
+      {
+        "layer": 10,
+        "W_fro": 12.672,
+        "rowmed": 0.784,
+        "rowmax": 1.052,
+        "eigW_max": 43.049,
+        "lamH_ub": 11.762,
+        "lamH_mean": 10.348,
+        "lamH_max": 11.544,
+        "kappa_mean": 10.345,
+        "kappa_max": 11.54,
+        "trace_dev_mean": 34.78,
+        "fro_dev_mean": 1.7298
+      },
+      {
+        "layer": 11,
+        "W_fro": 10.395,
+        "rowmed": 0.632,
+        "rowmax": 0.908,
+        "eigW_max": 20.688,
+        "lamH_ub": 6.172,
+        "lamH_mean": 5.769,
+        "lamH_max": 6.083,
+        "kappa_mean": 5.768,
+        "kappa_max": 6.081,
+        "trace_dev_mean": 24.5,
+        "fro_dev_mean": 1.0623
+      }
+    ],
+    "means": {
+      "lamH_max": 10.715,
+      "lamH_ub": 10.816,
+      "kappa_mean": 9.915,
+      "trace_dev_mean": 23.3,
+      "W_fro_min": 6.882,
+      "W_fro_max": 12.672
+    },
+    "notes": {
+      "kappa_wording": "kappa_mean/kappa_max 以 lambda_min(H)=1 计，是真实条件数的上界（lambda_min>1 时真 kappa 更小）；lamH_mean 与 kappa_mean 数值相同因此",
+      "lambda_min_condition": "lambda_min(H)>=1，取等当且仅当存在与 W 所有行正交的方向（rank W<d）；本族 M=256>d=64 满列秩时严格 >1",
+      "h_definition": "H(x)=I+sum sigma'(z_m(x)) w_m w_m^T"
+    },
+    "reproducible_from": "python src/bregman_check.py --torch-repro (可选；CPU 只读；需 torch + 本地 HF gpt2 缓存 + 01 checkpoints；确定性 seed)"
+  },
+  "activation_diagnostics": {
+    "setup": "each model's OWN q,k per layer/head from causal forward on 2x256 tokens (CPU reconstruction); KL per row between p*_own=softmax(q.k/T) and p_psi; T=8; mean over rows, heads, 2 seqs; R = {q.k - T*s_psi} = key penalty up to row constant; trained uses s3_step_995",
+    "zero": {
+      "mean_kl": 10.3467,
+      "mean_H_std": 2.9839,
+      "mean_H_psi": 1.0721,
+      "mean_sd_qk": 2.442,
+      "mean_sd_keypen": 7.5842,
+      "mean_sd_R": 7.5842,
+      "mean_mean_pen": 18.865,
+      "mean_mean_R": 18.2092,
+      "mean_corr_R_kn": 1,
+      "per_layer": [
+        {
+          "kl": 2.761,
+          "H_std": 2.768,
+          "H_psi": 2.344,
+          "sd_qk": 2.593,
+          "sd_keypen": 4.423,
+          "sd_R": 4.423,
+          "mean_pen": 11.02,
+          "mean_R": 10.64,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 2.0896,
+          "H_std": 3.558,
+          "H_psi": 2.971,
+          "sd_qk": 1.631,
+          "sd_keypen": 2.873,
+          "sd_R": 2.873,
+          "mean_pen": 7.43,
+          "mean_R": 6.84,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 5.9157,
+          "H_std": 2.764,
+          "H_psi": 0.72,
+          "sd_qk": 3.569,
+          "sd_keypen": 8.099,
+          "sd_R": 8.099,
+          "mean_pen": 24.68,
+          "mean_R": 19.46,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 40.0205,
+          "H_std": 2.162,
+          "H_psi": 0.046,
+          "sd_qk": 5.197,
+          "sd_keypen": 23.248,
+          "sd_R": 23.248,
+          "mean_pen": 56.71,
+          "mean_R": 56.01,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 37.9346,
+          "H_std": 2.483,
+          "H_psi": 0.023,
+          "sd_qk": 4.66,
+          "sd_keypen": 20.928,
+          "sd_R": 20.928,
+          "mean_pen": 50.49,
+          "mean_R": 49.87,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 9.0084,
+          "H_std": 2.813,
+          "H_psi": 0.123,
+          "sd_qk": 2.141,
+          "sd_keypen": 6.16,
+          "sd_R": 6.16,
+          "mean_pen": 14.97,
+          "mean_R": 14.88,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 8.9089,
+          "H_std": 2.992,
+          "H_psi": 0.2,
+          "sd_qk": 2.179,
+          "sd_keypen": 6.374,
+          "sd_R": 6.374,
+          "mean_pen": 15.31,
+          "mean_R": 15.33,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 6.714,
+          "H_std": 2.853,
+          "H_psi": 0.278,
+          "sd_qk": 1.924,
+          "sd_keypen": 5.505,
+          "sd_R": 5.505,
+          "mean_pen": 13.32,
+          "mean_R": 13.32,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 5.7155,
+          "H_std": 3.24,
+          "H_psi": 0.284,
+          "sd_qk": 1.806,
+          "sd_keypen": 5.086,
+          "sd_R": 5.086,
+          "mean_pen": 12.28,
+          "mean_R": 12.28,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 2.9897,
+          "H_std": 3.154,
+          "H_psi": 0.717,
+          "sd_qk": 1.481,
+          "sd_keypen": 3.468,
+          "sd_R": 3.468,
+          "mean_pen": 8.52,
+          "mean_R": 8.4,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 1.6974,
+          "H_std": 3.307,
+          "H_psi": 1.697,
+          "sd_qk": 1.274,
+          "sd_keypen": 2.963,
+          "sd_R": 2.963,
+          "mean_pen": 7.21,
+          "mean_R": 7.14,
+          "corr_R_kn": 1
+        },
+        {
+          "kl": 0.405,
+          "H_std": 3.713,
+          "H_psi": 3.462,
+          "sd_qk": 0.849,
+          "sd_keypen": 1.883,
+          "sd_R": 1.883,
+          "mean_pen": 4.44,
+          "mean_R": 4.34,
+          "corr_R_kn": 1
+        }
+      ],
+      "mean": {
+        "kl": 10.3467,
+        "H_std": 2.9839,
+        "H_psi": 1.072,
+        "sd_qk": 2.442,
+        "sd_keypen": 7.5841,
+        "sd_R": 7.5841,
+        "mean_pen": 18.8642,
+        "mean_R": 18.2085,
+        "mean_R_corrt": 1,
+        "corr_R_kn": 1
+      }
+    },
+    "trained": {
+      "mean_kl": 10.6095,
+      "mean_H_std": 2.9317,
+      "mean_H_psi": 1.0344,
+      "mean_sd_qk": 2.3598,
+      "mean_sd_keypen": 6.6598,
+      "mean_sd_R": 17.6132,
+      "mean_mean_pen": 16.9342,
+      "mean_mean_R": 43.8842,
+      "mean_corr_R_kn": 0.7081,
+      "per_layer": [
+        {
+          "kl": 3.8593,
+          "H_std": 2.768,
+          "H_psi": 2.129,
+          "sd_qk": 2.593,
+          "sd_keypen": 4.423,
+          "sd_R": 14.549,
+          "mean_pen": 11.02,
+          "mean_R": 36.86,
+          "corr_R_kn": 0.794
+        },
+        {
+          "kl": 1.8577,
+          "H_std": 3.582,
+          "H_psi": 2.605,
+          "sd_qk": 1.53,
+          "sd_keypen": 2.683,
+          "sd_R": 12.576,
+          "mean_pen": 6.91,
+          "mean_R": 31.89,
+          "corr_R_kn": 0.667
+        },
+        {
+          "kl": 8.8607,
+          "H_std": 2.941,
+          "H_psi": 1.228,
+          "sd_qk": 3.254,
+          "sd_keypen": 6.498,
+          "sd_R": 16.571,
+          "mean_pen": 20.04,
+          "mean_R": 41.61,
+          "corr_R_kn": 0.848
+        },
+        {
+          "kl": 28.4025,
+          "H_std": 1.96,
+          "H_psi": 0.132,
+          "sd_qk": 4.848,
+          "sd_keypen": 18.242,
+          "sd_R": 30.001,
+          "mean_pen": 46.13,
+          "mean_R": 72.91,
+          "corr_R_kn": 0.887
+        },
+        {
+          "kl": 36.3917,
+          "H_std": 2.346,
+          "H_psi": 0.176,
+          "sd_qk": 4.494,
+          "sd_keypen": 17.92,
+          "sd_R": 31.121,
+          "mean_pen": 44.88,
+          "mean_R": 76.5,
+          "corr_R_kn": 0.775
+        },
+        {
+          "kl": 11.0169,
+          "H_std": 2.617,
+          "H_psi": 0.173,
+          "sd_qk": 2.238,
+          "sd_keypen": 5.762,
+          "sd_R": 17.596,
+          "mean_pen": 14.14,
+          "mean_R": 43.75,
+          "corr_R_kn": 0.68
+        },
+        {
+          "kl": 9.964,
+          "H_std": 2.868,
+          "H_psi": 0.489,
+          "sd_qk": 2.174,
+          "sd_keypen": 5.977,
+          "sd_R": 17.012,
+          "mean_pen": 14.62,
+          "mean_R": 42.44,
+          "corr_R_kn": 0.662
+        },
+        {
+          "kl": 10.1085,
+          "H_std": 2.859,
+          "H_psi": 0.361,
+          "sd_qk": 1.934,
+          "sd_keypen": 5.373,
+          "sd_R": 17.003,
+          "mean_pen": 13.29,
+          "mean_R": 42.1,
+          "corr_R_kn": 0.623
+        },
+        {
+          "kl": 8.7746,
+          "H_std": 3.187,
+          "H_psi": 0.523,
+          "sd_qk": 1.807,
+          "sd_keypen": 4.982,
+          "sd_R": 16.508,
+          "mean_pen": 12.21,
+          "mean_R": 41.68,
+          "corr_R_kn": 0.622
+        },
+        {
+          "kl": 4.2354,
+          "H_std": 3.137,
+          "H_psi": 0.847,
+          "sd_qk": 1.434,
+          "sd_keypen": 3.367,
+          "sd_R": 13.62,
+          "mean_pen": 8.42,
+          "mean_R": 34.45,
+          "corr_R_kn": 0.668
+        },
+        {
+          "kl": 3.018,
+          "H_std": 3.288,
+          "H_psi": 1.146,
+          "sd_qk": 1.171,
+          "sd_keypen": 2.799,
+          "sd_R": 13.442,
+          "mean_pen": 6.88,
+          "mean_R": 33.64,
+          "corr_R_kn": 0.635
+        },
+        {
+          "kl": 0.8251,
+          "H_std": 3.628,
+          "H_psi": 2.604,
+          "sd_qk": 0.84,
+          "sd_keypen": 1.892,
+          "sd_R": 11.359,
+          "mean_pen": 4.67,
+          "mean_R": 28.78,
+          "corr_R_kn": 0.636
+        }
+      ],
+      "mean": {
+        "kl": 10.6095,
+        "H_std": 2.9319,
+        "H_psi": 1.0343,
+        "sd_qk": 2.3598,
+        "sd_keypen": 6.6598,
+        "sd_R": 17.6132,
+        "mean_pen": 16.9349,
+        "mean_R": 43.8852,
+        "corr_R_kn": 0.7081
+      }
+    },
+    "caveat": "三列均为各自模型自身激活（标准模型经 c_attn hook 取自身 q,k）；激活漂移使三者不同。KL 是各模型对自身点积注意力的距离，跨模型比较有混淆；within-model：trained KL 10.61 仍大、熵 1.03 更低，未回到标准注意力。mean_pen=mean_j(0.5||k_j||^2)/T（逐行全部 key 平均）；mean_R=mean R_psi/T（因果可见对平均）；两者口径不同。",
+    "standard": {
+      "mean": {
+        "kl": 0,
+        "H_std": 2.0061,
+        "H_psi": 2.0061,
+        "sd_qk": 3.7044,
+        "sd_keypen": 8.6595,
+        "sd_R": 0,
+        "mean_pen": 21.8179,
+        "mean_R": 0,
+        "corr_R_kn": null
+      },
+      "per_layer": [
+        {
+          "layer": 0,
+          "kl": 0,
+          "H_std": 2.768,
+          "H_psi": 2.768,
+          "sd_qk": 2.5927,
+          "sd_keypen": 4.4231,
+          "sd_R": 0,
+          "mean_pen": 11.0245,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 1,
+          "kl": 0,
+          "H_std": 3.4063,
+          "H_psi": 3.4063,
+          "sd_qk": 1.6531,
+          "sd_keypen": 3.0853,
+          "sd_R": 0,
+          "mean_pen": 7.7218,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 2,
+          "kl": 0,
+          "H_std": 2.2098,
+          "H_psi": 2.2098,
+          "sd_qk": 6.4256,
+          "sd_keypen": 11.6586,
+          "sd_R": 0,
+          "mean_pen": 33.3002,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 3,
+          "kl": 0,
+          "H_std": 1.7178,
+          "H_psi": 1.7178,
+          "sd_qk": 7.7322,
+          "sd_keypen": 25.687,
+          "sd_R": 0,
+          "mean_pen": 64.8382,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 4,
+          "kl": 0,
+          "H_std": 1.7508,
+          "H_psi": 1.7508,
+          "sd_qk": 6.7151,
+          "sd_keypen": 20.8376,
+          "sd_R": 0,
+          "mean_pen": 51.9117,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 5,
+          "kl": 0,
+          "H_std": 1.5083,
+          "H_psi": 1.5083,
+          "sd_qk": 3.7802,
+          "sd_keypen": 7.312,
+          "sd_R": 0,
+          "mean_pen": 17.7444,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 6,
+          "kl": 0,
+          "H_std": 1.808,
+          "H_psi": 1.808,
+          "sd_qk": 3.4886,
+          "sd_keypen": 7.099,
+          "sd_R": 0,
+          "mean_pen": 17.1213,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 7,
+          "kl": 0,
+          "H_std": 1.4357,
+          "H_psi": 1.4357,
+          "sd_qk": 3.3231,
+          "sd_keypen": 6.6816,
+          "sd_R": 0,
+          "mean_pen": 16.2181,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 8,
+          "kl": 0,
+          "H_std": 1.7643,
+          "H_psi": 1.7643,
+          "sd_qk": 2.8437,
+          "sd_keypen": 5.7712,
+          "sd_R": 0,
+          "mean_pen": 13.9701,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 9,
+          "kl": 0,
+          "H_std": 1.5999,
+          "H_psi": 1.5999,
+          "sd_qk": 2.4359,
+          "sd_keypen": 4.5716,
+          "sd_R": 0,
+          "mean_pen": 11.3822,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 10,
+          "kl": 0,
+          "H_std": 1.8066,
+          "H_psi": 1.8066,
+          "sd_qk": 2.0692,
+          "sd_keypen": 4.1134,
+          "sd_R": 0,
+          "mean_pen": 9.933,
+          "mean_R": 0,
+          "corr_R_kn": null
+        },
+        {
+          "layer": 11,
+          "kl": 0,
+          "H_std": 2.2974,
+          "H_psi": 2.2974,
+          "sd_qk": 1.3933,
+          "sd_keypen": 2.6736,
+          "sd_R": 0,
+          "mean_pen": 6.6488,
+          "mean_R": 0,
+          "corr_R_kn": null
+        }
+      ],
+      "source": "own activations via c_attn forward hooks on unmodified GPT-2 (rows [0,1], 2x256 tokens)"
+    },
+    "reproducible_from": "python src/bregman_check.py --torch-repro (可选；CPU 只读；需 torch + 本地 HF gpt2 缓存 + 01 checkpoints；确定性 seed)"
+  },
+  "train_dynamics_s3_results": {
+    "n_steps_logged": 995,
+    "loss_last10": [
+      5.251,
+      5.4142,
+      5.329,
+      5.2271,
+      5.5647,
+      5.3217,
+      5.4091,
+      5.2503,
+      5.6576,
+      5.4452
+    ],
+    "loss_min": 5.2271,
+    "loss_min_step": 988,
+    "loss_max": 6.6856,
+    "grad_norm_max": 0.4784,
+    "grad_norm_at_max_step": 959,
+    "grad_norm_median": 0.0615,
+    "grad_norm_mean": 0.0672,
+    "val_ppl_step500": 234.8301,
+    "interpretation": "no gradient explosion, clip=1.0 never reached, no NaN; optimization healthy",
+    "loss_first10_mean": 6.4633,
+    "sources": {
+      "995_steps": "checkpoints/s3_results.json (995 loss & grad entries); log 'Time guard triggered at step 995 ... Saved psi checkpoint ... s3_step_995.pt' / 'Batch 984->995 complete'",
+      "step999_loss": "report/s3_train_log.txt line 'Step 999: loss=5.2573, gn=0.1048' — subsequent batch, not saved as a checkpoint",
+      "val_ppl_step500": "report/s3_train_log.txt 'Step 500: val PPL = 234.8301' (s3_results.json val_ppls is empty)"
+    },
+    "grad_norm_over_1": false,
+    "reproducible_from": "pure stdlib: python src/bregman_check.py reads checkpoints/s3_results.json"
+  },
+  "toy_exact": {
+    "arithmetic": "fractions.Fraction for logits/D/KL arguments; decimal.Decimal prec=60 for exp/ln; deterministic; reproducible via python src/bregman_check.py (pure stdlib)",
+    "ex1_quadratic_rank_reversal": {
+      "q": [
+        2,
+        0
+      ],
+      "keys": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "T": 2,
+      "logits_standard_qk_over_T": [
+        "2",
+        "3",
+        "0"
+      ],
+      "D_quad": [
+        "0",
+        "1/2",
+        "2"
+      ],
+      "logits_bregman_minusD_over_T": [
+        "0",
+        "-1/4",
+        "-1"
+      ],
+      "logits_direct_qk_minus_half_k2_over_T": [
+        "1",
+        "3/4",
+        "0"
+      ],
+      "row_const_shift_half_q2_over_T": "1",
+      "match_up_to_row_const": true,
+      "softmax_standard": [
+        0.259496,
+        0.705385,
+        0.035119
+      ],
+      "softmax_bregman_quad": [
+        0.465836,
+        0.362793,
+        0.171371
+      ],
+      "argmax_standard_1based": 2,
+      "argmax_bregman_1based": 1,
+      "entropy_standard": 0.713866,
+      "entropy_bregman": 1.025992,
+      "lesson": "argmax flips (k2 -> k1) purely from -0.5||k||^2; the two softmaxes differ"
+    },
+    "ex2_nonquadratic_asymmetry_and_decomposition": {
+      "psi": "0.5||x||^2 + softplus(x1)",
+      "q": [
+        0,
+        0
+      ],
+      "k": [
+        "(1,0) and (2,0)"
+      ],
+      "T": 1,
+      "D_kq_k1": 0.620114507,
+      "D_qk_k1": 0.6109440717,
+      "asymmetry_k1": 0.0091704353,
+      "D_kq_k2": 2.4337808305,
+      "D_qk_k2": 2.3278133255,
+      "s_direct": -1.3132616875,
+      "s_decomp": -1.3132616875,
+      "decomp_err": 0,
+      "h": 0.8132616875,
+      "h_lower_bound": 0.3132616875,
+      "h_ge_bound": true
+    },
+    "ex3_KL_identity_check": {
+      "setup": "ex1 logits; p* standard, p_zero quadratic",
+      "p_star": [
+        0.25949646,
+        0.70538451,
+        0.03511903
+      ],
+      "p_zero": [
+        0.46583557,
+        0.3627931,
+        0.17137133
+      ],
+      "KL_direct": 0.261521964215,
+      "KL_formula_ER_over_T_plus_logEexp": 0.261521964215,
+      "abs_diff": "3e-60",
+      "tilt_identity_max_err": "1e-60"
+    },
+    "ex4_F1_F2_counterexample": {
+      "psi": "0.5||x||^2+softplus(x1), b=0",
+      "q": [
+        1,
+        2
+      ],
+      "keys": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "T": 1,
+      "grad_psi_0": [
+        0.5,
+        0
+      ],
+      "psi_0": 0.693147,
+      "F1_scores": [
+        1.231059,
+        2.462117
+      ],
+      "F2_c_eq_psi_scores": [
+        1.731059,
+        3.462117
+      ],
+      "difference": [
+        0.5,
+        1
+      ],
+      "lesson": "F2 with c_theta=psi is NOT F1; difference = <grad psi(0), k> (+ key-independent psi(0)). F2 anchored at c_theta(k)=D_psi(k||0) equals F1 up to a row constant; Delta_tilde at anchor = -psi(0) (key-constant). At W=b=0, F1 logits = q.k exactly.",
+      "reproducible_from": "python src/bregman_check.py (纯 stdlib；tests/test_bregman_check.py 覆盖)"
+    },
+    "lesson_global": "ex1-ex4 are the only numeric results fully recomputable with pure stdlib; all torch-based blocks are marked with reproducible_from=--torch-repro"
+  },
+  "claims": [
+    {
+      "id": "T1",
+      "type": "Theorem",
+      "statement": "softmax_j(-D_psi(k_j||q_i)/T) = softmax_j((<grad psi(q_i),k_j> - psi(k_j))/T); only bilinear score minus key potential matters (psi(q)-<grad psi(q),q> is a row constant)."
+    },
+    {
+      "id": "T2",
+      "type": "Theorem",
+      "statement": "For psi=0.5||x||^2+sum softplus(w_m.x+b_m): s_psi(q,k)=<grad psi(q),k>-psi(k) = q.k - 0.5||k||^2 - sum_m h_m(q,k) - sum_m sigma(z_m(q)) b_m, where the last term depends only on q (vanishes iff b=0); h_m=softplus(z_m(k))-sigma(z_m(q)) z_m(k), 0 < log(1+e^{-|z_m(k)|}) <= h_m <= log2+|z_m(k)|. Hence R_psi:=0.5||k||^2+sum h_m >= 0.5||k||^2 and, modulo the q-only term, s_psi+sum sigma(z_q)b <= s_0 pointwise (b=0: s_psi <= s_0); equivalently s_psi = s_0 + sum_m phi_m with phi_m <= log2. The real constraint is one-sided dominance + shape rigidity (rho . 256 rank-one soft-threshold units, query-gated), not the 177.4 nats budget."
+    },
+    {
+      "id": "T3",
+      "type": "Theorem",
+      "statement": "Quadratic psi: -D/T = (q.k - 0.5||k||^2)/T - 0.5||q||^2/T. Softmax equals standard attention softmax(q.k/T) for a row iff 0.5||k_j||^2 is constant over the row's visible keys. Precisely, psi=0.5||x||^2 does NOT equal standard dot-product attention."
+    },
+    {
+      "id": "T4",
+      "type": "Theorem",
+      "statement": "No differentiable psi:R^d->R (d>=1) and T>0 satisfies softmax_j((<grad psi(q),k_j>-psi(k_j))/T)=softmax_j(q.k_j/T) for all q and all finite key sets. By T2 every member has gap q.k-s_psi >= 0.5||k||^2 (mod q-only term), constant in a row only if ||k_j||^2 is constant in the row; so no member attains q.k+row-constant. In the quadratic subfamily the unique candidate matching the bilinear part is A=I/T and it still leaves -||k||^2/(2T)."
+    },
+    {
+      "id": "T5",
+      "type": "Theorem",
+      "statement": "Row distortion identity: p_psi(j|i) = p*(j|i) exp(-R_psi(q_i,k_j)/T)/E_{p*}[exp(-R_psi/T)] and KL(p*_i||p_psi_i)= E_{p*}[R_psi]/T + log E_{p*}[exp(-R_psi/T)] >=0, invariant to adding any row-constant to R; =0 iff R is constant on the row support."
+    },
+    {
+      "id": "P6",
+      "type": "Proposition",
+      "statement": "Gaussian keys k~N(0,v_k I_d), q~N(0,v_q I_d), T=sqrt(d): sd_k(q.k/T)=sqrt(v_q v_k) (annealed joint sd; conditional sd given q is sqrt(v_k)||q||), sd_k(0.5||k||^2/T)=v_k/sqrt(2), ratio=sqrt(v_k/v_q)/sqrt(2) (0.707 if v_q=v_k; independent of d,T); mean=0.5 sqrt(d) v_k. For ANY key distribution the ratio is invariant to T and to any global logit rescaling."
+    },
+    {
+      "id": "P7",
+      "type": "Proposition",
+      "statement": "Asymmetry: D_psi(k||q)-D_psi(q||k) = sum_m (w_m.(k-q))^2 * integral_0^1 (1-2t) sigma'(z_m(q+t(k-q))) dt; |diff| <= (1/8) (k-q)^T W^T W (k-q) (since sigma'<=1/4 and integral_0^1|1-2t|dt=1/2; V9 measured max ratio 0.038, this script 0.098); vanishes for quadratic psi. Orientation effect comes from the key potential -psi(k), not from asymmetry per se."
+    },
+    {
+      "id": "P8",
+      "type": "Proposition",
+      "statement": "Curvature: H(x)=I+sum sigma'(z_m) w_m w_m^T, eigenvalues in [1, 1+0.25 lambda_max(W^T W)]; lambda_min>=1 with equality iff a direction orthogonal to all rows of W exists (rank W<d; strictly >1 when W full column rank). grad psi is expanding (<grad psi(x)-grad psi(y),x-y> >= ||x-y||^2); R_psi(q,.) is 1-strongly convex in k. s3_step_995: lambda_max(H)<=17.36, mean kappa 9.9 (max 17.2) computed with lambda_min=1 => an upper bound on the true kappa; ||W||_F in [6.9,12.7], row norms 0.41-1.09 (init 0.08)."
+    },
+    {
+      "id": "C9",
+      "type": "Conjecture",
+      "statement": "In causal attention the key potential -psi(k_j)/T acts as a query-independent prior on prefix positions; if key norms correlate with position/token type this becomes a systematic positional/token bias (not measured here; corr(R, 0.5||k||^2)=1.0 for psi_zero and 0.71 for trained shows the penalty stays key-norm dominated)."
+    },
+    {
+      "id": "I_attribution",
+      "type": "Interpretation",
+      "statement": "psi_zero failure is causally localized to the key-norm penalty by the frozen-GPT-2 alpha ablation (alpha 0->1: PPL 45.1->656.6). Trained (221.93) shares the same family and structural bias (T2/T4) and improves over psi_zero by 1.22 nats while remaining KL 10.61 from its own dot-product attention, but no capacity-vs-optimization separation experiment exists yet; hence 'trained's 9.1x gap is mainly structural' is an interpretation to be tested by F1/F2 retraining (P2), not a proven attribution."
+    },
+    {
+      "id": "I_scope",
+      "type": "Interpretation",
+      "statement": "Limits: all torch-based numbers come from our own CPU reconstruction of the roadmap per-head version (psi dim 64, T=8), not from 01's current code (attention.py was changed post-block to single-head dim 768 with T=sqrt(768))."
+    }
+  ],
+  "mechanisms": {
+    "a_scale_key_penalty": {
+      "verdict": "PRIMARY CAUSE FOR psi_zero (proven causally by frozen-GPT-2 alpha ablation); for TRAINED the same structural bias is consistent but not separated from optimization/capacity ([Interpretation])",
+      "verdict_tag": "psi_zero: [Theorem 3 + controlled ablation]; trained: [Interpretation]",
+      "evidence": [
+        "T2,T3,T5,P6",
+        "alpha sweep monotone 3.809->6.487 loss (45.12->656.57 ppl); alpha=0 is standard attention",
+        "psi_zero 3-slice mean loss 6.2725 (ppl 529.8) vs pooled 648.66; single slice 6.487",
+        "real activation (psi_zero own): sd_keypen 7.58 nats vs sd_qk 2.44 nats, mean penalty 18.86 nats, own p* entropy 2.984 -> actual H 1.072, KL 10.35 nats",
+        "trained: same family, loss 6.487->5.267, KL to own p* still 10.61, H 1.034, sd_R 17.61 (shape-rigid query-dependent penalty), no capacity-vs-optimization separation"
+      ]
+    },
+    "b_asymmetry_orientation": {
+      "verdict": "SECONDARY / NOT INDEPENDENT BUG: asymmetry bounded by (1/8)(k-q)^T W^T W (k-q) (P7) and quadratic psi already (symmetrically) owns the key prior; orientation enters through -psi(k)",
+      "evidence": [
+        "P7 constant 1/8 (toy asym 0.00917 at k=(1,0); V9 0.038; script 0.098 of bound)",
+        "corr(R,kn)=1.0 psi_zero, 0.71 trained (key-norm dominated)"
+      ]
+    },
+    "c_optimization_conditioning_temperature": {
+      "verdict": "NOT THE CAUSE (evidence against gradient explosion/optimization failure); optimizer healthy. Attribution of the residual trained gap to the hypothesis class is [Interpretation], to be tested by F1/F2 P2. Temperature cannot fix (P6 + T sweep).",
+      "evidence": [
+        "train loss 6.42->5.26 (first10 mean 6.4633)",
+        "grad_norm max 0.4784<1.0 clip, median 0.0615, mean 0.0672, no NaN, 995 steps",
+        "kappa upper bound 5-17 (lambda_min=1), lambda_max<=17.36",
+        "trained improves slice loss 6.487->5.267 vs psi_zero",
+        "T sweep alpha=1: 4->1213.63, 8->656.57, 16->576.71, 32->1282.23, 64->2783.86"
+      ]
+    }
+  },
+  "fixes": [
+    {
+      "id": "F1",
+      "name": "reference-anchored (centered) Bregman score",
+      "formula": "s^F1(q,k) = -[D_psi(k||q) - D_psi(k||0)]/T = <grad psi(q)-grad psi(0), k>/T + row const",
+      "properties": [
+        "at psi=0.5||x||^2: logits = q.k/T exactly (standard attention)",
+        "keeps psi family, param count, O(d) cost (one constant grad psi(0)=sum sigma(b_m) w_m per layer)",
+        "drops key potential; keys enter linearly, query via nonlinear expanding grad psi(q)-grad psi(0)"
+      ],
+      "predictions": [
+        "P1 (implementation self-check / unit test, NOT a falsifiable scientific prediction): with W=b=0 the algebraic identity requires loss 3.8093 (slice) / pooled 24.36; mismatch only indicates implementation/reconstruction error",
+        "P2 (falsifiable, retraining): faithful 995-5000 step psi-only run under F1 should give test PPL << 221.93 and plausibly <= 24.36*1.01; falsified (key-norm-biased-only explanation) if it still gives >=5x baseline",
+        "P3 (diagnostic): penalty spread sd_j(R^F1)/T = 0 at init (KL=0 to dot-product attention) vs measured 7.58 nats / 10.35 nats in current design"
+      ],
+      "cost_risk": "loses key-side nonlinear geometry (only query-side reparameterization); use F2 if key geometry is essential"
+    },
+    {
+      "id": "F2",
+      "name": "decoupled key potential",
+      "formula": "s^F2(q,k) = [-D_psi(k||q) + c_theta(k)]/T, c_theta unconstrained (linear or small MLP), anchored init c_theta(k)=D_psi(k||0)",
+      "properties": [
+        "with anchor c_theta(k)=D_psi(k||0)=psi(k)-psi(0)-<grad psi(0),k>, F2 == F1 for every psi (up to row constant)",
+        "at W=b=0: D_psi0(k||0)=0.5||k||^2 => logits = q.k/T exactly",
+        "CAUTION: c_theta=psi is NOT F1: F2(c=psi)=<grad psi(q),k>/T + row const; difference from F1 = <grad psi(0),k> (+ key-independent psi(0)), not row-constant when grad psi(0)!=0"
+      ],
+      "counterexample": "psi=0.5||x||^2+softplus(x1), b=0, q=(1,2), k=(1,0)/(2,0), T=1: F1=1.231059/2.462117; F2(c=psi)=1.731059/3.462117; diff=0.5/1.0=<grad psi(0),k> (grad psi(0)=(0.5,0))",
+      "residual_bias": "Delta_tilde(k):=c_theta(k)-D_psi(k||0)-psi(0)=c_theta(k)-psi(k)+<grad psi(0),k>; at anchor c_theta=D_psi(k||0): Delta_tilde == -psi(0) (key-constant, sd_j=0); if anchor written as c_theta=D_psi(k||0)+psi(0) then Delta_tilde == 0",
+      "predictions": [
+        "P1 (implementation self-check): init loss/PPL equals frozen baseline (24.36 pooled / 3.809 slice)",
+        "P2 (falsifiable): across checkpoints val PPL ranks positively with sd_j(Delta_tilde(k_j))/T (predict Spearman >=0.7); any non-flat (key-dependent) learned Delta_tilde re-introduces a key prior and should worsen PPL; falsified if non-flat Delta_tilde improves PPL",
+        "P3: equal-budget F2 > F1 only if key-side geometry helps; otherwise F2 ~= F1"
+      ]
+    }
+  ],
+  "negative_fixes": {
+    "temperature_normalization": "cannot remove key bias: T divides both q.k/T and 0.5||k||^2/T, so the ratio is T-invariant (P6); measured T sweep at alpha=1 best 576.71 ppl at T=16",
+    "jeffreys_symmetrization": "D_J(k||q)=0.5[D_psi(k||q)+D_psi(q||k)]; at quadratic psi, -D_J/T=(q.k-0.5||q||^2-0.5||k||^2)/T -> same key-norm penalty as D(k||q); not a fix"
+  },
+  "limitations": [
+    "重建不是 01 当前代码：CPU 重建按路线图 per-head 版（psi dim 64, T=8）编写；复现了 3 切片排序（std 3.6564/zero 6.2725/trained 5.1496）和 01 日志末步 train loss 量级（step 999=5.2573），但当前 attention.py 已改为单头 dim=768（post-block, 无法加载 64 维 psi，参数 2,362,368 会触发 train.py WARNING）",
+    "切片与 pooled 不可直接比且偏移方向翻转：标准 1.85x 更难、trained 0.873x 更易、psi_zero 1.012x；相对差值捕获 pooled 对数差的 81.6%/66.0%；绝对值不外推到全 test",
+    "KL 诊断是三模型各自对自身点积注意力的距离；zero/trained/std 激活不同（残差流漂移），跨模型比较有混淆；稳健表述限于各自激活内",
+    "G1 报告均值 0.579、逐层 0.1984(layer 11)-0.9732(layer 6)；用 _compute_hessian_deviation 公式在 s3_step_995 上自算 q~N(0,0.1^2)=1.55、N(0,I)=1.41、N(0,9I)=0.96；G1 规格是 100 个 val batch 的平均激活 h_bar，口径不同，不可精确复算；保持只引用报告值、不作证据",
+    "命题 6 的 1/sqrt(2) 用各向同性高斯、sd_k 为退火联合标准差；真实 key 更重尾/各向异性；实测比值 2.7 才是本模型的数",
+    "C9 未测量；F1/F2 未重训：P1 是自检，P2/P3 是待检验预测",
+    "纯 stdlib 机检覆盖 toy/恒等式/F1-F2 反例/01 JSON 统计/切片相对差值（29 checks, 10 pytest）；torch 依赖读数由 --torch-repro 可选复跑（本修订已实跑核对）；不写文件",
+    "本轮写入仅 4 个文件：notes/34、results/34、src/bregman_check.py、tests/test_bregman_check.py（后两者为 V9 审稿后经允许新增）；未改 01/13/14 与 notes/36"
+  ],
+  "g1_scale_check": {
+    "formula": "_compute_hessian_deviation from 01 train.py: ||H-I||_F/||I||_F at q samples",
+    "results": {
+      "q_std_0.1": {
+        "mean": 1.5512,
+        "note": "matches torch.randn(16,64)*0.1 used in train.py logging"
+      },
+      "q_std_1.0": {
+        "mean": 1.4103
+      },
+      "q_std_3.0": {
+        "mean": 0.9577
+      }
+    },
+    "g1_spec_note": "G1 reported per-layer 0.3526..0.9732? corrected: min 0.1984 (layer 11), max 0.9732 (layer 6), mean 0.579. Spec per reviewer: average activations h_bar over 100 val batches, not N(0,s^2) samples; deviation shrinks as q scale grows, so 0.579 vs 1.55 is not contradictory but NOT reproducible exactly from the checkpoint. Kept as: report value only, not used as evidence.",
+    "reproducible_from": "python src/bregman_check.py --torch-repro (可选；CPU 只读；需 torch + 本地 HF gpt2 缓存 + 01 checkpoints；确定性 seed)"
+  },
+  "reproducibility": {
+    "default_check": "python src/bregman_check.py  (pure stdlib; 29 checks; prints JSON; exit 0 iff all pass)",
+    "pytest": "python -m pytest -q tests/test_bregman_check.py  (10 tests)",
+    "torch_repro": "python src/bregman_check.py --torch-repro  (optional; CPU-only; torch + local HF gpt2 cache + 01 checkpoints; deterministic seeds; prints JSON to stdout; default path never imports torch)",
+    "verification_runs": {
+      "stdlib_checks": "29/29 PASS",
+      "pytest_bregman_check": "10 passed in ~1.3s",
+      "torch_repro": "multislice/alpha/T/spectrum/diagnostics/g1 reproduced; matches JSON"
+    },
+    "torch_dependent_blocks": [
+      "cpu_reproduction (multislice + single slice)",
+      "ablation_alpha_sweep_T8",
+      "ablation_temperature_sweep_alpha1",
+      "checkpoint_spectrum_s3_step_995",
+      "activation_diagnostics (standard/zero/trained)",
+      "g1_scale_check"
+    ]
+  },
+  "review_response": {
+    "M1": "F2 anchored at c_theta(k)=D_psi(k||0); residual bias Delta_tilde(k)=c_theta(k)-D_psi(k||0)-psi(0)=c_theta(k)-psi(k)+<grad psi(0),k>; counterexample added (notes 34 section 4 + ex4); F1 unchanged",
+    "M2": "Attribution downgraded: psi_zero causally proven; trained marked [Interpretation] (notes 34 section 0/3.1/3.3/6; JSON claims I_attribution; mechanisms verdicts)",
+    "M3": "Added src/bregman_check.py + tests/test_bregman_check.py; 3-slice reproduction added; slice/pooled offset flip stated; '656.57~648.66' downgraded; reproducible_from added to torch-dependent JSON blocks",
+    "m1": "Theorem 2 includes -sum sigma(z_q)b residual and proof",
+    "m2": "P8 lambda_min condition + kappa is upper bound (lambda_min=1)",
+    "m3": "P7 constant 1/8 with proof",
+    "m4": "Section 2.3 mean rows separated (mean_pen vs mean_R)",
+    "m5": "G1 range 0.1984-0.9732 (layer 11 min, layer 6 max)",
+    "m6": "first10 mean 6.4633; alpha=0.1 is 1.65x",
+    "m7": "standard column replaced by standard's own activation diagnostics (H=2.006, sd_qk=3.704, sd_keypen=8.660, mean_pen=21.82)",
+    "m8": "F1/F2 P1 relabeled implementation self-check",
+    "m9": "q~N(0,0.1^2) corrected (was mis-written 0.01^2); multi-scale 1.55/1.41/0.96; G1 spec h_bar",
+    "m10": "995 checkpoint vs 999 log sources; val PPL source s3_train_log.txt",
+    "m11": "one-sided dominance + shape rigidity wording (not budget)",
+    "m12": "Theorem 4 corollary rewritten (no member attains q.k+row const)"
+  }
+}

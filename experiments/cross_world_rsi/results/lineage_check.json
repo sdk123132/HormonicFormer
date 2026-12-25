@@ -1,0 +1,5213 @@
+{
+  "meta": {
+    "module": "src/lineage_check.py",
+    "version": "V2 (revised after notes/07_review_e.md)",
+    "arithmetic": "fractions.Fraction (exact)",
+    "dependencies": "stdlib only",
+    "deterministic": true,
+    "scope": {
+      "finite_instances_of_theorems": [
+        "A Theorem 1 / Corollary 1' (zero transfer)",
+        "A Theorem 2 (T1-failure negative bound)",
+        "02 Lemma 1(a)(c) / Theorem 1(1)(2)(3) (transport bounds)",
+        "02 Proposition 3(b) (certificate margin, explicit mapping)",
+        "02 Conjecture 1 (real Delta sign flip threshold lambda*=1592/425)",
+        "A Proposition 3 / 3' (institutional invariance)"
+      ],
+      "self_consistent_toys": [
+        "exact binomial union bound (not 02 Lemma 2 / Theorem 2; no KL saving)",
+        "transport-prior bound (02 Lemma 1(c) twice; no verbatim form in 02)",
+        "lineage acceptance-gate payoff toy (not 03 Theorem 2 (E7)/(E8), not 03 Lemma 2 soundness, not 03 Def 5 gamma_g)"
+      ],
+      "not_machine_checked": [
+        "02 Lemma 2 / Theorem 2 / Corollary 2.1 / Proposition 2.2 / Proposition 4 / Proposition 5",
+        "03 Theorem 1 / Proposition 1.4 / Proposition 4.2 / Proposition 3(a)(b) / Definition 5"
+      ]
+    }
+  },
+  "zero_transfer": {
+    "model": {
+      "Z": [
+        "z0",
+        "z1",
+        "z2",
+        "z3"
+      ],
+      "labels": {
+        "z0": 0,
+        "z1": 0,
+        "z2": 1,
+        "z3": 1
+      },
+      "H": [
+        "h0",
+        "h1"
+      ],
+      "A": [
+        "z2",
+        "z3"
+      ],
+      "target_risks": {
+        "t0": {
+          "h0": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "h1": {
+            "exact": "3/4",
+            "approx": 0.75
+          }
+        },
+        "t1": {
+          "h0": {
+            "exact": "3/4",
+            "approx": 0.75
+          },
+          "h1": {
+            "exact": "1/4",
+            "approx": 0.25
+          }
+        }
+      },
+      "V_mm_n0": {
+        "exact": "1/2",
+        "approx": 0.5
+      },
+      "V_mm_n1": {
+        "exact": "3/8",
+        "approx": 0.375
+      },
+      "baseline_g_n1": {
+        "0": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "1": {
+          "exact": "1",
+          "approx": 1.0
+        }
+      },
+      "symmetry_note": "R_t0(h)+R_t1(h)=1 对一切 h（本世界对称性）；G_max=tau/4 与 eps=0 时 G=0 全部依赖此对称性，非 Theorem 1 内容。",
+      "tau_note": "表中 tau = TV(L_0, L_1)（L_i 为 E=D_S 全样本律）= tau_E（E=全样本时）；一般 E=F(D_S) 有 tau_E <= tau。"
+    },
+    "n0_table": [
+      {
+        "m": 1,
+        "eps": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "tau_single": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "tau": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "m_eps_cap": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "bound": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_min": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "n_functions": 16,
+        "n_attaining_max": 16,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 1,
+        "eps": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "tau_single": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "tau": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "m_eps_cap": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "bound": {
+          "exact": "1/8",
+          "approx": 0.125
+        },
+        "g_max": {
+          "exact": "1/16",
+          "approx": 0.0625
+        },
+        "g_min": {
+          "exact": "-1/16",
+          "approx": -0.0625
+        },
+        "n_functions": 16,
+        "n_attaining_max": 4,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 1,
+        "eps": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "tau_single": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "tau": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "m_eps_cap": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "bound": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "g_max": {
+          "exact": "1/8",
+          "approx": 0.125
+        },
+        "g_min": {
+          "exact": "-1/8",
+          "approx": -0.125
+        },
+        "n_functions": 16,
+        "n_attaining_max": 4,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 1,
+        "eps": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "tau_single": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "tau": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "m_eps_cap": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "bound": {
+          "exact": "3/8",
+          "approx": 0.375
+        },
+        "g_max": {
+          "exact": "3/16",
+          "approx": 0.1875
+        },
+        "g_min": {
+          "exact": "-3/16",
+          "approx": -0.1875
+        },
+        "n_functions": 16,
+        "n_attaining_max": 4,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 2,
+        "eps": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "tau_single": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "tau": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "m_eps_cap": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "bound": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_min": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "n_functions": 65536,
+        "n_attaining_max": 65536,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 2,
+        "eps": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "tau_single": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "tau": {
+          "exact": "7/16",
+          "approx": 0.4375
+        },
+        "m_eps_cap": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "bound": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "g_max": {
+          "exact": "7/64",
+          "approx": 0.109375
+        },
+        "g_min": {
+          "exact": "-7/64",
+          "approx": -0.109375
+        },
+        "n_functions": 65536,
+        "n_attaining_max": 1024,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 2,
+        "eps": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "tau_single": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "tau": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "m_eps_cap": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "g_max": {
+          "exact": "3/16",
+          "approx": 0.1875
+        },
+        "g_min": {
+          "exact": "-3/16",
+          "approx": -0.1875
+        },
+        "n_functions": 65536,
+        "n_attaining_max": 1024,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 2,
+        "eps": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "tau_single": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "tau": {
+          "exact": "15/16",
+          "approx": 0.9375
+        },
+        "m_eps_cap": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "g_max": {
+          "exact": "15/64",
+          "approx": 0.234375
+        },
+        "g_min": {
+          "exact": "-15/64",
+          "approx": -0.234375
+        },
+        "n_functions": 65536,
+        "n_attaining_max": 1024,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 3,
+        "eps": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "tau_single": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "tau": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "m_eps_cap": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "bound": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_min": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "n_functions": 18446744073709551616,
+        "n_attaining_max": 18446744073709551616,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 3,
+        "eps": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "tau_single": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "tau": {
+          "exact": "37/64",
+          "approx": 0.578125
+        },
+        "m_eps_cap": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "bound": {
+          "exact": "3/8",
+          "approx": 0.375
+        },
+        "g_max": {
+          "exact": "37/256",
+          "approx": 0.14453125
+        },
+        "g_min": {
+          "exact": "-37/256",
+          "approx": -0.14453125
+        },
+        "n_functions": 18446744073709551616,
+        "n_attaining_max": 1125899906842624,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 3,
+        "eps": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "tau_single": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "tau": {
+          "exact": "7/8",
+          "approx": 0.875
+        },
+        "m_eps_cap": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "g_max": {
+          "exact": "7/32",
+          "approx": 0.21875
+        },
+        "g_min": {
+          "exact": "-7/32",
+          "approx": -0.21875
+        },
+        "n_functions": 18446744073709551616,
+        "n_attaining_max": 1125899906842624,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 3,
+        "eps": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "tau_single": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "tau": {
+          "exact": "63/64",
+          "approx": 0.984375
+        },
+        "m_eps_cap": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "g_max": {
+          "exact": "63/256",
+          "approx": 0.24609375
+        },
+        "g_min": {
+          "exact": "-63/256",
+          "approx": -0.24609375
+        },
+        "n_functions": 18446744073709551616,
+        "n_attaining_max": 1125899906842624,
+        "mode": "exhaustive_dp",
+        "passed": true
+      },
+      {
+        "m": 4,
+        "eps": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "tau_single": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "tau": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "m_eps_cap": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "bound": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_min": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "n_functions": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "n_attaining_max": null,
+        "mode": "closed_form",
+        "passed": true
+      },
+      {
+        "m": 4,
+        "eps": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "tau_single": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "tau": {
+          "exact": "175/256",
+          "approx": 0.68359375
+        },
+        "m_eps_cap": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "g_max": {
+          "exact": "175/1024",
+          "approx": 0.1708984375
+        },
+        "g_min": {
+          "exact": "-175/1024",
+          "approx": -0.1708984375
+        },
+        "n_functions": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "n_attaining_max": null,
+        "mode": "closed_form",
+        "passed": true
+      },
+      {
+        "m": 4,
+        "eps": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "tau_single": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "tau": {
+          "exact": "15/16",
+          "approx": 0.9375
+        },
+        "m_eps_cap": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "g_max": {
+          "exact": "15/64",
+          "approx": 0.234375
+        },
+        "g_min": {
+          "exact": "-15/64",
+          "approx": -0.234375
+        },
+        "n_functions": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "n_attaining_max": null,
+        "mode": "closed_form",
+        "passed": true
+      },
+      {
+        "m": 4,
+        "eps": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "tau_single": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "tau": {
+          "exact": "255/256",
+          "approx": 0.99609375
+        },
+        "m_eps_cap": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "g_max": {
+          "exact": "255/1024",
+          "approx": 0.2490234375
+        },
+        "g_min": {
+          "exact": "-255/1024",
+          "approx": -0.2490234375
+        },
+        "n_functions": 115792089237316195423570985008687907853269984665640564039457584007913129639936,
+        "n_attaining_max": null,
+        "mode": "closed_form",
+        "passed": true
+      }
+    ],
+    "e_forms": [
+      {
+        "form": "constant",
+        "tau_E": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_min": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "n_E_values": 1,
+        "n_functions": 2,
+        "bound_m2": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "passed": true
+      },
+      {
+        "form": "count_ones",
+        "tau_E": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_min": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "n_E_values": 3,
+        "n_functions": 8,
+        "bound_m2": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "passed": true
+      },
+      {
+        "form": "any_one_label",
+        "tau_E": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_min": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "n_E_values": 2,
+        "n_functions": 4,
+        "bound_m2": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "passed": true
+      },
+      {
+        "form": "all_one_label",
+        "tau_E": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "g_min": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "n_E_values": 2,
+        "n_functions": 4,
+        "bound_m2": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "passed": true
+      },
+      {
+        "form": "which_one_point",
+        "tau_E": {
+          "exact": "7/16",
+          "approx": 0.4375
+        },
+        "g_max": {
+          "exact": "7/64",
+          "approx": 0.109375
+        },
+        "g_min": {
+          "exact": "-7/64",
+          "approx": -0.109375
+        },
+        "n_E_values": 3,
+        "n_functions": 8,
+        "bound_m2": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "passed": true
+      },
+      {
+        "form": "full_sample",
+        "tau_E": {
+          "exact": "7/16",
+          "approx": 0.4375
+        },
+        "g_max": {
+          "exact": "7/64",
+          "approx": 0.109375
+        },
+        "g_min": {
+          "exact": "-7/64",
+          "approx": -0.109375
+        },
+        "n_E_values": 7,
+        "n_functions": 128,
+        "bound_m2": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "passed": true
+      }
+    ],
+    "n1_table": [
+      {
+        "eps": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "m": 2,
+        "bound": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "E_prime": {
+          "tau_E": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "g_max": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "g_min": {
+            "exact": "-1/4",
+            "approx": -0.25
+          },
+          "n_functions": 4,
+          "n_attaining_max": 1,
+          "V_mm": {
+            "exact": "3/8",
+            "approx": 0.375
+          },
+          "passed": true
+        },
+        "E_full_sample": {
+          "g_max": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "g_min": {
+            "exact": "-1/4",
+            "approx": -0.25
+          },
+          "n_functions": 4294967296,
+          "n_attaining_max": 1073741824,
+          "passed": true
+        }
+      },
+      {
+        "eps": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "m": 2,
+        "bound": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "E_prime": {
+          "tau_E": {
+            "exact": "7/16",
+            "approx": 0.4375
+          },
+          "g_max": {
+            "exact": "7/128",
+            "approx": 0.0546875
+          },
+          "g_min": {
+            "exact": "-39/128",
+            "approx": -0.3046875
+          },
+          "n_functions": 64,
+          "n_attaining_max": 1,
+          "V_mm": {
+            "exact": "3/8",
+            "approx": 0.375
+          },
+          "passed": true
+        },
+        "E_full_sample": {
+          "g_max": {
+            "exact": "7/128",
+            "approx": 0.0546875
+          },
+          "g_min": {
+            "exact": "-39/128",
+            "approx": -0.3046875
+          },
+          "n_functions": 4294967296,
+          "n_attaining_max": 262144,
+          "passed": true
+        }
+      },
+      {
+        "eps": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "m": 2,
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "E_prime": {
+          "tau_E": {
+            "exact": "3/4",
+            "approx": 0.75
+          },
+          "g_max": {
+            "exact": "3/32",
+            "approx": 0.09375
+          },
+          "g_min": {
+            "exact": "-11/32",
+            "approx": -0.34375
+          },
+          "n_functions": 64,
+          "n_attaining_max": 1,
+          "V_mm": {
+            "exact": "3/8",
+            "approx": 0.375
+          },
+          "passed": true
+        },
+        "E_full_sample": {
+          "g_max": {
+            "exact": "3/32",
+            "approx": 0.09375
+          },
+          "g_min": {
+            "exact": "-11/32",
+            "approx": -0.34375
+          },
+          "n_functions": 4294967296,
+          "n_attaining_max": 262144,
+          "passed": true
+        }
+      },
+      {
+        "eps": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "m": 2,
+        "bound": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "E_prime": {
+          "tau_E": {
+            "exact": "15/16",
+            "approx": 0.9375
+          },
+          "g_max": {
+            "exact": "15/128",
+            "approx": 0.1171875
+          },
+          "g_min": {
+            "exact": "-47/128",
+            "approx": -0.3671875
+          },
+          "n_functions": 64,
+          "n_attaining_max": 1,
+          "V_mm": {
+            "exact": "3/8",
+            "approx": 0.375
+          },
+          "passed": true
+        },
+        "E_full_sample": {
+          "g_max": {
+            "exact": "15/128",
+            "approx": 0.1171875
+          },
+          "g_min": {
+            "exact": "-47/128",
+            "approx": -0.3671875
+          },
+          "n_functions": 4294967296,
+          "n_attaining_max": 262144,
+          "passed": true
+        }
+      }
+    ],
+    "asymmetric_target_class": {
+      "t0_risks": {
+        "h0": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "h1": {
+          "exact": "3/4",
+          "approx": 0.75
+        }
+      },
+      "t1_risks": {
+        "h0": {
+          "exact": "9/10",
+          "approx": 0.9
+        },
+        "h1": {
+          "exact": "1/10",
+          "approx": 0.1
+        }
+      },
+      "V_mm": {
+        "exact": "17/40",
+        "approx": 0.425
+      },
+      "p_star": {
+        "exact": "1",
+        "approx": 1.0
+      },
+      "rows": [
+        {
+          "eps": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "tau": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "bound": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "g_max": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "g_min": {
+            "exact": "-3/20",
+            "approx": -0.15
+          },
+          "passed": true
+        },
+        {
+          "eps": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "tau": {
+            "exact": "7/16",
+            "approx": 0.4375
+          },
+          "bound": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "g_max": {
+            "exact": "7/64",
+            "approx": 0.109375
+          },
+          "g_min": {
+            "exact": "-83/320",
+            "approx": -0.259375
+          },
+          "passed": true
+        },
+        {
+          "eps": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "tau": {
+            "exact": "3/4",
+            "approx": 0.75
+          },
+          "bound": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "g_max": {
+            "exact": "3/16",
+            "approx": 0.1875
+          },
+          "g_min": {
+            "exact": "-27/80",
+            "approx": -0.3375
+          },
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "boundary_eps0": {
+      "n0_sup_gain": {
+        "exact": "0",
+        "approx": 0.0
+      },
+      "n0_min_gain": {
+        "exact": "0",
+        "approx": 0.0
+      },
+      "n0_distinct_values": [
+        "0"
+      ],
+      "n1_full_sample_sup_gain": {
+        "exact": "0",
+        "approx": 0.0
+      },
+      "n1_count_attaining_max": 1073741824,
+      "pointwise_eps0": {
+        "rho_h1_Delta0": {
+          "exact": "-1/4",
+          "approx": -0.25
+        },
+        "rho_h1_Delta1": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "rho_h0_Delta0": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "rho_h0_Delta1": {
+          "exact": "-1/4",
+          "approx": -0.25
+        }
+      }
+    },
+    "pointwise": {
+      "eps": {
+        "exact": "1/4",
+        "approx": 0.25
+      },
+      "best_receiver_pattern": {
+        "('z0', 'z0')": "h0",
+        "('z0', 'z1')": "h0",
+        "('z0', 'z2')": "h0",
+        "('z0', 'z3')": "h1",
+        "('z1', 'z0')": "h0",
+        "('z1', 'z1')": "h0",
+        "('z1', 'z2')": "h0",
+        "('z1', 'z3')": "h0",
+        "('z2', 'z0')": "h0",
+        "('z2', 'z1')": "h0",
+        "('z2', 'z2')": "h0",
+        "('z2', 'z3')": "h0",
+        "('z3', 'z0')": "h1",
+        "('z3', 'z1')": "h0",
+        "('z3', 'z2')": "h0",
+        "('z3', 'z3')": "h1"
+      },
+      "risk_scenario0": {
+        "exact": "1/4",
+        "approx": 0.25
+      },
+      "risk_scenario1": {
+        "exact": "17/32",
+        "approx": 0.53125
+      },
+      "Delta_0": {
+        "exact": "1/4",
+        "approx": 0.25
+      },
+      "Delta_1": {
+        "exact": "-1/32",
+        "approx": -0.03125
+      },
+      "G": {
+        "exact": "7/64",
+        "approx": 0.109375
+      },
+      "tau": {
+        "exact": "7/16",
+        "approx": 0.4375
+      }
+    },
+    "corollary_1prime": {
+      "minimax_inf_sup_mixed": {
+        "exact": "1/2",
+        "approx": 0.5
+      },
+      "baseline_minimax_inf_sup_mixed": {
+        "exact": "1/2",
+        "approx": 0.5
+      },
+      "deterministic_sup": {
+        "exact": "3/4",
+        "approx": 0.75
+      },
+      "families_equal_on_grid": true,
+      "grid_points": 17,
+      "note": "17 点有理网格穷举 + 分段线性最小值在 p=1/2（交点）；确定性 p in {0,1} 的 sup = 3/4。"
+    }
+  },
+  "positive_transfer": {
+    "model": {
+      "X": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mechanism_P_Y1_given_X": {
+        "1": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "2": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "3": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "4": {
+          "exact": "1",
+          "approx": 1.0
+        }
+      },
+      "H": [
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5"
+      ],
+      "P_S": {
+        "1": {
+          "exact": "1/10",
+          "approx": 0.1
+        },
+        "2": {
+          "exact": "2/5",
+          "approx": 0.4
+        },
+        "3": {
+          "exact": "1/5",
+          "approx": 0.2
+        },
+        "4": {
+          "exact": "3/10",
+          "approx": 0.3
+        }
+      },
+      "P_t_host": {
+        "lam": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "dist": {
+          "1": {
+            "exact": "1/10",
+            "approx": 0.1
+          },
+          "2": {
+            "exact": "7/20",
+            "approx": 0.35
+          },
+          "3": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "4": {
+            "exact": "3/10",
+            "approx": 0.3
+          }
+        }
+      },
+      "D_S_counts": {
+        "1,0": 2,
+        "1,1": 0,
+        "2,0": 2,
+        "2,1": 6,
+        "3,0": 3,
+        "3,1": 1,
+        "4,0": 0,
+        "4,1": 6
+      },
+      "m_S": 20,
+      "source_error_counts_kS": {
+        "h1": 7,
+        "h2": 5,
+        "h3": 9,
+        "h4": 7,
+        "h5": 13
+      },
+      "source_prior_Q": {
+        "h1": {
+          "exact": "64/401",
+          "approx": 0.159600997506
+        },
+        "h2": {
+          "exact": "256/401",
+          "approx": 0.638403990025
+        },
+        "h3": {
+          "exact": "16/401",
+          "approx": 0.039900249377
+        },
+        "h4": {
+          "exact": "64/401",
+          "approx": 0.159600997506
+        },
+        "h5": {
+          "exact": "1/401",
+          "approx": 0.002493765586
+        }
+      },
+      "R_S": {
+        "h1": {
+          "exact": "7/20",
+          "approx": 0.35
+        },
+        "h2": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "h3": {
+          "exact": "9/20",
+          "approx": 0.45
+        },
+        "h4": {
+          "exact": "7/20",
+          "approx": 0.35
+        },
+        "h5": {
+          "exact": "13/20",
+          "approx": 0.65
+        }
+      },
+      "R_t_host": {
+        "h1": {
+          "exact": "3/8",
+          "approx": 0.375
+        },
+        "h2": {
+          "exact": "11/40",
+          "approx": 0.275
+        },
+        "h3": {
+          "exact": "9/20",
+          "approx": 0.45
+        },
+        "h4": {
+          "exact": "13/40",
+          "approx": 0.325
+        },
+        "h5": {
+          "exact": "5/8",
+          "approx": 0.625
+        }
+      },
+      "PB_note": "精确二项并界是自洽玩具（自洽精确并集界），不是 02 引理 2/定理 2 的 ln/sqrt 型 PAC-Bayes 界，也不含 KL 节省 S(Q)。"
+    },
+    "source_prior_consistency": {
+      "kS": {
+        "h1": 7,
+        "h2": 5,
+        "h3": 9,
+        "h4": 7,
+        "h5": 13
+      },
+      "empirical_equals_population": true,
+      "empirical": {
+        "h1": {
+          "exact": "7/20",
+          "approx": 0.35
+        },
+        "h2": {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        "h3": {
+          "exact": "9/20",
+          "approx": 0.45
+        },
+        "h4": {
+          "exact": "7/20",
+          "approx": 0.35
+        },
+        "h5": {
+          "exact": "13/20",
+          "approx": 0.65
+        }
+      }
+    },
+    "transport": {
+      "C_density_ratio": {
+        "exact": "5/4",
+        "approx": 1.25
+      },
+      "pointwise_likelihood_ratio_sup": {
+        "exact": "5/4",
+        "approx": 1.25
+      },
+      "ratios_over_H": {
+        "h1": {
+          "exact": "15/14",
+          "approx": 1.071428571429
+        },
+        "h2": {
+          "exact": "11/10",
+          "approx": 1.1
+        },
+        "h3": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "h4": {
+          "exact": "13/14",
+          "approx": 0.928571428571
+        },
+        "h5": {
+          "exact": "25/26",
+          "approx": 0.961538461538
+        }
+      },
+      "max_ratio_over_H": {
+        "exact": "11/10",
+        "approx": 1.1
+      },
+      "max_ratio_over_full_16": {
+        "exact": "11/10",
+        "approx": 1.1
+      },
+      "bound_holds_all_H": true,
+      "bound_holds_full_16": true,
+      "tightness_note": "风险比在 H 与 16 个 labeling 上都只达 11/10 < C=5/4：标签随机，任一假设在每个 x 上至少付 min(p,1-p) 的不可约损失；C 是逐点似然比上确界（在 x=3 处达到）。"
+    },
+    "tv_bound": {
+      "TV": {
+        "exact": "1/20",
+        "approx": 0.05
+      },
+      "overlap": {
+        "exact": "19/20",
+        "approx": 0.95
+      },
+      "max_abs_diff_over_H": {
+        "exact": "1/40",
+        "approx": 0.025
+      },
+      "max_abs_diff_over_full_16": {
+        "exact": "1/40",
+        "approx": 0.025
+      },
+      "tightness_note": "TV 上界 L*TV=1/20 未被达到（actual max=1/40）：在 2 个 x 点非零的差异要求假设在两点同时取 0 损失，而随机标签下每点最小损失为 1/4。"
+    },
+    "delta_table": [
+      {
+        "n": 0,
+        "lam": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "E_uniform": {
+          "exact": "41/100",
+          "approx": 0.41
+        },
+        "E_Q": {
+          "exact": "4921/16040",
+          "approx": 0.306795511222
+        },
+        "Delta": {
+          "exact": "8277/80200",
+          "approx": 0.103204488778
+        },
+        "passed": true
+      },
+      {
+        "n": 1,
+        "lam": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "E_uniform": {
+          "exact": "161753/403200",
+          "approx": 0.401173115079
+        },
+        "E_Q": {
+          "exact": "17127204363602723/55995617763241200",
+          "approx": 0.30586687044
+        },
+        "Delta": {
+          "exact": "7969519854270133/83620122526440192",
+          "approx": 0.095306244639
+        },
+        "passed": true
+      },
+      {
+        "n": 2,
+        "lam": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "E_uniform": {
+          "exact": "802806941/2042040000",
+          "approx": 0.393139674541
+        },
+        "E_Q": {
+          "exact": "11270476205253342858436329521843766767997615799/36957629837904075893710045640289491800286400000",
+          "approx": 0.304956682955
+        },
+        "Delta": {
+          "exact": "250694950848644597070345964166502719592272597/2842894602915698145670003510791499369252800000",
+          "approx": 0.088182991586
+        },
+        "passed": true
+      },
+      {
+        "n": 3,
+        "lam": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "E_uniform": {
+          "exact": "6442831293665077/16701594624000000",
+          "approx": 0.38576144606
+        },
+        "E_Q": {
+          "exact": "248891008154898959172430894362652333133291589274882221311091995921984953624630800654743239027360107/818522412630234170883329154521257577317644406046938025218264066296736826275963650578297670400000000",
+          "approx": 0.304073540705
+        },
+        "Delta": {
+          "exact": "2407081729464109575167689376017078665183348736738583370371329100295779302716778728389986203957502973/29466806854688430151799849562765272783435198617689768907857506386682525745934691420818716134400000000",
+          "approx": 0.081687905355
+        },
+        "passed": true
+      },
+      {
+        "n": 4,
+        "lam": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "E_uniform": {
+          "exact": "364551754282913532143442811/961972908570342789120000000",
+          "approx": 0.378962599711
+        },
+        "E_Q": {
+          "exact": "136960674007659123135185532866023876064373077567437536157496417333882427077014880813673808371470541703475099808563287476829435374286398732375636307401139513/451682499855016435394029630714110885146310143408203396644871588570519719476603486722821464587632820273828482129895038776735985503258701665883448524800000000",
+          "approx": 0.30322333509
+        },
+        "Delta": {
+          "exact": "276631539470194004549644887733518315599487729549383122401257438474201619700389329990948540949711785692928277992215798235935592973728609922659209494027211/3652419136293933439843905369655883168299003855052857654810282387362693149406497197219580576180319301405621149298342631617811203530393814009839206400000000",
+          "approx": 0.075739264621
+        },
+        "passed": true
+      }
+    ],
+    "erm_rule_table": [
+      {
+        "n": 1,
+        "E_base": {
+          "exact": "1159/3200",
+          "approx": 0.3621875
+        },
+        "E_prior": {
+          "exact": "231/800",
+          "approx": 0.28875
+        },
+        "Delta": {
+          "exact": "47/640",
+          "approx": 0.0734375
+        },
+        "passed": true
+      },
+      {
+        "n": 2,
+        "E_base": {
+          "exact": "18291/51200",
+          "approx": 0.35724609375
+        },
+        "E_prior": {
+          "exact": "37337/128000",
+          "approx": 0.2916953125
+        },
+        "Delta": {
+          "exact": "16781/256000",
+          "approx": 0.06555078125
+        },
+        "passed": true
+      }
+    ],
+    "pac_bayes": [
+      {
+        "n": 1,
+        "delta_each": {
+          "exact": "1/50",
+          "approx": 0.02
+        },
+        "eta": {
+          "h1": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h2": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h3": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h4": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h5": {
+            "exact": "1",
+            "approx": 1.0
+          }
+        },
+        "eta_minimal": {
+          "h1": true,
+          "h2": true,
+          "h3": true,
+          "h4": true,
+          "h5": true
+        },
+        "eta_max": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "eta_max_lt_half": false,
+        "eta_max_lt_max_risk": false,
+        "prob_good": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "prob_good_lt_1": false,
+        "n_good_states": 6,
+        "n_states": 6,
+        "adv_excess_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "adv_tight_attained": true,
+        "stats": {
+          "uniform": {
+            "actual_mean": {
+              "exact": "161753/403200",
+              "approx": 0.401173115079
+            },
+            "rhat_mean": {
+              "exact": "277/1008",
+              "approx": 0.274801587302
+            },
+            "max_excess_on_good": {
+              "exact": "-251/360",
+              "approx": -0.697222222222
+            },
+            "max_excess_tight_all": {
+              "exact": "-7/40",
+              "approx": -0.175
+            }
+          },
+          "Q": {
+            "actual_mean": {
+              "exact": "17127204363602723/55995617763241200",
+              "approx": 0.30586687044
+            },
+            "rhat_mean": {
+              "exact": "1328963823535171/5599561776324120",
+              "approx": 0.237333540841
+            },
+            "max_excess_on_good": {
+              "exact": "-7421/10680",
+              "approx": -0.694850187266
+            },
+            "max_excess_tight_all": {
+              "exact": "-1547/10680",
+              "approx": -0.144850187266
+            }
+          }
+        },
+        "passed": true
+      },
+      {
+        "n": 2,
+        "delta_each": {
+          "exact": "1/50",
+          "approx": 0.02
+        },
+        "eta": {
+          "h1": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h2": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h3": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h4": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h5": {
+            "exact": "1",
+            "approx": 1.0
+          }
+        },
+        "eta_minimal": {
+          "h1": true,
+          "h2": true,
+          "h3": true,
+          "h4": true,
+          "h5": true
+        },
+        "eta_max": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "eta_max_lt_half": false,
+        "eta_max_lt_max_risk": false,
+        "prob_good": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "prob_good_lt_1": false,
+        "n_good_states": 21,
+        "n_states": 21,
+        "adv_excess_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "adv_tight_attained": true,
+        "stats": {
+          "uniform": {
+            "actual_mean": {
+              "exact": "802806941/2042040000",
+              "approx": 0.393139674541
+            },
+            "rhat_mean": {
+              "exact": "34444981/125664000",
+              "approx": 0.274103808569
+            },
+            "max_excess_on_good": {
+              "exact": "-437/680",
+              "approx": -0.642647058824
+            },
+            "max_excess_tight_all": {
+              "exact": "-93/680",
+              "approx": -0.136764705882
+            }
+          },
+          "Q": {
+            "actual_mean": {
+              "exact": "11270476205253342858436329521843766767997615799/36957629837904075893710045640289491800286400000",
+              "approx": 0.304956682955
+            },
+            "rhat_mean": {
+              "exact": "473754416520896182859147031038408179853/1994884533142472600625602964465972072000",
+              "approx": 0.237484630639
+            },
+            "max_excess_on_good": {
+              "exact": "-44471/64040",
+              "approx": -0.694425359151
+            },
+            "max_excess_tight_all": {
+              "exact": "-239/2628",
+              "approx": -0.090943683409
+            }
+          }
+        },
+        "passed": true
+      },
+      {
+        "n": 3,
+        "delta_each": {
+          "exact": "1/50",
+          "approx": 0.02
+        },
+        "eta": {
+          "h1": {
+            "exact": "2/3",
+            "approx": 0.666666666667
+          },
+          "h2": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h3": {
+            "exact": "2/3",
+            "approx": 0.666666666667
+          },
+          "h4": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "h5": {
+            "exact": "2/3",
+            "approx": 0.666666666667
+          }
+        },
+        "eta_minimal": {
+          "h1": true,
+          "h2": true,
+          "h3": true,
+          "h4": true,
+          "h5": true
+        },
+        "eta_max": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "eta_max_lt_half": false,
+        "eta_max_lt_max_risk": false,
+        "prob_good": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "prob_good_lt_1": false,
+        "n_good_states": 56,
+        "n_states": 56,
+        "adv_excess_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "adv_tight_attained": true,
+        "stats": {
+          "uniform": {
+            "actual_mean": {
+              "exact": "6442831293665077/16701594624000000",
+              "approx": 0.38576144606
+            },
+            "rhat_mean": {
+              "exact": "170976037144303/626309798400000",
+              "approx": 0.272989561366
+            },
+            "max_excess_on_good": {
+              "exact": "-809/1320",
+              "approx": -0.612878787879
+            },
+            "max_excess_tight_all": {
+              "exact": "-109/1080",
+              "approx": -0.100925925926
+            }
+          },
+          "Q": {
+            "actual_mean": {
+              "exact": "248891008154898959172430894362652333133291589274882221311091995921984953624630800654743239027360107/818522412630234170883329154521257577317644406046938025218264066296736826275963650578297670400000000",
+              "approx": 0.304073540705
+            },
+            "rhat_mean": {
+              "exact": "96407461496479475479313348400014797822527882649549479089069509512428249468617312873049259134607757/405168594251965914587247931488022500772233980993234322483040712816884729006602007036257346848000000",
+              "approx": 0.237944062951
+            },
+            "max_excess_on_good": {
+              "exact": "-29629/42680",
+              "approx": -0.694212746017
+            },
+            "max_excess_tight_all": {
+              "exact": "-4291/78780",
+              "approx": -0.054468139122
+            }
+          }
+        },
+        "passed": true
+      },
+      {
+        "n": 4,
+        "delta_each": {
+          "exact": "1/50",
+          "approx": 0.02
+        },
+        "eta": {
+          "h1": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "h2": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "h3": {
+            "exact": "3/4",
+            "approx": 0.75
+          },
+          "h4": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "h5": {
+            "exact": "1/2",
+            "approx": 0.5
+          }
+        },
+        "eta_minimal": {
+          "h1": true,
+          "h2": true,
+          "h3": true,
+          "h4": true,
+          "h5": true
+        },
+        "eta_max": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "eta_max_lt_half": false,
+        "eta_max_lt_max_risk": false,
+        "prob_good": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "prob_good_lt_1": false,
+        "n_good_states": 126,
+        "n_states": 126,
+        "adv_excess_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "adv_tight_attained": true,
+        "stats": {
+          "uniform": {
+            "actual_mean": {
+              "exact": "364551754282913532143442811/961972908570342789120000000",
+              "approx": 0.378962599711
+            },
+            "rhat_mean": {
+              "exact": "95036006733512497267747/349808330389215559680000",
+              "approx": 0.271680227363
+            },
+            "max_excess_on_good": {
+              "exact": "-329/1000",
+              "approx": -0.329
+            },
+            "max_excess_tight_all": {
+              "exact": "-2/25",
+              "approx": -0.08
+            }
+          },
+          "Q": {
+            "actual_mean": {
+              "exact": "136960674007659123135185532866023876064373077567437536157496417333882427077014880813673808371470541703475099808563287476829435374286398732375636307401139513/451682499855016435394029630714110885146310143408203396644871588570519719476603486722821464587632820273828482129895038776735985503258701665883448524800000000",
+              "approx": 0.30322333509
+            },
+            "rhat_mean": {
+              "exact": "20152223341030152354826117243250701675931941252816412213802460685877496824101808518137581238694202017073555615477438335384625081772144411233328778865631/84479270546449457991402050632315003456292420836945772439813888136630870226297410234941670434095914016302085186389346404626431203851378117060495360000000",
+              "approx": 0.238546370141
+            },
+            "max_excess_on_good": {
+              "exact": "-113709/256040",
+              "approx": -0.444106389627
+            },
+            "max_excess_tight_all": {
+              "exact": "-158/4375",
+              "approx": -0.036114285714
+            }
+          }
+        },
+        "passed": true
+      },
+      {
+        "n": 8,
+        "delta_each": {
+          "exact": "1/50",
+          "approx": 0.02
+        },
+        "eta": {
+          "h1": {
+            "exact": "3/8",
+            "approx": 0.375
+          },
+          "h2": {
+            "exact": "3/8",
+            "approx": 0.375
+          },
+          "h3": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "h4": {
+            "exact": "3/8",
+            "approx": 0.375
+          },
+          "h5": {
+            "exact": "3/8",
+            "approx": 0.375
+          }
+        },
+        "eta_minimal": {
+          "h1": true,
+          "h2": true,
+          "h3": true,
+          "h4": true,
+          "h5": true
+        },
+        "eta_max": {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        "eta_max_lt_half": false,
+        "eta_max_lt_max_risk": true,
+        "prob_good": {
+          "exact": "834926649313321/838860800000000",
+          "approx": 0.995310126917
+        },
+        "prob_good_lt_1": true,
+        "n_good_states": 1172,
+        "n_states": 1287,
+        "adv_excess_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "adv_tight_attained": true,
+        "stats": {
+          "uniform": {
+            "actual_mean": {
+              "exact": "299216105222967440702430653286593465079862257047952539293626010917553134088691271328042159812891704532036232295731035645097365428895089317033/839022908269521144745276564383313498779731066712943024956266261123305334367696659910258139810907301993390738576309349088846099251200000000000",
+              "approx": 0.35662447625
+            },
+            "rhat_mean": {
+              "exact": "2814248188482554341494954950873712747205516515476583831272025367885661402898886070515913726158409640736864190964078240317115989073712404406073/10571688644195966423790484711229750084624611440583082114448954890153647213032977914869252561617432005116723306061497798519460850565120000000000",
+              "approx": 0.266206117414
+            },
+            "max_excess_on_good": {
+              "exact": "-127/1292",
+              "approx": -0.098297213622
+            },
+            "max_excess_tight_all": {
+              "exact": "-31/1000",
+              "approx": -0.031
+            }
+          },
+          "Q": {
+            "actual_mean": {
+              "exact": "19298611762166713046650395954263279364983616951046657827697102492438806376606268843683287403528555131536281751470195874103861181325692092021023550915964497134007254450732222059735159693539597899994341656306921982534485253395143684966039975219169700917350098426341593768975117434468232955191988029361027916341859226750351978017462390610444146818743830232864878411657533811850844084932340835348812853114869693978529427470391262901336669862621873267379960088498014680375792805336438790134218633429843281509206468359790380793623985226896638459519868224168498505637765515180156510732399026613426397994318599900228091669583893014737845788413033367349140744889480135072749169535854077556702522007863641030712576050988694396693197290590855528910577003528952049349928901/64288526087224913603786555638051805405797738570141347913907364368166067751238932673657914791583969530584908952465184935276169504380224480265840023204631404294342701175403564087532348798188491210916622214205880384355792316353309678625046971955519193625616491396206216347448564416867565335278145065598315905410039125143600452889163678256385276175724573161694549693022871046812393304137373542814296868253548368212654440077868729386018312497423982475229951417703240362093386906541661020311473124242997734579316041410234813137445965770153205871760519220910289379384361986639458215846583745446974498472943673119741860327788249275300753624491786504296222566819711854171942141310963428995739937954568303926562088675905283873312592054136429801692219883651072000000000000",
+              "approx": 0.30018749747
+            },
+            "rhat_mean": {
+              "exact": "49068199228975765111146402404135984671247881009135528433911728860635626867973520706793416861958272842925126541895554295901939349067035098740707413699098311237470138450276107917145365667240613802306164680121166159630003162014756891929085105128538298069202070777549203505574883005213996058083779335665208658915655875183639448811877095173014138950247412420205904940269162152668865238096651409348164362902971490012383247915129227616594443106321129719355387335001112430200132291169924148245182108009498712898192055236801171842689781192695025729353568496742229525317910105940349280201003457424734855047184409924392727850199111747609743346179677785609082014684518667578116302747291554828479277441741299724128477396818849537557314016038224408784376502350845786311/203373908092831335939345657011963574090657488121670772559891697093309505397611377917996630260301697290768748070181851049559234141217375218328556588543960660195320303613943133996179648850680115184323881605156054488487527494711681625462803998467366402915492997362330253226562160060952090523166445432280901918351330629032933007146764348664658745929342865337048969324041855831237206365307562376433193724505863048346001202359522727487325021345177256256461204699956471994221590289904340325555892329388496835213425837240944016758235948784135920634464329571700640218228977212487609426612836498203076455894921619435455570300807469789948921655410415691677651978171243725829433239413379611514156268243865439013514563525055467632509544317283318470444528435200000000000",
+              "approx": 0.241270867483
+            },
+            "max_excess_on_good": {
+              "exact": "-82/425",
+              "approx": -0.192941176471
+            },
+            "max_excess_tight_all": {
+              "exact": "-14869/1515560",
+              "approx": -0.009810894983
+            }
+          }
+        },
+        "passed": true
+      },
+      {
+        "n": 16,
+        "delta_each": {
+          "exact": "1/50",
+          "approx": 0.02
+        },
+        "eta": {
+          "h1": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "h2": {
+            "exact": "5/16",
+            "approx": 0.3125
+          },
+          "h3": {
+            "exact": "5/16",
+            "approx": 0.3125
+          },
+          "h4": {
+            "exact": "5/16",
+            "approx": 0.3125
+          },
+          "h5": {
+            "exact": "1/4",
+            "approx": 0.25
+          }
+        },
+        "eta_minimal": {
+          "h1": true,
+          "h2": true,
+          "h3": true,
+          "h4": true,
+          "h5": true
+        },
+        "eta_max": {
+          "exact": "5/16",
+          "approx": 0.3125
+        },
+        "eta_max_lt_half": true,
+        "eta_max_lt_max_risk": true,
+        "prob_good": {
+          "exact": "27586973848648819162604947569/28147497671065600000000000000",
+          "approx": 0.980086193488
+        },
+        "prob_good_lt_1": true,
+        "n_good_states": 10538,
+        "n_states": 20349,
+        "adv_excess_max": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "adv_tight_attained": true,
+        "stats": {
+          "uniform": {
+            "actual_mean": {
+              "exact": null,
+              "approx": 0.328952150646,
+              "exact_omitted_bits": 6534
+            },
+            "rhat_mean": {
+              "exact": null,
+              "approx": 0.259076500475,
+              "exact_omitted_bits": 6521
+            },
+            "max_excess_on_good": {
+              "exact": "-10117/393736",
+              "approx": -0.02569488185
+            },
+            "max_excess_tight_all": {
+              "exact": "-311/210320",
+              "approx": -0.001478699125
+            }
+          },
+          "Q": {
+            "actual_mean": {
+              "exact": null,
+              "approx": 0.295689113099,
+              "exact_omitted_bits": 24418
+            },
+            "rhat_mean": {
+              "exact": null,
+              "approx": 0.246026244754,
+              "exact_omitted_bits": 24426
+            },
+            "max_excess_on_good": {
+              "exact": "-12643097/377589800",
+              "approx": -0.033483682557
+            },
+            "max_excess_tight_all": {
+              "exact": "-239/262724",
+              "approx": -0.000909699913
+            }
+          }
+        },
+        "passed": true
+      }
+    ],
+    "transport_prior_bound": [
+      {
+        "n": 1,
+        "C": {
+          "exact": "5/4",
+          "approx": 1.25
+        },
+        "R_S_Gibbs_Q": {
+          "exact": "2333/8020",
+          "approx": 0.290897755611
+        },
+        "max_excess": {
+          "exact": "-77/1335",
+          "approx": -0.057677902622
+        },
+        "max_excess_transport_only": {
+          "exact": "-2911/57680",
+          "approx": -0.050468099861
+        },
+        "bound_min": {
+          "exact": "2333/6408",
+          "approx": 0.364076154806
+        },
+        "bound_max": {
+          "exact": "2333/3728",
+          "approx": 0.62580472103
+        },
+        "passed": true
+      },
+      {
+        "n": 2,
+        "C": {
+          "exact": "5/4",
+          "approx": 1.25
+        },
+        "R_S_Gibbs_Q": {
+          "exact": "2333/8020",
+          "approx": 0.290897755611
+        },
+        "max_excess": {
+          "exact": "-1823/32080",
+          "approx": -0.056826683292
+        },
+        "max_excess_transport_only": {
+          "exact": "-5087/108880",
+          "approx": -0.046721160911
+        },
+        "bound_min": {
+          "exact": "2333/6416",
+          "approx": 0.363622194514
+        },
+        "bound_max": {
+          "exact": "2333/2384",
+          "approx": 0.97860738255
+        },
+        "passed": true
+      }
+    ],
+    "threshold_family": {
+      "lam_grid": [
+        {
+          "n": 0,
+          "rows": [
+            {
+              "lam": {
+                "exact": "0",
+                "approx": 0.0
+              },
+              "C": {
+                "exact": "1",
+                "approx": 1.0
+              },
+              "Delta": {
+                "exact": "1194/10025",
+                "approx": 0.119102244389
+              }
+            },
+            {
+              "lam": {
+                "exact": "1/4",
+                "approx": 0.25
+              },
+              "C": {
+                "exact": "9/8",
+                "approx": 1.125
+              },
+              "Delta": {
+                "exact": "17829/160400",
+                "approx": 0.111153366584
+              }
+            },
+            {
+              "lam": {
+                "exact": "1/2",
+                "approx": 0.5
+              },
+              "C": {
+                "exact": "5/4",
+                "approx": 1.25
+              },
+              "Delta": {
+                "exact": "8277/80200",
+                "approx": 0.103204488778
+              }
+            },
+            {
+              "lam": {
+                "exact": "3/4",
+                "approx": 0.75
+              },
+              "C": {
+                "exact": "11/8",
+                "approx": 1.375
+              },
+              "Delta": {
+                "exact": "15279/160400",
+                "approx": 0.095255610973
+              }
+            },
+            {
+              "lam": {
+                "exact": "1",
+                "approx": 1.0
+              },
+              "C": {
+                "exact": "3/2",
+                "approx": 1.5
+              },
+              "Delta": {
+                "exact": "3501/40100",
+                "approx": 0.087306733167
+              }
+            },
+            {
+              "lam": {
+                "exact": "5/4",
+                "approx": 1.25
+              },
+              "C": {
+                "exact": "13/8",
+                "approx": 1.625
+              },
+              "Delta": {
+                "exact": "12729/160400",
+                "approx": 0.079357855362
+              }
+            },
+            {
+              "lam": {
+                "exact": "3/2",
+                "approx": 1.5
+              },
+              "C": {
+                "exact": "7/4",
+                "approx": 1.75
+              },
+              "Delta": {
+                "exact": "5727/80200",
+                "approx": 0.071408977556
+              }
+            },
+            {
+              "lam": {
+                "exact": "2",
+                "approx": 2.0
+              },
+              "C": {
+                "exact": "2",
+                "approx": 2.0
+              },
+              "Delta": {
+                "exact": "1113/20050",
+                "approx": 0.055511221945
+              }
+            },
+            {
+              "lam": {
+                "exact": "5/2",
+                "approx": 2.5
+              },
+              "C": {
+                "exact": "9/4",
+                "approx": 2.25
+              },
+              "Delta": {
+                "exact": "3177/80200",
+                "approx": 0.039613466334
+              }
+            },
+            {
+              "lam": {
+                "exact": "3",
+                "approx": 3.0
+              },
+              "C": {
+                "exact": "5/2",
+                "approx": 2.5
+              },
+              "Delta": {
+                "exact": "951/40100",
+                "approx": 0.023715710723
+              }
+            },
+            {
+              "lam": {
+                "exact": "7/2",
+                "approx": 3.5
+              },
+              "C": {
+                "exact": "11/4",
+                "approx": 2.75
+              },
+              "Delta": {
+                "exact": "627/80200",
+                "approx": 0.007817955112
+              }
+            },
+            {
+              "lam": {
+                "exact": "4",
+                "approx": 4.0
+              },
+              "C": {
+                "exact": "3",
+                "approx": 3.0
+              },
+              "Delta": {
+                "exact": "-81/10025",
+                "approx": -0.008079800499
+              }
+            }
+          ]
+        },
+        {
+          "n": 1,
+          "rows": [
+            {
+              "lam": {
+                "exact": "0",
+                "approx": 0.0
+              },
+              "C": {
+                "exact": "1",
+                "approx": 1.0
+              },
+              "Delta": {
+                "exact": "8124027120990973/74660823684321600",
+                "approx": 0.10881244969
+              }
+            },
+            {
+              "lam": {
+                "exact": "1/4",
+                "approx": 0.25
+              },
+              "C": {
+                "exact": "9/8",
+                "approx": 1.125
+              },
+              "Delta": {
+                "exact": "170740608739017491/1672402450528803840",
+                "approx": 0.102093015162
+              }
+            },
+            {
+              "lam": {
+                "exact": "1/2",
+                "approx": 0.5
+              },
+              "C": {
+                "exact": "5/4",
+                "approx": 1.25
+              },
+              "Delta": {
+                "exact": "7969519854270133/83620122526440192",
+                "approx": 0.095306244639
+              }
+            },
+            {
+              "lam": {
+                "exact": "3/4",
+                "approx": 0.75
+              },
+              "C": {
+                "exact": "11/8",
+                "approx": 1.375
+              },
+              "Delta": {
+                "exact": "67239805704251501/760182932058547200",
+                "approx": 0.088452138122
+              }
+            },
+            {
+              "lam": {
+                "exact": "1",
+                "approx": 1.0
+              },
+              "C": {
+                "exact": "3/2",
+                "approx": 1.5
+              },
+              "Delta": {
+                "exact": "42610042228396693/522625765790251200",
+                "approx": 0.08153069561
+              }
+            },
+            {
+              "lam": {
+                "exact": "5/4",
+                "approx": 1.25
+              },
+              "C": {
+                "exact": "13/8",
+                "approx": 1.625
+              },
+              "Delta": {
+                "exact": "89045774878536433/1194573178949145600",
+                "approx": 0.074541917103
+              }
+            },
+            {
+              "lam": {
+                "exact": "3/2",
+                "approx": 1.5
+              },
+              "C": {
+                "exact": "7/4",
+                "approx": 1.75
+              },
+              "Delta": {
+                "exact": "28215855411649517/418100612632200960",
+                "approx": 0.067485802601
+              }
+            },
+            {
+              "lam": {
+                "exact": "2",
+                "approx": 2.0
+              },
+              "C": {
+                "exact": "2",
+                "approx": 2.0
+              },
+              "Delta": {
+                "exact": "27788830197683941/522625765790251200",
+                "approx": 0.053171565615
+              }
+            },
+            {
+              "lam": {
+                "exact": "5/2",
+                "approx": 2.5
+              },
+              "C": {
+                "exact": "9/4",
+                "approx": 2.25
+              },
+              "Delta": {
+                "exact": "80668300111051309/2090503063161004800",
+                "approx": 0.03858798465
+              }
+            },
+            {
+              "lam": {
+                "exact": "3",
+                "approx": 3.0
+              },
+              "C": {
+                "exact": "5/2",
+                "approx": 2.5
+              },
+              "Delta": {
+                "exact": "354415821565673/14932164736864320",
+                "approx": 0.023735059706
+              }
+            },
+            {
+              "lam": {
+                "exact": "7/2",
+                "approx": 3.5
+              },
+              "C": {
+                "exact": "11/4",
+                "approx": 2.75
+              },
+              "Delta": {
+                "exact": "233832019677461/27149390430662400",
+                "approx": 0.008612790783
+              }
+            },
+            {
+              "lam": {
+                "exact": "4",
+                "approx": 4.0
+              },
+              "C": {
+                "exact": "3",
+                "approx": 3.0
+              },
+              "Delta": {
+                "exact": "-28544391091/4210818722880",
+                "approx": -0.006778822117
+              }
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "rows": [
+            {
+              "lam": {
+                "exact": "0",
+                "approx": 0.0
+              },
+              "C": {
+                "exact": "1",
+                "approx": 1.0
+              },
+              "Delta": {
+                "exact": "461369245578632110472211301998658284024092389/4619703729738009486713755705036186475035800000",
+                "approx": 0.099869877501
+              }
+            },
+            {
+              "lam": {
+                "exact": "1/4",
+                "approx": 0.25
+              },
+              "C": {
+                "exact": "9/8",
+                "approx": 1.125
+              },
+              "Delta": {
+                "exact": "3839562264390987836823903233727051356838917/40808977046684969930942769513087085493760000",
+                "approx": 0.094086216863
+              }
+            },
+            {
+              "lam": {
+                "exact": "1/2",
+                "approx": 0.5
+              },
+              "C": {
+                "exact": "5/4",
+                "approx": 1.25
+              },
+              "Delta": {
+                "exact": "250694950848644597070345964166502719592272597/2842894602915698145670003510791499369252800000",
+                "approx": 0.088182991586
+              }
+            },
+            {
+              "lam": {
+                "exact": "3/4",
+                "approx": 0.75
+              },
+              "C": {
+                "exact": "11/8",
+                "approx": 1.375
+              },
+              "Delta": {
+                "exact": "694076001501757075830838770931300314762502169/8447458248663788775705153289209026697208320000",
+                "approx": 0.082163886588
+              }
+            },
+            {
+              "lam": {
+                "exact": "1",
+                "approx": 1.0
+              },
+              "C": {
+                "exact": "3/2",
+                "approx": 1.5
+              },
+              "Delta": {
+                "exact": "13009186102841513012359223770821854852327607/171100138138444795804213174260599499075400000",
+                "approx": 0.07603258679
+              }
+            },
+            {
+              "lam": {
+                "exact": "5/4",
+                "approx": 1.25
+              },
+              "C": {
+                "exact": "13/8",
+                "approx": 1.625
+              },
+              "Delta": {
+                "exact": "20635004974994997520425554973260238909250410781/295661038703232607149680365122315934402291200000",
+                "approx": 0.069792777112
+              }
+            },
+            {
+              "lam": {
+                "exact": "3/2",
+                "approx": 1.5
+              },
+              "C": {
+                "exact": "7/4",
+                "approx": 1.75
+              },
+              "Delta": {
+                "exact": "468978592692653392264080887355643143930574183/7391525967580815178742009128057898360057280000",
+                "approx": 0.063448142474
+              }
+            },
+            {
+              "lam": {
+                "exact": "2",
+                "approx": 2.0
+              },
+              "C": {
+                "exact": "2",
+                "approx": 2.0
+              },
+              "Delta": {
+                "exact": "6660179085967604089801298074273621916429789/131991535135371699620393020143891042143880000",
+                "approx": 0.050459137998
+              }
+            },
+            {
+              "lam": {
+                "exact": "5/2",
+                "approx": 2.5
+              },
+              "C": {
+                "exact": "9/4",
+                "approx": 2.25
+              },
+              "Delta": {
+                "exact": "21761035354393687197125381370519197876121379/586629045046096442757302311750626853972800000",
+                "approx": 0.037095052722
+              }
+            },
+            {
+              "lam": {
+                "exact": "3",
+                "approx": 3.0
+              },
+              "C": {
+                "exact": "5/2",
+                "approx": 2.5
+              },
+              "Delta": {
+                "exact": "108033462565116917177680094150811909461157817/4619703729738009486713755705036186475035800000",
+                "approx": 0.023385366007
+              }
+            },
+            {
+              "lam": {
+                "exact": "7/2",
+                "approx": 3.5
+              },
+              "C": {
+                "exact": "11/4",
+                "approx": 2.75
+              },
+              "Delta": {
+                "exact": "345907050943377208429418261177965132331661647/36957629837904075893710045640289491800286400000",
+                "approx": 0.009359557214
+              }
+            },
+            {
+              "lam": {
+                "exact": "4",
+                "approx": 4.0
+              },
+              "C": {
+                "exact": "3",
+                "approx": 3.0
+              },
+              "Delta": {
+                "exact": "-110088707822283797819563468419/22227146630659937289581298040000",
+                "approx": -0.004952894299
+              }
+            }
+          ]
+        }
+      ],
+      "thresholds": {
+        "n0": {
+          "formula": "Delta_0(lam) = (4776 - 1275*lam)/40100",
+          "exact_threshold": {
+            "exact": "1592/425",
+            "approx": 3.745882352941
+          },
+          "density_ratio_at_threshold": {
+            "exact": "1221/425",
+            "approx": 2.872941176471
+          },
+          "delta_at_0": {
+            "exact": "1194/10025",
+            "approx": 0.119102244389
+          },
+          "delta_at_4": {
+            "exact": "-81/10025",
+            "approx": -0.008079800499
+          },
+          "formula_matches_grid": true,
+          "label": "02 猜想 1（真实 Delta 符号翻转）的有限精确实例；不是 02 命题 3(b) 的证书边际阈值（见 certificate_margin_02prop3b）。"
+        },
+        "n1": {
+          "crossing": "bracket",
+          "lo": {
+            "exact": "253729587/67108864",
+            "approx": 3.780865475535
+          },
+          "hi": {
+            "exact": "63432397/16777216",
+            "approx": 3.780865490437
+          },
+          "delta_lo": {
+            "exact": "108986549639434307637263/470739440813439084055705461719040",
+            "approx": 2.32e-10
+          },
+          "delta_hi": {
+            "exact": "-434974136147716642057/1910468509794801477498804633600",
+            "approx": -2.28e-10
+          },
+          "approx": 3.78086548
+        },
+        "n2": {
+          "crossing": "bracket",
+          "lo": {
+            "exact": "256895291/67108864",
+            "approx": 3.828038141131
+          },
+          "hi": {
+            "exact": "64223823/16777216",
+            "approx": 3.828038156033
+          },
+          "delta_lo": {
+            "exact": "81067816197363862765562539683949692245662686057219848189/243455933646481362901094709788635675225942879308677392965304320000",
+            "approx": 3.33e-10
+          },
+          "delta_hi": {
+            "exact": "-295597497519616436225911950373168723289288773789426505999/3116562007728952268387897679995146422814246457221573322892902400000",
+            "approx": -9.5e-11
+          },
+          "approx": 3.82803815
+        }
+      },
+      "negative_example": {
+        "lam": {
+          "exact": "4",
+          "approx": 4.0
+        },
+        "n": 0,
+        "E_uniform": {
+          "exact": "41/100",
+          "approx": 0.41
+        },
+        "E_Q": {
+          "exact": "3353/8020",
+          "approx": 0.418079800499
+        },
+        "Delta": {
+          "exact": "-81/10025",
+          "approx": -0.008079800499
+        },
+        "C": {
+          "exact": "3",
+          "approx": 3.0
+        },
+        "passed": true
+      }
+    },
+    "certificate_margin_02prop3b": {
+      "b0": {
+        "exact": "41/100",
+        "approx": 0.41
+      },
+      "r_s_R_S_Gibbs_Q": {
+        "exact": "2333/8020",
+        "approx": 0.290897755611
+      },
+      "eps_star": {
+        "exact": "11665/16441",
+        "approx": 0.709506721002
+      },
+      "lam_cert": {
+        "exact": "9552/11665",
+        "approx": 0.81885983712
+      },
+      "lam_star_real_delta": {
+        "exact": "1592/425",
+        "approx": 3.745882352941
+      },
+      "M_B_at_host": {
+        "exact": "7439/160400",
+        "approx": 0.046377805486
+      },
+      "M_B_at_lam1": {
+        "exact": "-2113/80200",
+        "approx": -0.026346633416
+      },
+      "rows": [
+        {
+          "lam": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "eps_B": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "1194/10025",
+            "approx": 0.119102244389
+          },
+          "M_B_positive": true
+        },
+        {
+          "lam": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "eps_B": {
+            "exact": "8/9",
+            "approx": 0.888888888889
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "26543/320800",
+            "approx": 0.082740024938
+          },
+          "M_B_positive": true
+        },
+        {
+          "lam": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "eps_B": {
+            "exact": "4/5",
+            "approx": 0.8
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "7439/160400",
+            "approx": 0.046377805486
+          },
+          "M_B_positive": true
+        },
+        {
+          "lam": {
+            "exact": "3/4",
+            "approx": 0.75
+          },
+          "eps_B": {
+            "exact": "8/11",
+            "approx": 0.727272727273
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "3213/320800",
+            "approx": 0.010015586035
+          },
+          "M_B_positive": true
+        },
+        {
+          "lam": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "eps_B": {
+            "exact": "2/3",
+            "approx": 0.666666666667
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "-2113/80200",
+            "approx": -0.026346633416
+          },
+          "M_B_positive": false
+        },
+        {
+          "lam": {
+            "exact": "5/4",
+            "approx": 1.25
+          },
+          "eps_B": {
+            "exact": "8/13",
+            "approx": 0.615384615385
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "-20117/320800",
+            "approx": -0.062708852868
+          },
+          "M_B_positive": false
+        },
+        {
+          "lam": {
+            "exact": "3/2",
+            "approx": 1.5
+          },
+          "eps_B": {
+            "exact": "4/7",
+            "approx": 0.571428571429
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "-15891/160400",
+            "approx": -0.099071072319
+          },
+          "M_B_positive": false
+        },
+        {
+          "lam": {
+            "exact": "2",
+            "approx": 2.0
+          },
+          "eps_B": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "-6889/40100",
+            "approx": -0.171795511222
+          },
+          "M_B_positive": false
+        },
+        {
+          "lam": {
+            "exact": "5/2",
+            "approx": 2.5
+          },
+          "eps_B": {
+            "exact": "4/9",
+            "approx": 0.444444444444
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "-39221/160400",
+            "approx": -0.244519950125
+          },
+          "M_B_positive": false
+        },
+        {
+          "lam": {
+            "exact": "3",
+            "approx": 3.0
+          },
+          "eps_B": {
+            "exact": "2/5",
+            "approx": 0.4
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "-25443/80200",
+            "approx": -0.317244389027
+          },
+          "M_B_positive": false
+        },
+        {
+          "lam": {
+            "exact": "7/2",
+            "approx": 3.5
+          },
+          "eps_B": {
+            "exact": "4/11",
+            "approx": 0.363636363636
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "-62551/160400",
+            "approx": -0.38996882793
+          },
+          "M_B_positive": false
+        },
+        {
+          "lam": {
+            "exact": "4",
+            "approx": 4.0
+          },
+          "eps_B": {
+            "exact": "1/3",
+            "approx": 0.333333333333
+          },
+          "eps_star": {
+            "exact": "11665/16441",
+            "approx": 0.709506721002
+          },
+          "M_B": {
+            "exact": "-9277/20050",
+            "approx": -0.462693266833
+          },
+          "M_B_positive": false
+        }
+      ],
+      "equivalence_ok": true,
+      "passed_margin": true,
+      "passed_thresholds_distinct_and_conservative": true,
+      "note": "02 命 3(b) 的证书边际阈值 eps_B*=r_S/b0=11665/16441（lam_cert=9552/11665≈0.8189）与 02 猜想 1 的真实 Delta 翻转阈值 lam*=1592/425≈3.7459 不是同一个量；两者不可互相替代。"
+    },
+    "pac_bayes_nontrivial_n16": {
+      "passed": true,
+      "eta_max": {
+        "exact": "5/16",
+        "approx": 0.3125
+      },
+      "prob_good": {
+        "exact": "27586973848648819162604947569/28147497671065600000000000000",
+        "approx": 0.980086193488
+      }
+    }
+  },
+  "institutional_invariance": {
+    "discrete": {
+      "coincident": {
+        "const_best": [
+          "lr2"
+        ],
+        "const_best_loss": {
+          "exact": "3",
+          "approx": 3.0
+        },
+        "avg": {
+          "lr1": {
+            "exact": "7",
+            "approx": 7.0
+          },
+          "lr2": {
+            "exact": "3",
+            "approx": 3.0
+          },
+          "lr3": {
+            "exact": "8",
+            "approx": 8.0
+          }
+        },
+        "per_q": [
+          {
+            "q": {
+              "exact": "1/2",
+              "approx": 0.5
+            },
+            "min_loss": {
+              "exact": "3",
+              "approx": 3.0
+            },
+            "max_loss": {
+              "exact": "8",
+              "approx": 8.0
+            },
+            "max_gain": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "argmin_rules": [
+              [
+                "lr2",
+                "lr2"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "q": {
+              "exact": "3/4",
+              "approx": 0.75
+            },
+            "min_loss": {
+              "exact": "3",
+              "approx": 3.0
+            },
+            "max_loss": {
+              "exact": "8",
+              "approx": 8.0
+            },
+            "max_gain": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "argmin_rules": [
+              [
+                "lr2",
+                "lr2"
+              ]
+            ],
+            "passed": true
+          },
+          {
+            "q": {
+              "exact": "1",
+              "approx": 1.0
+            },
+            "min_loss": {
+              "exact": "3",
+              "approx": 3.0
+            },
+            "max_loss": {
+              "exact": "17/2",
+              "approx": 8.5
+            },
+            "max_gain": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "argmin_rules": [
+              [
+                "lr2",
+                "lr2"
+              ]
+            ],
+            "passed": true
+          }
+        ]
+      },
+      "separated": {
+        "const_best": [
+          "lr2"
+        ],
+        "const_best_loss": {
+          "exact": "5",
+          "approx": 5.0
+        },
+        "avg": {
+          "lr1": {
+            "exact": "15/2",
+            "approx": 7.5
+          },
+          "lr2": {
+            "exact": "5",
+            "approx": 5.0
+          },
+          "lr3": {
+            "exact": "13/2",
+            "approx": 6.5
+          }
+        },
+        "oracle": {
+          "exact": "5/2",
+          "approx": 2.5
+        },
+        "oracle_gap": {
+          "exact": "5/2",
+          "approx": 2.5
+        },
+        "per_q": [
+          {
+            "q": {
+              "exact": "1/2",
+              "approx": 0.5
+            },
+            "min_loss": {
+              "exact": "5",
+              "approx": 5.0
+            },
+            "max_gain": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "formula": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "best_rule": {
+              "A": "lr2",
+              "B": "lr2"
+            },
+            "all_gains": [
+              {
+                "exact": "-5/2",
+                "approx": -2.5
+              },
+              {
+                "exact": "-5/4",
+                "approx": -1.25
+              },
+              {
+                "exact": "-2",
+                "approx": -2.0
+              },
+              {
+                "exact": "-5/4",
+                "approx": -1.25
+              },
+              {
+                "exact": "0",
+                "approx": 0.0
+              },
+              {
+                "exact": "-3/4",
+                "approx": -0.75
+              },
+              {
+                "exact": "-2",
+                "approx": -2.0
+              },
+              {
+                "exact": "-3/4",
+                "approx": -0.75
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              }
+            ],
+            "passed": true
+          },
+          {
+            "q": {
+              "exact": "5/13",
+              "approx": 0.384615384615
+            },
+            "min_loss": {
+              "exact": "5",
+              "approx": 5.0
+            },
+            "max_gain": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "formula": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "best_rule": {
+              "A": "lr2",
+              "B": "lr2"
+            },
+            "all_gains": [
+              {
+                "exact": "-5/2",
+                "approx": -2.5
+              },
+              {
+                "exact": "-31/26",
+                "approx": -1.192307692308
+              },
+              {
+                "exact": "-35/13",
+                "approx": -2.692307692308
+              },
+              {
+                "exact": "-17/13",
+                "approx": -1.307692307692
+              },
+              {
+                "exact": "0",
+                "approx": 0.0
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              },
+              {
+                "exact": "-17/13",
+                "approx": -1.307692307692
+              },
+              {
+                "exact": "0",
+                "approx": 0.0
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              }
+            ],
+            "passed": true
+          },
+          {
+            "q": {
+              "exact": "3/5",
+              "approx": 0.6
+            },
+            "min_loss": {
+              "exact": "5",
+              "approx": 5.0
+            },
+            "max_gain": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "formula": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "best_rule": {
+              "A": "lr2",
+              "B": "lr2"
+            },
+            "all_gains": [
+              {
+                "exact": "-5/2",
+                "approx": -2.5
+              },
+              {
+                "exact": "-13/10",
+                "approx": -1.3
+              },
+              {
+                "exact": "-7/5",
+                "approx": -1.4
+              },
+              {
+                "exact": "-6/5",
+                "approx": -1.2
+              },
+              {
+                "exact": "0",
+                "approx": 0.0
+              },
+              {
+                "exact": "-1/10",
+                "approx": -0.1
+              },
+              {
+                "exact": "-13/5",
+                "approx": -2.6
+              },
+              {
+                "exact": "-7/5",
+                "approx": -1.4
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              }
+            ],
+            "passed": true
+          },
+          {
+            "q": {
+              "exact": "8/13",
+              "approx": 0.615384615385
+            },
+            "min_loss": {
+              "exact": "5",
+              "approx": 5.0
+            },
+            "max_gain": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "formula": {
+              "exact": "0",
+              "approx": 0.0
+            },
+            "best_rule": {
+              "A": "lr2",
+              "B": "lr2"
+            },
+            "all_gains": [
+              {
+                "exact": "-5/2",
+                "approx": -2.5
+              },
+              {
+                "exact": "-17/13",
+                "approx": -1.307692307692
+              },
+              {
+                "exact": "-17/13",
+                "approx": -1.307692307692
+              },
+              {
+                "exact": "-31/26",
+                "approx": -1.192307692308
+              },
+              {
+                "exact": "0",
+                "approx": 0.0
+              },
+              {
+                "exact": "0",
+                "approx": 0.0
+              },
+              {
+                "exact": "-35/13",
+                "approx": -2.692307692308
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              }
+            ],
+            "passed": true
+          },
+          {
+            "q": {
+              "exact": "3/4",
+              "approx": 0.75
+            },
+            "min_loss": {
+              "exact": "33/8",
+              "approx": 4.125
+            },
+            "max_gain": {
+              "exact": "7/8",
+              "approx": 0.875
+            },
+            "formula": {
+              "exact": "7/8",
+              "approx": 0.875
+            },
+            "best_rule": {
+              "A": "lr2",
+              "B": "lr3"
+            },
+            "all_gains": [
+              {
+                "exact": "-5/2",
+                "approx": -2.5
+              },
+              {
+                "exact": "-11/8",
+                "approx": -1.375
+              },
+              {
+                "exact": "-1/2",
+                "approx": -0.5
+              },
+              {
+                "exact": "-9/8",
+                "approx": -1.125
+              },
+              {
+                "exact": "0",
+                "approx": 0.0
+              },
+              {
+                "exact": "7/8",
+                "approx": 0.875
+              },
+              {
+                "exact": "-7/2",
+                "approx": -3.5
+              },
+              {
+                "exact": "-19/8",
+                "approx": -2.375
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              }
+            ],
+            "passed": true
+          },
+          {
+            "q": {
+              "exact": "1",
+              "approx": 1.0
+            },
+            "min_loss": {
+              "exact": "5/2",
+              "approx": 2.5
+            },
+            "max_gain": {
+              "exact": "5/2",
+              "approx": 2.5
+            },
+            "formula": {
+              "exact": "5/2",
+              "approx": 2.5
+            },
+            "best_rule": {
+              "A": "lr2",
+              "B": "lr3"
+            },
+            "all_gains": [
+              {
+                "exact": "-5/2",
+                "approx": -2.5
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              },
+              {
+                "exact": "1",
+                "approx": 1.0
+              },
+              {
+                "exact": "-1",
+                "approx": -1.0
+              },
+              {
+                "exact": "0",
+                "approx": 0.0
+              },
+              {
+                "exact": "5/2",
+                "approx": 2.5
+              },
+              {
+                "exact": "-5",
+                "approx": -5.0
+              },
+              {
+                "exact": "-4",
+                "approx": -4.0
+              },
+              {
+                "exact": "-3/2",
+                "approx": -1.5
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "threshold": {
+          "exact": "8/13",
+          "approx": 0.615384615385
+        }
+      }
+    },
+    "quadratic": {
+      "rows": [
+        {
+          "q": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "const_opt_loss": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "adaptive_loss": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "gain": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "formula_gain": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "theta_star": {
+            "exact": "3/2",
+            "approx": 1.5
+          },
+          "theta_signal_A": {
+            "exact": "3/2",
+            "approx": 1.5
+          },
+          "theta_signal_B": {
+            "exact": "3/2",
+            "approx": 1.5
+          },
+          "passed": true
+        },
+        {
+          "q": {
+            "exact": "3/4",
+            "approx": 0.75
+          },
+          "const_opt_loss": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "adaptive_loss": {
+            "exact": "3/16",
+            "approx": 0.1875
+          },
+          "gain": {
+            "exact": "1/16",
+            "approx": 0.0625
+          },
+          "formula_gain": {
+            "exact": "1/16",
+            "approx": 0.0625
+          },
+          "theta_star": {
+            "exact": "3/2",
+            "approx": 1.5
+          },
+          "theta_signal_A": {
+            "exact": "5/4",
+            "approx": 1.25
+          },
+          "theta_signal_B": {
+            "exact": "7/4",
+            "approx": 1.75
+          },
+          "passed": true
+        },
+        {
+          "q": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "const_opt_loss": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "adaptive_loss": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "gain": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "formula_gain": {
+            "exact": "1/4",
+            "approx": 0.25
+          },
+          "theta_star": {
+            "exact": "3/2",
+            "approx": 1.5
+          },
+          "theta_signal_A": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "theta_signal_B": {
+            "exact": "2",
+            "approx": 2.0
+          },
+          "passed": true
+        }
+      ],
+      "coincident": {
+        "q": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "gain": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "const_opt_loss": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "adaptive_loss": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "passed": true
+      }
+    },
+    "T2_enumeration": {
+      "separated": {
+        "q": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "n_policies": 729,
+        "const_total_loss": {
+          "exact": "10",
+          "approx": 10.0
+        },
+        "best_total_loss": {
+          "exact": "33/4",
+          "approx": 8.25
+        },
+        "max_total_gain": {
+          "exact": "7/4",
+          "approx": 1.75
+        },
+        "per_step_gain": {
+          "exact": "7/8",
+          "approx": 0.875
+        },
+        "passed": true
+      },
+      "coincident": {
+        "q": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "n_policies": 729,
+        "const_total_loss": {
+          "exact": "6",
+          "approx": 6.0
+        },
+        "best_total_loss": {
+          "exact": "6",
+          "approx": 6.0
+        },
+        "max_total_gain": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "per_step_gain": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "passed": true
+      }
+    },
+    "delay": {
+      "separated_q3/4": {
+        "q": {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        "n_policies": 27,
+        "best_total_loss": {
+          "exact": "10",
+          "approx": 10.0
+        },
+        "const_total_loss": {
+          "exact": "10",
+          "approx": 10.0
+        },
+        "max_gain": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "passed": true
+      },
+      "separated_q1": {
+        "q": {
+          "exact": "1",
+          "approx": 1.0
+        },
+        "n_policies": 27,
+        "best_total_loss": {
+          "exact": "10",
+          "approx": 10.0
+        },
+        "const_total_loss": {
+          "exact": "10",
+          "approx": 10.0
+        },
+        "max_gain": {
+          "exact": "0",
+          "approx": 0.0
+        },
+        "passed": true
+      }
+    }
+  },
+  "lineage_rsi": {
+    "gate_params": {
+      "G": 3,
+      "k": 4,
+      "delta": {
+        "exact": "1/2",
+        "approx": 0.5
+      },
+      "p_true": {
+        "exact": "3/4",
+        "approx": 0.75
+      },
+      "p_noise": {
+        "exact": "1/4",
+        "approx": 0.25
+      },
+      "accept_prob_true_power": {
+        "exact": "189/256",
+        "approx": 0.73828125
+      },
+      "type1_alpha": {
+        "exact": "13/256",
+        "approx": 0.05078125
+      },
+      "beta": {
+        "exact": "67/256",
+        "approx": 0.26171875
+      },
+      "weights": [
+        3,
+        2,
+        1
+      ],
+      "certified_margin_sum": {
+        "exact": "3",
+        "approx": 3.0
+      },
+      "binom_true": {
+        "0": {
+          "exact": "1/256",
+          "approx": 0.00390625
+        },
+        "1": {
+          "exact": "3/64",
+          "approx": 0.046875
+        },
+        "2": {
+          "exact": "27/128",
+          "approx": 0.2109375
+        },
+        "3": {
+          "exact": "27/64",
+          "approx": 0.421875
+        },
+        "4": {
+          "exact": "81/256",
+          "approx": 0.31640625
+        }
+      },
+      "binom_noise": {
+        "0": {
+          "exact": "81/256",
+          "approx": 0.31640625
+        },
+        "1": {
+          "exact": "27/64",
+          "approx": 0.421875
+        },
+        "2": {
+          "exact": "27/128",
+          "approx": 0.2109375
+        },
+        "3": {
+          "exact": "3/64",
+          "approx": 0.046875
+        },
+        "4": {
+          "exact": "1/256",
+          "approx": 0.00390625
+        }
+      }
+    },
+    "scenarios": [
+      {
+        "name": "gate_all_true",
+        "gate": true,
+        "types": [
+          "T",
+          "T",
+          "T"
+        ],
+        "E_Gamma": {
+          "exact": "567/128",
+          "approx": 4.4296875
+        },
+        "E_Gamma_direct_enum": {
+          "exact": "567/128",
+          "approx": 4.4296875
+        },
+        "gamma_means": [
+          {
+            "exact": "189/256",
+            "approx": 0.73828125
+          },
+          {
+            "exact": "189/128",
+            "approx": 1.4765625
+          },
+          {
+            "exact": "567/256",
+            "approx": 2.21484375
+          }
+        ],
+        "Gamma_distribution": {
+          "0": {
+            "exact": "300763/16777216",
+            "approx": 0.017926871777
+          },
+          "1": {
+            "exact": "848421/16777216",
+            "approx": 0.050569832325
+          },
+          "2": {
+            "exact": "848421/16777216",
+            "approx": 0.050569832325
+          },
+          "3": {
+            "exact": "12663/65536",
+            "approx": 0.193222045898
+          },
+          "4": {
+            "exact": "2393307/16777216",
+            "approx": 0.142652213573
+          },
+          "5": {
+            "exact": "2393307/16777216",
+            "approx": 0.142652213573
+          },
+          "6": {
+            "exact": "6751269/16777216",
+            "approx": 0.402406990528
+          }
+        },
+        "prob_positive": {
+          "exact": "16476453/16777216",
+          "approx": 0.982073128223
+        },
+        "Gamma_all_accepted": {
+          "exact": "6",
+          "approx": 6.0
+        },
+        "no_gate_Gamma": {
+          "exact": "6",
+          "approx": 6.0
+        },
+        "passed": true
+      },
+      {
+        "name": "gate_mixed_TNT",
+        "gate": true,
+        "types": [
+          "T",
+          "N",
+          "T"
+        ],
+        "E_Gamma": {
+          "exact": "339/128",
+          "approx": 2.6484375
+        },
+        "E_Gamma_direct_enum": {
+          "exact": "339/128",
+          "approx": 2.6484375
+        },
+        "gamma_means": [
+          {
+            "exact": "189/256",
+            "approx": 0.73828125
+          },
+          {
+            "exact": "75/128",
+            "approx": 0.5859375
+          },
+          {
+            "exact": "339/256",
+            "approx": 1.32421875
+          }
+        ],
+        "Gamma_distribution": {
+          "0": {
+            "exact": "1090827/16777216",
+            "approx": 0.065018355846
+          },
+          "1": {
+            "exact": "3077109/16777216",
+            "approx": 0.18340998888
+          },
+          "-6": {
+            "exact": "58357/16777216",
+            "approx": 0.003478348255
+          },
+          "-5": {
+            "exact": "164619/16777216",
+            "approx": 0.009812057018
+          },
+          "3": {
+            "exact": "3077109/16777216",
+            "approx": 0.18340998888
+          },
+          "4": {
+            "exact": "8680203/16777216",
+            "approx": 0.517380416393
+          },
+          "-3": {
+            "exact": "164619/16777216",
+            "approx": 0.009812057018
+          },
+          "-2": {
+            "exact": "464373/16777216",
+            "approx": 0.027678787708
+          }
+        },
+        "prob_positive": {
+          "exact": "14834421/16777216",
+          "approx": 0.884200394154
+        },
+        "no_gate_Gamma": {
+          "exact": "-2",
+          "approx": -2.0
+        },
+        "passed": true
+      },
+      {
+        "name": "gate_all_noise",
+        "gate": true,
+        "types": [
+          "N",
+          "N",
+          "N"
+        ],
+        "E_Gamma": {
+          "exact": "-117/128",
+          "approx": -0.9140625
+        },
+        "E_Gamma_direct_enum": {
+          "exact": "-117/128",
+          "approx": -0.9140625
+        },
+        "no_gate_Gamma": {
+          "exact": "-18",
+          "approx": -18.0
+        },
+        "passed": true
+      },
+      {
+        "name": "no_gate_all_true",
+        "gate": false,
+        "types": [
+          "T",
+          "T",
+          "T"
+        ],
+        "Gamma": {
+          "exact": "6",
+          "approx": 6.0
+        },
+        "passed": true
+      },
+      {
+        "name": "no_gate_mixed_TNT",
+        "gate": false,
+        "types": [
+          "T",
+          "N",
+          "T"
+        ],
+        "Gamma": {
+          "exact": "-2",
+          "approx": -2.0
+        },
+        "passed": true
+      },
+      {
+        "name": "no_gate_all_noise",
+        "gate": false,
+        "types": [
+          "N",
+          "N",
+          "N"
+        ],
+        "Gamma": {
+          "exact": "-18",
+          "approx": -18.0
+        },
+        "passed": true
+      }
+    ],
+    "saturation": {
+      "sat_rho": {
+        "exact": "1/2",
+        "approx": 0.5
+      },
+      "sat_gmax": 8,
+      "limit_gamma": {
+        "exact": "2",
+        "approx": 2.0
+      },
+      "rows": [
+        {
+          "g": 1,
+          "gamma_g": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "cum_gamma": {
+            "exact": "1",
+            "approx": 1.0
+          }
+        },
+        {
+          "g": 2,
+          "gamma_g": {
+            "exact": "3/2",
+            "approx": 1.5
+          },
+          "cum_gamma": {
+            "exact": "5/2",
+            "approx": 2.5
+          }
+        },
+        {
+          "g": 3,
+          "gamma_g": {
+            "exact": "7/4",
+            "approx": 1.75
+          },
+          "cum_gamma": {
+            "exact": "17/4",
+            "approx": 4.25
+          }
+        },
+        {
+          "g": 4,
+          "gamma_g": {
+            "exact": "15/8",
+            "approx": 1.875
+          },
+          "cum_gamma": {
+            "exact": "49/8",
+            "approx": 6.125
+          }
+        },
+        {
+          "g": 5,
+          "gamma_g": {
+            "exact": "31/16",
+            "approx": 1.9375
+          },
+          "cum_gamma": {
+            "exact": "129/16",
+            "approx": 8.0625
+          }
+        },
+        {
+          "g": 6,
+          "gamma_g": {
+            "exact": "63/32",
+            "approx": 1.96875
+          },
+          "cum_gamma": {
+            "exact": "321/32",
+            "approx": 10.03125
+          }
+        },
+        {
+          "g": 7,
+          "gamma_g": {
+            "exact": "127/64",
+            "approx": 1.984375
+          },
+          "cum_gamma": {
+            "exact": "769/64",
+            "approx": 12.015625
+          }
+        },
+        {
+          "g": 8,
+          "gamma_g": {
+            "exact": "255/128",
+            "approx": 1.9921875
+          },
+          "cum_gamma": {
+            "exact": "1793/128",
+            "approx": 14.0078125
+          }
+        }
+      ],
+      "noise_even_rows": [
+        {
+          "g": 1,
+          "gamma_g": {
+            "exact": "1",
+            "approx": 1.0
+          },
+          "cum_gamma": {
+            "exact": "1",
+            "approx": 1.0
+          }
+        },
+        {
+          "g": 2,
+          "gamma_g": {
+            "exact": "-2",
+            "approx": -2.0
+          },
+          "cum_gamma": {
+            "exact": "-1",
+            "approx": -1.0
+          }
+        },
+        {
+          "g": 3,
+          "gamma_g": {
+            "exact": "-7/4",
+            "approx": -1.75
+          },
+          "cum_gamma": {
+            "exact": "-11/4",
+            "approx": -2.75
+          }
+        },
+        {
+          "g": 4,
+          "gamma_g": {
+            "exact": "-19/4",
+            "approx": -4.75
+          },
+          "cum_gamma": {
+            "exact": "-15/2",
+            "approx": -7.5
+          }
+        },
+        {
+          "g": 5,
+          "gamma_g": {
+            "exact": "-75/16",
+            "approx": -4.6875
+          },
+          "cum_gamma": {
+            "exact": "-195/16",
+            "approx": -12.1875
+          }
+        },
+        {
+          "g": 6,
+          "gamma_g": {
+            "exact": "-123/16",
+            "approx": -7.6875
+          },
+          "cum_gamma": {
+            "exact": "-159/8",
+            "approx": -19.875
+          }
+        }
+      ],
+      "noise_all_rows": [
+        {
+          "g": 1,
+          "gamma_g": {
+            "exact": "-3",
+            "approx": -3.0
+          },
+          "cum_gamma": {
+            "exact": "-3",
+            "approx": -3.0
+          }
+        },
+        {
+          "g": 2,
+          "gamma_g": {
+            "exact": "-6",
+            "approx": -6.0
+          },
+          "cum_gamma": {
+            "exact": "-9",
+            "approx": -9.0
+          }
+        },
+        {
+          "g": 3,
+          "gamma_g": {
+            "exact": "-9",
+            "approx": -9.0
+          },
+          "cum_gamma": {
+            "exact": "-18",
+            "approx": -18.0
+          }
+        },
+        {
+          "g": 4,
+          "gamma_g": {
+            "exact": "-12",
+            "approx": -12.0
+          },
+          "cum_gamma": {
+            "exact": "-30",
+            "approx": -30.0
+          }
+        },
+        {
+          "g": 5,
+          "gamma_g": {
+            "exact": "-15",
+            "approx": -15.0
+          },
+          "cum_gamma": {
+            "exact": "-45",
+            "approx": -45.0
+          }
+        },
+        {
+          "g": 6,
+          "gamma_g": {
+            "exact": "-18",
+            "approx": -18.0
+          },
+          "cum_gamma": {
+            "exact": "-63",
+            "approx": -63.0
+          }
+        }
+      ],
+      "saturation_predicate": true
+    },
+    "lineage_zero_transfer": {
+      "rows": [
+        {
+          "g": 1,
+          "tau_hist": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "g_max": {
+            "exact": "0",
+            "approx": 0.0
+          }
+        },
+        {
+          "g": 2,
+          "tau_hist": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "g_max": {
+            "exact": "0",
+            "approx": 0.0
+          }
+        },
+        {
+          "g": 3,
+          "tau_hist": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "g_max": {
+            "exact": "0",
+            "approx": 0.0
+          }
+        }
+      ],
+      "Gamma_3_max": {
+        "exact": "0",
+        "approx": 0.0
+      },
+      "note": "历史 = 前 g 代各 m=2 个源样本拼接（分布乘积）；eps=0 时每代 L_0 = L_1，tau_hist=0。"
+    },
+    "cost_threshold": {
+      "c_star_gate_all_true": {
+        "exact": "189/128",
+        "approx": 1.4765625
+      },
+      "c_star_gate_mixed_TNT": {
+        "exact": "113/128",
+        "approx": 0.8828125
+      },
+      "no_gate_mixed_at_c0": {
+        "exact": "-2",
+        "approx": -2.0
+      },
+      "iff_verified_samples": 4,
+      "passed": true
+    },
+    "d4_margin": {
+      "G": 3,
+      "alpha": {
+        "exact": "1/20",
+        "approx": 0.05
+      },
+      "m": 4,
+      "e_upper": {
+        "exact": "11/4",
+        "approx": 2.75
+      },
+      "e4_upper": {
+        "exact": "14641/256",
+        "approx": 57.19140625
+      },
+      "e4_upper_lt_60": true,
+      "sqrt2_gt_7_5": true,
+      "c_m_lower_bound": {
+        "exact": "7/5",
+        "approx": 1.4
+      },
+      "d4_threshold_lower_bound": {
+        "exact": "19/10",
+        "approx": 1.9
+      },
+      "toy_true_gain_u": {
+        "exact": "1",
+        "approx": 1.0
+      },
+      "d4_threshold_exceeds_true_gain": true,
+      "alpha_union_proxy": {
+        "exact": "13/256",
+        "approx": 0.05078125
+      },
+      "alpha_over_G": {
+        "exact": "1/60",
+        "approx": 0.016666666667
+      },
+      "toy_alpha_exceeds_alpha_over_G": true,
+      "passed": true
+    },
+    "scope_note": "自洽接受闸门收益玩具；不检验 03 定理 2 (E7)/(E8)、Lemma 2 soundness、Def 5 的 gamma_g。"
+  },
+  "theorem2_t1_failure": {
+    "identity_world": {
+      "P_X": [
+        {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        {
+          "exact": "1/8",
+          "approx": 0.125
+        },
+        {
+          "exact": "1/8",
+          "approx": 0.125
+        }
+      ],
+      "p_S": [
+        {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        {
+          "exact": "3/4",
+          "approx": 0.75
+        },
+        {
+          "exact": "3/4",
+          "approx": 0.75
+        }
+      ],
+      "p_t": [
+        {
+          "exact": "1/5",
+          "approx": 0.2
+        },
+        {
+          "exact": "3/10",
+          "approx": 0.3
+        },
+        {
+          "exact": "4/5",
+          "approx": 0.8
+        },
+        {
+          "exact": "3/5",
+          "approx": 0.6
+        }
+      ],
+      "D": [
+        0,
+        1
+      ],
+      "theta": {
+        "exact": "3/4",
+        "approx": 0.75
+      },
+      "gamma": {
+        "exact": "1/5",
+        "approx": 0.2
+      },
+      "Reg_direct": {
+        "exact": "2/5",
+        "approx": 0.4
+      },
+      "Reg_identity_rhs": {
+        "exact": "2/5",
+        "approx": 0.4
+      },
+      "two_gamma_theta": {
+        "exact": "3/10",
+        "approx": 0.3
+      },
+      "passed_identity": true,
+      "passed_strict_bound": true
+    },
+    "tight_example": {
+      "P_X": [
+        {
+          "exact": "1/2",
+          "approx": 0.5
+        },
+        {
+          "exact": "1/4",
+          "approx": 0.25
+        },
+        {
+          "exact": "1/4",
+          "approx": 0.25
+        }
+      ],
+      "p_S": [
+        {
+          "exact": "3/5",
+          "approx": 0.6
+        },
+        {
+          "exact": "3/5",
+          "approx": 0.6
+        },
+        {
+          "exact": "3/5",
+          "approx": 0.6
+        }
+      ],
+      "p_t": [
+        {
+          "exact": "3/10",
+          "approx": 0.3
+        },
+        {
+          "exact": "3/10",
+          "approx": 0.3
+        },
+        {
+          "exact": "4/5",
+          "approx": 0.8
+        }
+      ],
+      "D": [
+        0,
+        1
+      ],
+      "theta": {
+        "exact": "3/4",
+        "approx": 0.75
+      },
+      "gamma": {
+        "exact": "1/5",
+        "approx": 0.2
+      },
+      "Reg": {
+        "exact": "3/10",
+        "approx": 0.3
+      },
+      "two_gamma_theta": {
+        "exact": "3/10",
+        "approx": 0.3
+      },
+      "passed": true
+    },
+    "no_margin_counterexample": {
+      "pairs": [
+        {
+          "eps_prime": {
+            "exact": "1/50",
+            "approx": 0.02
+          },
+          "p_S": {
+            "exact": "3/5",
+            "approx": 0.6
+          },
+          "p_t": {
+            "exact": "12/25",
+            "approx": 0.48
+          },
+          "Reg": {
+            "exact": "1/25",
+            "approx": 0.04
+          },
+          "TV_joint": {
+            "exact": "3/25",
+            "approx": 0.12
+          },
+          "two_eps_prime": {
+            "exact": "1/25",
+            "approx": 0.04
+          },
+          "abs_pS_minus_pt": {
+            "exact": "3/25",
+            "approx": 0.12
+          },
+          "legacy_half_abs_diff": {
+            "exact": "3/50",
+            "approx": 0.06
+          },
+          "Reg_over_TV": {
+            "exact": "1/3",
+            "approx": 0.333333333333
+          }
+        },
+        {
+          "eps_prime": {
+            "exact": "1/100",
+            "approx": 0.01
+          },
+          "p_S": {
+            "exact": "3/5",
+            "approx": 0.6
+          },
+          "p_t": {
+            "exact": "49/100",
+            "approx": 0.49
+          },
+          "Reg": {
+            "exact": "1/50",
+            "approx": 0.02
+          },
+          "TV_joint": {
+            "exact": "11/100",
+            "approx": 0.11
+          },
+          "two_eps_prime": {
+            "exact": "1/50",
+            "approx": 0.02
+          },
+          "abs_pS_minus_pt": {
+            "exact": "11/100",
+            "approx": 0.11
+          },
+          "legacy_half_abs_diff": {
+            "exact": "11/200",
+            "approx": 0.055
+          },
+          "Reg_over_TV": {
+            "exact": "2/11",
+            "approx": 0.181818181818
+          }
+        },
+        {
+          "eps_prime": "matched-TV pair",
+          "p_S": {
+            "exact": "31/50",
+            "approx": 0.62
+          },
+          "p_t": {
+            "exact": "1/2",
+            "approx": 0.5
+          },
+          "Reg": {
+            "exact": "0",
+            "approx": 0.0
+          },
+          "TV_joint": {
+            "exact": "3/25",
+            "approx": 0.12
+          }
+        }
+      ],
+      "passed_values": true,
+      "passed_no_positive_lower_bound": true
+    },
+    "sign_agreement_N1": {
+      "p_S": {
+        "exact": "3/5",
+        "approx": 0.6
+      },
+      "p_t": {
+        "exact": "4/5",
+        "approx": 0.8
+      },
+      "Reg": {
+        "exact": "0",
+        "approx": 0.0
+      },
+      "TV_joint": {
+        "exact": "1/5",
+        "approx": 0.2
+      },
+      "passed": true
+    },
+    "upper_bound": {
+      "TV_joint": {
+        "exact": "33/80",
+        "approx": 0.4125
+      },
+      "Reg": {
+        "exact": "2/5",
+        "approx": 0.4
+      },
+      "two_L_TV": {
+        "exact": "33/40",
+        "approx": 0.825
+      },
+      "R_t_aS": {
+        "exact": "13/20",
+        "approx": 0.65
+      },
+      "R_S_aS": {
+        "exact": "1/4",
+        "approx": 0.25
+      },
+      "R_S_at": {
+        "exact": "5/8",
+        "approx": 0.625
+      },
+      "R_t_aS_minus_R_S_aS": {
+        "exact": "2/5",
+        "approx": 0.4
+      },
+      "passed": true
+    }
+  },
+  "checks": [
+    {
+      "name": "ZT n=0 m=1 eps=0: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=0 bound=0 G_max=0 nfun=16"
+    },
+    {
+      "name": "ZT n=0 m=1 eps=1/4: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=1/4 bound=1/8 G_max=1/16 nfun=16"
+    },
+    {
+      "name": "ZT n=0 m=1 eps=1/2: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=1/2 bound=1/4 G_max=1/8 nfun=16"
+    },
+    {
+      "name": "ZT n=0 m=1 eps=3/4: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=3/4 bound=3/8 G_max=3/16 nfun=16"
+    },
+    {
+      "name": "ZT n=0 m=2 eps=0: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=0 bound=0 G_max=0 nfun=65536"
+    },
+    {
+      "name": "ZT n=0 m=2 eps=1/4: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=7/16 bound=1/4 G_max=7/64 nfun=65536"
+    },
+    {
+      "name": "ZT n=0 m=2 eps=1/2: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=3/4 bound=1/2 G_max=3/16 nfun=65536"
+    },
+    {
+      "name": "ZT n=0 m=2 eps=3/4: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=15/16 bound=1/2 G_max=15/64 nfun=65536"
+    },
+    {
+      "name": "ZT n=0 m=3 eps=0: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=0 bound=0 G_max=0 nfun=18446744073709551616"
+    },
+    {
+      "name": "ZT n=0 m=3 eps=1/4: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=37/64 bound=3/8 G_max=37/256 nfun=18446744073709551616"
+    },
+    {
+      "name": "ZT n=0 m=3 eps=1/2: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=7/8 bound=1/2 G_max=7/32 nfun=18446744073709551616"
+    },
+    {
+      "name": "ZT n=0 m=3 eps=3/4: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=63/64 bound=1/2 G_max=63/256 nfun=18446744073709551616"
+    },
+    {
+      "name": "ZT n=0 m=4 eps=0: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=0 bound=0 G_max=0 nfun=115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    },
+    {
+      "name": "ZT n=0 m=4 eps=1/4: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=175/256 bound=1/2 G_max=175/1024 nfun=115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    },
+    {
+      "name": "ZT n=0 m=4 eps=1/2: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=15/16 bound=1/2 G_max=15/64 nfun=115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    },
+    {
+      "name": "ZT n=0 m=4 eps=3/4: G_max <= 1/2*L*(m*eps^1)，tau <= m*eps^1，且 G_max = tau/4（世界对称性等式）",
+      "passed": true,
+      "detail": "tau=255/256 bound=1/2 G_max=255/1024 nfun=115792089237316195423570985008687907853269984665640564039457584007913129639936"
+    },
+    {
+      "name": "ZT E 形态 constant: G_max = tau_E/4 <= 1/2*L*(m*eps) 且穷举计数=2^|E|",
+      "passed": true,
+      "detail": "tau_E=0 G_max=0 n_E_values=1 n_functions=2"
+    },
+    {
+      "name": "ZT E 形态 count_ones: G_max = tau_E/4 <= 1/2*L*(m*eps) 且穷举计数=2^|E|",
+      "passed": true,
+      "detail": "tau_E=0 G_max=0 n_E_values=3 n_functions=8"
+    },
+    {
+      "name": "ZT E 形态 any_one_label: G_max = tau_E/4 <= 1/2*L*(m*eps) 且穷举计数=2^|E|",
+      "passed": true,
+      "detail": "tau_E=0 G_max=0 n_E_values=2 n_functions=4"
+    },
+    {
+      "name": "ZT E 形态 all_one_label: G_max = tau_E/4 <= 1/2*L*(m*eps) 且穷举计数=2^|E|",
+      "passed": true,
+      "detail": "tau_E=0 G_max=0 n_E_values=2 n_functions=4"
+    },
+    {
+      "name": "ZT E 形态 which_one_point: G_max = tau_E/4 <= 1/2*L*(m*eps) 且穷举计数=2^|E|",
+      "passed": true,
+      "detail": "tau_E=7/16 G_max=7/64 n_E_values=3 n_functions=8"
+    },
+    {
+      "name": "ZT E 形态 full_sample: G_max = tau_E/4 <= 1/2*L*(m*eps) 且穷举计数=2^|E|",
+      "passed": true,
+      "detail": "tau_E=7/16 G_max=7/64 n_E_values=7 n_functions=128"
+    },
+    {
+      "name": "ZT n=1 E=E' eps=0: 穷举 2^|E'|*2 个承接器 G_max <= 1/2*L*(m*eps^1)",
+      "passed": true,
+      "detail": "G_max=0 bound=0 nfun=4 expect=4"
+    },
+    {
+      "name": "ZT n=1 E=D_S eps=0: 穷举 2^32 个承接器 G_max <= 1/2*L*(m*eps^1) 且与闭式一致",
+      "passed": true,
+      "detail": "G_max=0 closed=0 bound=0 nfun=4294967296"
+    },
+    {
+      "name": "ZT n=1 E=E' eps=1/4: 穷举 2^|E'|*2 个承接器 G_max <= 1/2*L*(m*eps^1)",
+      "passed": true,
+      "detail": "G_max=7/128 bound=1/4 nfun=64 expect=64"
+    },
+    {
+      "name": "ZT n=1 E=D_S eps=1/4: 穷举 2^32 个承接器 G_max <= 1/2*L*(m*eps^1) 且与闭式一致",
+      "passed": true,
+      "detail": "G_max=7/128 closed=7/128 bound=1/4 nfun=4294967296"
+    },
+    {
+      "name": "ZT n=1 E=E' eps=1/2: 穷举 2^|E'|*2 个承接器 G_max <= 1/2*L*(m*eps^1)",
+      "passed": true,
+      "detail": "G_max=3/32 bound=1/2 nfun=64 expect=64"
+    },
+    {
+      "name": "ZT n=1 E=D_S eps=1/2: 穷举 2^32 个承接器 G_max <= 1/2*L*(m*eps^1) 且与闭式一致",
+      "passed": true,
+      "detail": "G_max=3/32 closed=3/32 bound=1/2 nfun=4294967296"
+    },
+    {
+      "name": "ZT n=1 E=E' eps=3/4: 穷举 2^|E'|*2 个承接器 G_max <= 1/2*L*(m*eps^1)",
+      "passed": true,
+      "detail": "G_max=15/128 bound=1/2 nfun=64 expect=64"
+    },
+    {
+      "name": "ZT n=1 E=D_S eps=3/4: 穷举 2^32 个承接器 G_max <= 1/2*L*(m*eps^1) 且与闭式一致",
+      "passed": true,
+      "detail": "G_max=15/128 closed=15/128 bound=1/2 nfun=4294967296"
+    },
+    {
+      "name": "ZT 非对称目标类稳健性：R_t0+R_t1 != 1；G_max <= 1/2*L*(m*eps^1)（eps=0,1/4,1/2）且 eps=0 时 G_max = 0（只检 <= 界，不检 G=tau/4）",
+      "passed": true,
+      "detail": "V_mm=17/40 p*=1 R_t0=(Fraction(1, 4), Fraction(3, 4)) R_t1=(Fraction(9, 10), Fraction(1, 10)) rows=[('0', '0'), ('1/4', '7/64'), ('1/2', '3/16')]"
+    },
+    {
+      "name": "ZT eps=0 n=0：sup_rho G(rho) = 0（即对全部 2^16 个承接器 G <= 0；本对称世界因 R_t0+R_t1=1 进一步全部等 0）",
+      "passed": true,
+      "detail": "max=0 min=0 distinct=(['0']) count=65536"
+    },
+    {
+      "name": "ZT eps=0 n=1 E=D_S: sup_rho G(rho)=0（G<=0 对全部 2^32 个承接器）",
+      "passed": true,
+      "detail": "G_max=0 count_at_max=1073741824"
+    },
+    {
+      "name": "ZT 点态 Delta 互补：最优承接器 Delta_0>0, Delta_1<0, Delta_0+Delta_1=2G=tau/2",
+      "passed": true,
+      "detail": "Delta_0=1/4 Delta_1=-1/32 G=7/64 tau=7/16"
+    },
+    {
+      "name": "ZT eps=0 点态：rho=h1 时 (Delta_0,Delta_1)=(-1/4,+1/4)，rho=h0 时 (+1/4,-1/4)（互补，和=0）",
+      "passed": true,
+      "detail": "h1: (-1/4,1/4)  h0: (1/4,-1/4)"
+    },
+    {
+      "name": "Cor 1' eps=0：承接器族与基线族在 17 点随机化网格上 sup 逐点相等（inf sup = 1/2，p=1/2 达到）；确定性 p in {0,1} 的 sup = 3/4",
+      "passed": true,
+      "detail": "lhs_inf=1/2 rhs_inf=1/2 det_sup=3/4 grid=17"
+    },
+    {
+      "name": "PT 源数据 D_S 分层：经验风险 == 总体风险 R_S（5/5 假设）",
+      "passed": true,
+      "detail": "h1:7/20=7/20, h2:1/4=1/4, h3:9/20=9/20, h4:7/20=7/20, h5:13/20=13/20"
+    },
+    {
+      "name": "PT 搬运界（02 引理 1(c)/定理 1(2) 实例）：对全部 h in H 及全部 16 个 labeling, R_t <= C*R_S；max ratio(风险)=11/10 <= C=5/4=逐点似然比上确界",
+      "passed": true,
+      "detail": "C=5/4 point_ratio=5/4 max_ratio_H=11/10 max_ratio_full16=11/10"
+    },
+    {
+      "name": "PT TV/overlap 界（02 引理 1(a)/定理 1(1) 实例）：|R_t(h)-R_S(h)| <= L*TV=1/20 对 H 与全部 16 个 labeling 成立；实际 max=1/40；ov=19/20",
+      "passed": true,
+      "detail": "TV=1/20 ov=19/20 max_diff_H=1/40 max_diff_full16=1/40"
+    },
+    {
+      "name": "PT 主机 lam=1/2, n=0: Delta_n = E_unif - E_Q > 0",
+      "passed": true,
+      "detail": "E_unif=41/100 E_Q=4921/16040 Delta=8277/80200"
+    },
+    {
+      "name": "PT 主机 lam=1/2, n=1: Delta_n = E_unif - E_Q > 0",
+      "passed": true,
+      "detail": "E_unif=161753/403200 E_Q=17127204363602723/55995617763241200 Delta=7969519854270133/83620122526440192"
+    },
+    {
+      "name": "PT 主机 lam=1/2, n=2: Delta_n = E_unif - E_Q > 0",
+      "passed": true,
+      "detail": "E_unif=802806941/2042040000 E_Q=11270476205253342858436329521843766767997615799/36957629837904075893710045640289491800286400000 Delta=250694950848644597070345964166502719592272597/2842894602915698145670003510791499369252800000"
+    },
+    {
+      "name": "PT 主机 lam=1/2, n=3: Delta_n = E_unif - E_Q > 0",
+      "passed": true,
+      "detail": "E_unif=6442831293665077/16701594624000000 E_Q=248891008154898959172430894362652333133291589274882221311091995921984953624630800654743239027360107/818522412630234170883329154521257577317644406046938025218264066296736826275963650578297670400000000 Delta=2407081729464109575167689376017078665183348736738583370371329100295779302716778728389986203957502973/29466806854688430151799849562765272783435198617689768907857506386682525745934691420818716134400000000"
+    },
+    {
+      "name": "PT 主机 lam=1/2, n=4: Delta_n = E_unif - E_Q > 0",
+      "passed": true,
+      "detail": "E_unif=364551754282913532143442811/961972908570342789120000000 E_Q=136960674007659123135185532866023876064373077567437536157496417333882427077014880813673808371470541703475099808563287476829435374286398732375636307401139513/451682499855016435394029630714110885146310143408203396644871588570519719476603486722821464587632820273828482129895038776735985503258701665883448524800000000 Delta=276631539470194004549644887733518315599487729549383122401257438474201619700389329990948540949711785692928277992215798235935592973728609922659209494027211/3652419136293933439843905369655883168299003855052857654810282387362693149406497197219580576180319301405621149298342631617811203530393814009839206400000000"
+    },
+    {
+      "name": "PT 规则搬运 n=1: 继承先验破平局的 ERM 优于无遗产 ERM（Delta>0）",
+      "passed": true,
+      "detail": "E_base=1159/3200 E_prior=231/800 Delta=47/640"
+    },
+    {
+      "name": "PT 规则搬运 n=2: 继承先验破平局的 ERM 优于无遗产 ERM（Delta>0）",
+      "passed": true,
+      "detail": "E_base=18291/51200 E_prior=37337/128000 Delta=16781/256000"
+    },
+    {
+      "name": "PT 自洽精确并界 n=1: P(E)>=9/10；E 上 R_Gibbs <= Rhat_Gibbs+eta_max（两个先验）；eta_h 为最小可行 d/n；对抗后验紧界 ≤0 且取等",
+      "passed": true,
+      "detail": "eta_max=1 P(E)=1 max_excess_good=-7421/10680 adv_excess_max=0 eta_min_ok=True"
+    },
+    {
+      "name": "PT 自洽精确并界 n=2: P(E)>=9/10；E 上 R_Gibbs <= Rhat_Gibbs+eta_max（两个先验）；eta_h 为最小可行 d/n；对抗后验紧界 ≤0 且取等",
+      "passed": true,
+      "detail": "eta_max=1 P(E)=1 max_excess_good=-437/680 adv_excess_max=0 eta_min_ok=True"
+    },
+    {
+      "name": "PT 自洽精确并界 n=3: P(E)>=9/10；E 上 R_Gibbs <= Rhat_Gibbs+eta_max（两个先验）；eta_h 为最小可行 d/n；对抗后验紧界 ≤0 且取等",
+      "passed": true,
+      "detail": "eta_max=1 P(E)=1 max_excess_good=-809/1320 adv_excess_max=0 eta_min_ok=True"
+    },
+    {
+      "name": "PT 自洽精确并界 n=4: P(E)>=9/10；E 上 R_Gibbs <= Rhat_Gibbs+eta_max（两个先验）；eta_h 为最小可行 d/n；对抗后验紧界 ≤0 且取等",
+      "passed": true,
+      "detail": "eta_max=3/4 P(E)=1 max_excess_good=-329/1000 adv_excess_max=0 eta_min_ok=True"
+    },
+    {
+      "name": "PT 自洽精确并界 n=8: P(E)>=9/10；E 上 R_Gibbs <= Rhat_Gibbs+eta_max（两个先验）；eta_h 为最小可行 d/n；对抗后验紧界 ≤0 且取等",
+      "passed": true,
+      "detail": "eta_max=1/2 P(E)=834926649313321/838860800000000 max_excess_good=-127/1292 adv_excess_max=0 eta_min_ok=True"
+    },
+    {
+      "name": "PT 自洽精确并界 n=16: P(E)>=9/10；E 上 R_Gibbs <= Rhat_Gibbs+eta_max（两个先验）；eta_h 为最小可行 d/n；对抗后验紧界 ≤0 且取等",
+      "passed": true,
+      "detail": "eta_max=5/16 P(E)=27586973848648819162604947569/28147497671065600000000000000 max_excess_good=-10117/393736 adv_excess_max=0 eta_min_ok=True"
+    },
+    {
+      "name": "PT 并界非平凡性 n=16：eta_max = 5/16 < 1/2 且 P(E) < 1（此时界不再平凡，max 实际风险=5/8 > eta_max）",
+      "passed": true,
+      "detail": "eta_max=5/16 P(E)=27586973848648819162604947569/28147497671065600000000000000 prob_good_lt_1=True"
+    },
+    {
+      "name": "PT 自洽 transport-prior 界 n=1: R_t(Gibbs P) <= C*(max w/Z)*R_S(Gibbs Q)（02 引理 1(c) 两次；02 无逐字同式）",
+      "passed": true,
+      "detail": "max_excess=-77/1335 max_excess_transport_only=-2911/57680"
+    },
+    {
+      "name": "PT 自洽 transport-prior 界 n=2: R_t(Gibbs P) <= C*(max w/Z)*R_S(Gibbs Q)（02 引理 1(c) 两次；02 无逐字同式）",
+      "passed": true,
+      "detail": "max_excess=-1823/32080 max_excess_transport_only=-5087/108880"
+    },
+    {
+      "name": "PT 阈值(02 猜想 1 的有限精确实例) n=0：Delta_0(lam) = (4776 - 1275*lam)/40100 > 0 当且仅当 lam < lam*，lam*=1592/425",
+      "passed": true,
+      "detail": "lam*=1592/425 Delta_0(lam*)=0 Delta_0(0)=1194/10025 Delta_0(4)=-81/10025"
+    },
+    {
+      "name": "PT 退化例 lam=4, n=0：Delta_0(4) = -81/10025 < 0（负迁移；T1 成立但先验失配）",
+      "passed": true,
+      "detail": "Delta_0(4)=-81/10025"
+    },
+    {
+      "name": "02 命 3(b) 证书边际（显式映射 b0=41/100, r_S=2333/8020）：M_B = b0 - r_S/eps_B > 0 <=> eps_B > eps_B*=11665/16441（12 点 lam 网格）；lam=1/2 时 M_B=7439/160400>0",
+      "passed": true,
+      "detail": "eps*=11665/16441 eps_B(1/2)=4/5 M_B(1/2)=7439/160400 M_B(1)=-2113/80200"
+    },
+    {
+      "name": "02 命 3(b) 证书阈值 lam_cert=9552/11665（M_B=0 精确）!= 真实 Delta 翻转阈值 lam*=1592/425；在 lam in (lam_cert, lam*)（例 lam=1,3/2,2）上 M_B<0 而 Delta_0>0（上界保守，02 命 3(e)）",
+      "passed": true,
+      "detail": "lam_cert=9552/11665 M_B(lam_cert)=0 lam*=1592/425 gap=2902216/991525"
+    },
+    {
+      "name": "II coincident q=1/2: 所有 9 条信号规则 Gain <= 0（max Gain = 0），且唯一 argmin 规则为 phi ≡ lr2",
+      "passed": true,
+      "detail": "min_loss=3 max_loss=8 max_gain=0 argmin=[('lr2', 'lr2')]"
+    },
+    {
+      "name": "II coincident q=3/4: 所有 9 条信号规则 Gain <= 0（max Gain = 0），且唯一 argmin 规则为 phi ≡ lr2",
+      "passed": true,
+      "detail": "min_loss=3 max_loss=8 max_gain=0 argmin=[('lr2', 'lr2')]"
+    },
+    {
+      "name": "II coincident q=1: 所有 9 条信号规则 Gain <= 0（max Gain = 0），且唯一 argmin 规则为 phi ≡ lr2",
+      "passed": true,
+      "detail": "min_loss=3 max_loss=17/2 max_gain=0 argmin=[('lr2', 'lr2')]"
+    },
+    {
+      "name": "II separated q=1/2: max_phi Gain = max(0, (13q-8)/2) 且所有 9 条规则不超出",
+      "passed": true,
+      "detail": "best_rule={'A': 'lr2', 'B': 'lr2'} gain=0 formula=0"
+    },
+    {
+      "name": "II separated q=5/13: max_phi Gain = max(0, (13q-8)/2) 且所有 9 条规则不超出",
+      "passed": true,
+      "detail": "best_rule={'A': 'lr2', 'B': 'lr2'} gain=0 formula=0"
+    },
+    {
+      "name": "II separated q=3/5: max_phi Gain = max(0, (13q-8)/2) 且所有 9 条规则不超出",
+      "passed": true,
+      "detail": "best_rule={'A': 'lr2', 'B': 'lr2'} gain=0 formula=0"
+    },
+    {
+      "name": "II separated q=8/13: max_phi Gain = max(0, (13q-8)/2) 且所有 9 条规则不超出",
+      "passed": true,
+      "detail": "best_rule={'A': 'lr2', 'B': 'lr2'} gain=0 formula=0"
+    },
+    {
+      "name": "II separated q=3/4: max_phi Gain = max(0, (13q-8)/2) 且所有 9 条规则不超出",
+      "passed": true,
+      "detail": "best_rule={'A': 'lr2', 'B': 'lr3'} gain=7/8 formula=7/8"
+    },
+    {
+      "name": "II separated q=1: max_phi Gain = max(0, (13q-8)/2) 且所有 9 条规则不超出",
+      "passed": true,
+      "detail": "best_rule={'A': 'lr2', 'B': 'lr3'} gain=5/2 formula=5/2"
+    },
+    {
+      "name": "II T=2 枚举 separated（729 个确定性策略）q=3/4：max total Gain = 2 x 每步增益",
+      "passed": true,
+      "detail": "const_total=10 best_total=33/4 total_gain=7/4 per_step_gain=7/8"
+    },
+    {
+      "name": "II T=2 枚举 coincident（729 个确定性策略）q=3/4：max total Gain = 2 x 每步增益",
+      "passed": true,
+      "detail": "const_total=6 best_total=6 total_gain=0 per_step_gain=0"
+    },
+    {
+      "name": "II 延迟 d=1 separated q=3/4（27 个策略）：max Gain = 0",
+      "passed": true,
+      "detail": "best_total=10 const_total=10 gain=0"
+    },
+    {
+      "name": "II 延迟 d=1 separated q=1（27 个策略）：max Gain = 0",
+      "passed": true,
+      "detail": "best_total=10 const_total=10 gain=0"
+    },
+    {
+      "name": "II 二次损失 q=1/2: Gain = (muA-muB)^2 (q-1/2)^2，常数最优在 theta*=3/2",
+      "passed": true,
+      "detail": "gain=0 formula=0"
+    },
+    {
+      "name": "II 二次损失 q=3/4: Gain = (muA-muB)^2 (q-1/2)^2，常数最优在 theta*=3/2",
+      "passed": true,
+      "detail": "gain=1/16 formula=1/16"
+    },
+    {
+      "name": "II 二次损失 q=1: Gain = (muA-muB)^2 (q-1/2)^2，常数最优在 theta*=3/2",
+      "passed": true,
+      "detail": "gain=1/4 formula=1/4"
+    },
+    {
+      "name": "II 二次损失 coincident（muA=muB=3/2）：任意 q 下 Gain = 0",
+      "passed": true,
+      "detail": "gain=0"
+    },
+    {
+      "name": "LIN 闸门参数：power = 189/256, alpha = 13/256（delta=1/2, k=4）",
+      "passed": true,
+      "detail": "power=189/256 alpha=13/256"
+    },
+    {
+      "name": "LIN 带闸门 全真包 G=3：E[Gamma_3] = 567/128 = 6*power，且 = sum_g E[gamma_g]（gamma_g = sum_{j<=g} v_j A_j 的期望），直接枚举复核一致",
+      "passed": true,
+      "detail": "E=567/128 direct=567/128 gamma_means=['189/256', '189/128', '567/256'] sum=567/128"
+    },
+    {
+      "name": "LIN 带闸门 全真包：逐接受模式 Gamma(pattern) = sum_g gamma_g = sum_j w_j v_j A_j（恒等），8 个模式的 Gamma 集合 == 接受模式 DP 的分布支撑；全接受时 Gamma=6",
+      "passed": true,
+      "detail": "support_match=True all_acc_Gamma=6 patterns=['0', '1', '2', '3', '3', '4', '5', '6']"
+    },
+    {
+      "name": "LIN 带闸门 混合(T,N,T)：E[Gamma_3] = 3u*power + 2(-w)*alpha + u*power = 339/128 > 0；直接枚举一致",
+      "passed": true,
+      "detail": "E_gate=339/128 formula=339/128 direct=339/128"
+    },
+    {
+      "name": "LIN 带闸门 全噪声：E[Gamma_3] = -18*alpha = -117/128 < 0；直接枚举一致",
+      "passed": true,
+      "detail": "E_gate=-117/128 direct=-117/128"
+    },
+    {
+      "name": "LIN 无验证（A_j=1）：全真 Gamma_3 = sum_j w_j u = 6；混合(T,N,T) = 3u-2w+u = -2 <= 0；全噪声 = -18 <= 0",
+      "passed": true,
+      "detail": "all_true=6 mixed=-2 all_noise=-18"
+    },
+    {
+      "name": "LIN 饱和（无验证、递减收益 rho=1/2）：gamma_g 单调不减且 <= 1/(1-rho)，末项达精确值 (1-rho^G)/(1-rho)，极限 1/(1-rho)；对数约束只记录不主张",
+      "passed": true,
+      "detail": "gamma_seq=['1', '3/2', '7/4', '15/8', '31/16', '63/32', '127/64', '255/128'] last=255/128 limit=2"
+    },
+    {
+      "name": "LIN 无验证 + 噪声包：隔代噪声 6 代累计 Gamma_6 = -159/8 < 0 且序列非单调；全噪声 gamma_g = -3g、Gamma_6 = -63 <= 0",
+      "passed": true,
+      "detail": "even_gamma=['1', '-2', '-7/4', '-19/4', '-75/16', '-123/16'] even_cum6=-159/8 all_gamma=['-3', '-6', '-9', '-12', '-15', '-18'] all_cum6=-63"
+    },
+    {
+      "name": "LIN 多代零迁移（逐代 eps_g=0，承接器可条件于前 g 代源样本历史 g=1,2,3）：tau_hist = 0、逐代 g_max = 0 => Gamma_3 <= 0",
+      "passed": true,
+      "detail": "rows=[(1, '0', '0'), (2, '0', '0'), (3, '0', '0')]"
+    },
+    {
+      "name": "LIN 成本阈值（净增益 = E[Gamma] - 3c）：带闸门全真 c* = 189/128（净>0 ⇔ c<c*，4 点符号检验）；混合 c* = 113/128；无验证混合对任意 c>=0 净<0",
+      "passed": true,
+      "detail": "c*_all_true=189/128 c*_mixed=113/128 no_gate_mixed_at_c0=-2"
+    },
+    {
+      "name": "LIN 范围界定：03 的 D4 闸门阈值 delta + c_4 > 1/2 + 7/5 = 19/10 > 1 = u（纯有理：e<11/4 => e^4<60 => c_4>sqrt2>7/5）=> 用 D4 零接受；本玩具 alpha=13/256 > alpha/G=1/60",
+      "passed": true,
+      "detail": "e4_upper=14641/256 < 60; c_m > 7/5; threshold > 19/10 > u=1; alpha=13/256 > 1/60"
+    },
+    {
+      "name": "A 定理 2(1) 恒等式（4 点世界）：Reg = R_t(a_S*)-R_t(a_t*) = sum_x P_X |1-2p_t| 1{D}（直接算 vs 恒等式右边）",
+      "passed": true,
+      "detail": "Reg=2/5 ident=2/5 D=[0, 1] theta=3/4 gamma=1/5"
+    },
+    {
+      "name": "A 定理 2(2) 严格负界：分歧集上 |p_t-1/2| >= gamma=1/5 且 P_X(D)=3/4 >= theta => Reg = 2/5 >= 2*gamma*theta = 3/10",
+      "passed": true,
+      "detail": "Reg=2/5 2*gamma*theta=3/10"
+    },
+    {
+      "name": "A 定理 2(2) 紧例（3 点世界，分歧集上 |p_t-1/2| 恒 = gamma=1/5，theta=3/4）：Reg = 2*gamma*theta = 3/10 精确取等",
+      "passed": true,
+      "detail": "Reg=3/10 gamma=1/5 theta=3/4 2*gamma*theta=3/10"
+    },
+    {
+      "name": "A 定理 2(3) 反例（a=1/10, b=1/50）：单点 X，Reg = 2*eps' = 1/25，联合 TV = |p_S-p_t| = 3/25（01 V1.1 用 |p_S-p_t|=a+b，与本机检联合 TV=3/25 一致）",
+      "passed": true,
+      "detail": "Reg=1/25 TV=3/25 |pS-pt|=3/25 legacy_half=3/50"
+    },
+    {
+      "name": "A 定理 2(3) 无正下界：(i) eps'=1/100 时 Reg=1/50 < Reg(1/50)=1/25，而 TV=11/100 >= 1/10，Reg/TV 从 1/3 降至 2/11；(ii) 同 TV=3/25 的配对世界（p_S=31/50, p_t=1/2）Reg=0 => 不存在 Reg >= c*TV 的正下界",
+      "passed": true,
+      "detail": "Reg(1/50)=1/25 Reg(1/100)=1/50 TV(1/50)=3/25 TV(1/100)=11/100 ratios 1/3 2/11 | paired: p_S=31/50,p_t=1/2 TV=3/25 Reg=0"
+    },
+    {
+      "name": "A 定理 2(5)(N1) 符号一致：单点 p_S=3/5, p_t=4/5（同 > 1/2）=> a_S*=a_t*=1，Reg = 0 而 TV = 1/5 > 0（T1 的机制差异不产生后悔）",
+      "passed": true,
+      "detail": "Reg=0 TV=1/5 actions=[1] [1]"
+    },
+    {
+      "name": "A 定理 2(4) 总上界（4 点世界）：Reg <= 2*L*TV；R_t(a_S*)-R_S(a_S*) <= TV；R_S(a_S*) <= R_S(a_t*)（a_S* 为源最优）",
+      "passed": true,
+      "detail": "Reg=2/5 2*TV=33/40 TV=33/80 R_t(aS)-R_S(aS)=2/5 R_S(aS)=1/4 R_S(at)=5/8"
+    }
+  ],
+  "summary": {
+    "n_checks": 94,
+    "n_passed": 94,
+    "all_passed": true
+  }
+}

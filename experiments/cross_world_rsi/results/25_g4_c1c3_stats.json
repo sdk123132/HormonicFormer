@@ -1,0 +1,3021 @@
+{
+ "schema": "g4_c1c3_stats_v1",
+ "unit": "W6 (round 4) - notes/25_g4_c1c3_stats.md",
+ "nature": "exact statistics for G4 criterion 3 (BA on holdouts) and criterion 1 (3x3 paired win rate); stdlib+Fraction only; no random/time/network",
+ "inputs_sha256": {
+  "results_1632_json": "add0383ac48c82b70f7e23cc1628e4a453e70c5d5f7844e05c6e9917e6a5c8fe",
+  "results_16_json": "7743facd8a1617cddd651e17586aae4147f325016b741c1057f9a9da5720796c",
+  "notes_16": "541bb584a891fe2fd343676d165dc69b55f45dd4ce87389d270b9fd930876d5d",
+  "docs_1632": "385227e9fe601744d9e270afeea42dd9ae45518ee2d316d641b4cda8a1e8ca92",
+  "docs_1640": "52e9b5e5d4bd930ec60074766599ccf018043cdac69718901229c36c020051d7",
+  "docs_1639": "6d97148b2be6a3de036aa8c120a4d2ed89ca45e12bf614aee49fcb52e9e58bdd"
+ },
+ "part1_degenerate_holdout": {
+  "lattice_proposition": {
+   "formula": "BA_F(h)=(a*n_neg+d*n_pos)/(2*n_pos*n_neg); TPR/2 in (1/(2*n_pos))Z; full lattice step 1/(2*lcm(n_pos,n_neg)) <= 1/(2*n_pos)",
+   "constant_predictor": "A=0 -> quad [0,0,n_pos,n_neg], BA=1/2, U=(n_neg/n)=1-p; A=1 -> BA=1/2, U=p; both BA=1/2 for all priors (M1/M6)",
+   "examples": [
+    {
+     "n_pos": 1,
+     "n_neg": 199,
+     "lcm": 199,
+     "full_lattice_step": "1/398",
+     "tpr_half_step": "1/2",
+     "distinct_BA_values": 399,
+     "min_nonzero_gap": "1/398",
+     "min_gap_dec": "0.002512562814"
+    },
+    {
+     "n_pos": 4,
+     "n_neg": 196,
+     "lcm": 196,
+     "full_lattice_step": "1/392",
+     "tpr_half_step": "1/8",
+     "distinct_BA_values": 393,
+     "min_nonzero_gap": "4/1568",
+     "min_gap_dec": "0.002551020408"
+    },
+    {
+     "n_pos": 15,
+     "n_neg": 185,
+     "lcm": 555,
+     "full_lattice_step": "1/1110",
+     "tpr_half_step": "1/30",
+     "distinct_BA_values": 1039,
+     "min_nonzero_gap": "5/5550",
+     "min_gap_dec": "0.0009009009009"
+    },
+    {
+     "n_pos": 31,
+     "n_neg": 169,
+     "lcm": 5239,
+     "full_lattice_step": "1/10478",
+     "tpr_half_step": "1/62",
+     "distinct_BA_values": 5439,
+     "min_nonzero_gap": "1/10478",
+     "min_gap_dec": "9.54380607e-05"
+    },
+    {
+     "n_pos": 155,
+     "n_neg": 45,
+     "lcm": 1395,
+     "full_lattice_step": "1/2790",
+     "tpr_half_step": "1/310",
+     "distinct_BA_values": 2551,
+     "min_nonzero_gap": "5/13950",
+     "min_gap_dec": "0.0003584229391"
+    },
+    {
+     "n_pos": 156,
+     "n_neg": 44,
+     "lcm": 1716,
+     "full_lattice_step": "1/3432",
+     "tpr_half_step": "1/312",
+     "distinct_BA_values": 3053,
+     "min_nonzero_gap": "4/13728",
+     "min_gap_dec": "0.0002913752914"
+    },
+    {
+     "n_pos": 158,
+     "n_neg": 42,
+     "lcm": 3318,
+     "full_lattice_step": "1/6636",
+     "tpr_half_step": "1/316",
+     "distinct_BA_values": 5077,
+     "min_nonzero_gap": "2/13272",
+     "min_gap_dec": "0.0001506931887"
+    }
+   ]
+  },
+  "eta_tables": {
+   "S1_single_alpha_1_20_power_4_5": {
+    "alpha_total": "1/20",
+    "alpha_per_test": "1/20",
+    "per_test_power": "4/5",
+    "rows": [
+     {
+      "eta": "1/60",
+      "eta_dec": "0.01666666667",
+      "n_pos_min": 5574,
+      "n_total_p_half": 11148,
+      "c_star": 2849,
+      "size": {
+       "dec": "0.0497248001958"
+      },
+      "power": {
+       "dec": "0.800011618535"
+      },
+      "prev_n": 5573,
+      "prev_power": {
+       "dec": "0.796134121541"
+      },
+      "float_boundary_nf": 5574,
+      "normal_approx_float": 5562.2,
+      "max_float_power_below_window": 0.798343
+     },
+     {
+      "eta": "1/30",
+      "eta_dec": "0.03333333333",
+      "n_pos_min": 1403,
+      "n_total_p_half": 2806,
+      "c_star": 733,
+      "size": {
+       "dec": "0.0489198414617"
+      },
+      "power": {
+       "dec": "0.800636390566"
+      },
+      "prev_n": 1402,
+      "prev_power": {
+       "dec": "0.792656254951"
+      },
+      "float_boundary_nf": 1403,
+      "normal_approx_float": 1389.0,
+      "max_float_power_below_window": 0.796033
+     },
+     {
+      "eta": "1/20",
+      "eta_dec": "0.05",
+      "n_pos_min": 620,
+      "n_total_p_half": 1240,
+      "c_star": 331,
+      "size": {
+       "dec": "0.0497812256176"
+      },
+      "power": {
+       "dec": "0.801774767369"
+      },
+      "prev_n": 619,
+      "prev_power": {
+       "dec": "0.789393223587"
+      },
+      "float_boundary_nf": 620,
+      "normal_approx_float": 616.2,
+      "max_float_power_below_window": 0.786349
+     },
+     {
+      "eta": "1/10",
+      "eta_dec": "0.1",
+      "n_pos_min": 158,
+      "n_total_p_half": 316,
+      "c_star": 90,
+      "size": {
+       "frac": "8629667994558053805685576712976320070211938981/182687704666362864775460604089535377456991567872",
+       "dec": "0.047237267611"
+      },
+      "power": {
+       "dec": "0.805654935837"
+      },
+      "prev_n": 157,
+      "prev_power": {
+       "dec": "0.778688546154"
+      },
+      "float_boundary_nf": 158,
+      "normal_approx_float": 152.5,
+      "max_float_power_below_window": 0.760372
+     }
+    ]
+   },
+   "S2_three_holdouts_alpha_1_60_power_14_15": {
+    "alpha_total": "1/60",
+    "alpha_per_test": "1/180",
+    "per_test_power": "14/15",
+    "rows": [
+     {
+      "eta": "1/60",
+      "eta_dec": "0.01666666667",
+      "n_pos_min": 11863,
+      "n_total_p_half": 23726,
+      "c_star": 6048,
+      "size": {
+       "dec": "0.0165813716128"
+      },
+      "power": {
+       "dec": "0.933353907524"
+      },
+      "prev_n": 11862,
+      "prev_power": {
+       "dec": "0.932126550974"
+      },
+      "float_boundary_nf": 11863,
+      "normal_approx_float": 11848.1,
+      "max_float_power_below_window": 0.93285
+     },
+     {
+      "eta": "1/30",
+      "eta_dec": "0.03333333333",
+      "n_pos_min": 2965,
+      "n_total_p_half": 5930,
+      "c_star": 1541,
+      "size": {
+       "dec": "0.0165636995101"
+      },
+      "power": {
+       "dec": "0.933539216104"
+      },
+      "prev_n": 2964,
+      "prev_power": {
+       "dec": "0.931005016412"
+      },
+      "float_boundary_nf": 2965,
+      "normal_approx_float": 2957.9,
+      "max_float_power_below_window": 0.931503
+     },
+     {
+      "eta": "1/20",
+      "eta_dec": "0.05",
+      "n_pos_min": 1325,
+      "n_total_p_half": 2650,
+      "c_star": 702,
+      "size": {
+       "dec": "0.0160441327982"
+      },
+      "power": {
+       "dec": "0.933675031233"
+      },
+      "prev_n": 1324,
+      "prev_power": {
+       "dec": "0.929757780576"
+      },
+      "float_boundary_nf": 1325,
+      "normal_approx_float": 1311.6,
+      "max_float_power_below_window": 0.932418
+     },
+     {
+      "eta": "1/10",
+      "eta_dec": "0.1",
+      "n_pos_min": 330,
+      "n_total_p_half": 660,
+      "c_star": 185,
+      "size": {
+       "dec": "0.0158233673539"
+      },
+      "power": {
+       "dec": "0.93481640261"
+      },
+      "prev_n": 329,
+      "prev_power": {
+       "dec": "0.926199135565"
+      },
+      "float_boundary_nf": 330,
+      "normal_approx_float": 323.8,
+      "max_float_power_below_window": 0.921568
+     }
+    ]
+   },
+   "S3_six_comparisons_alpha_1_120_power_29_30": {
+    "alpha_total": "1/120",
+    "alpha_per_test": "1/720",
+    "per_test_power": "29/30",
+    "rows": [
+     {
+      "eta": "1/60",
+      "eta_dec": "0.01666666667",
+      "n_pos_min": 16099,
+      "n_total_p_half": 32198,
+      "c_star": 8202,
+      "size": {
+       "dec": "0.00828779743563"
+      },
+      "power": {
+       "dec": "0.966695202338"
+      },
+      "prev_n": 16098,
+      "prev_power": {
+       "dec": "0.966090646787"
+      },
+      "float_boundary_nf": 16099,
+      "normal_approx_float": 16079.8,
+      "max_float_power_below_window": 0.96645
+     },
+     {
+      "eta": "1/30",
+      "eta_dec": "0.03333333333",
+      "n_pos_min": 4023,
+      "n_total_p_half": 8046,
+      "c_star": 2088,
+      "size": {
+       "dec": "0.00827203236115"
+      },
+      "power": {
+       "dec": "0.966774366353"
+      },
+      "prev_n": 4022,
+      "prev_power": {
+       "dec": "0.965525744222"
+      },
+      "float_boundary_nf": 4023,
+      "normal_approx_float": 4014.1,
+      "max_float_power_below_window": 0.965784
+     },
+     {
+      "eta": "1/20",
+      "eta_dec": "0.05",
+      "n_pos_min": 1795,
+      "n_total_p_half": 3590,
+      "c_star": 949,
+      "size": {
+       "dec": "0.00801908491978"
+      },
+      "power": {
+       "dec": "0.966878671589"
+      },
+      "prev_n": 1794,
+      "prev_power": {
+       "dec": "0.964949040659"
+      },
+      "float_boundary_nf": 1795,
+      "normal_approx_float": 1779.7,
+      "max_float_power_below_window": 0.966291
+     },
+     {
+      "eta": "1/10",
+      "eta_dec": "0.1",
+      "n_pos_min": 446,
+      "n_total_p_half": 892,
+      "c_star": 249,
+      "size": {
+       "dec": "0.00782214921339"
+      },
+      "power": {
+       "dec": "0.967064746919"
+      },
+      "prev_n": 445,
+      "prev_power": {
+       "dec": "0.962777248948"
+      },
+      "float_boundary_nf": 446,
+      "normal_approx_float": 439.1,
+      "max_float_power_below_window": 0.960623
+     }
+    ]
+   }
+  },
+  "bounds_crosscheck_float": [
+   {
+    "eta": "1/60",
+    "kl_per_positive_float": 0.00055566,
+    "lecam_pinsker_lb_float": 2024.6,
+    "lecam_bretagnolle_huber_lb_float": 1487.7,
+    "hoeffding_sufficient_float": 21569.3,
+    "normal_approx_float": 5562.2,
+    "note": "KL/BH/Pinsker/Hoeffding floats (analytic bounds); exact two-point thresholds are the integer n_pos_min"
+   },
+   {
+    "eta": "1/30",
+    "kl_per_positive_float": 0.00222387,
+    "lecam_pinsker_lb_float": 505.9,
+    "lecam_bretagnolle_huber_lb_float": 371.7,
+    "hoeffding_sufficient_float": 5392.3,
+    "normal_approx_float": 1389.0,
+    "note": "KL/BH/Pinsker/Hoeffding floats (analytic bounds); exact two-point thresholds are the integer n_pos_min"
+   },
+   {
+    "eta": "1/20",
+    "kl_per_positive_float": 0.00500837,
+    "lecam_pinsker_lb_float": 224.6,
+    "lecam_bretagnolle_huber_lb_float": 165.1,
+    "hoeffding_sufficient_float": 2396.6,
+    "normal_approx_float": 616.2,
+    "note": "KL/BH/Pinsker/Hoeffding floats (analytic bounds); exact two-point thresholds are the integer n_pos_min"
+   },
+   {
+    "eta": "1/10",
+    "kl_per_positive_float": 0.02013551,
+    "lecam_pinsker_lb_float": 55.9,
+    "lecam_bretagnolle_huber_lb_float": 41.1,
+    "hoeffding_sufficient_float": 599.1,
+    "normal_approx_float": 152.5,
+    "note": "KL/BH/Pinsker/Hoeffding floats (analytic bounds); exact two-point thresholds are the integer n_pos_min"
+   }
+  ],
+  "mde_table_single_alpha_1_20_power_4_5": [
+   {
+    "n_pos": 1,
+    "mde_over_grid_k_60": null
+   },
+   {
+    "n_pos": 4,
+    "mde_over_grid_k_60": null
+   },
+   {
+    "n_pos": 15,
+    "mde_over_grid_k_60": {
+     "eta": "21/60",
+     "eta_dec": "0.35",
+     "c_star": 12,
+     "size": {
+      "frac": "9/512",
+      "dec": "0.017578125"
+     },
+     "power": {
+      "frac": "6739191418036645487/8192000000000000000",
+      "dec": "0.822655202397"
+     }
+    }
+   },
+   {
+    "n_pos": 31,
+    "mde_over_grid_k_60": {
+     "eta": "14/60",
+     "eta_dec": "0.23333333",
+     "c_star": 21,
+     "size": {
+      "frac": "75973189/2147483648",
+      "dec": "0.0353777729906"
+     },
+     "power": {
+      "frac": "5819784626487917430610967329439603/7101891082699410617351531982421875",
+      "dec": "0.81946971007"
+     }
+    }
+   },
+   {
+    "n_pos": 100,
+    "mde_over_grid_k_60": {
+     "eta": "8/60",
+     "eta_dec": "0.13333333",
+     "c_star": 59,
+     "size": {
+      "frac": "7021681478279557518621742225/158456325028528675187087900672",
+      "dec": "0.044313040057"
+     },
+     "power": {
+      "dec": "0.842086322477"
+     }
+    }
+   },
+   {
+    "n_pos": 155,
+    "mde_over_grid_k_60": {
+     "eta": "7/60",
+     "eta_dec": "0.11666667",
+     "c_star": 89,
+     "size": {
+      "frac": "877768420766689450844202783236846251641774357/22835963083295358096932575511191922182123945984",
+      "dec": "0.0384379856267"
+     },
+     "power": {
+      "dec": "0.878628661397"
+     }
+    }
+   },
+   {
+    "n_pos": 156,
+    "mde_over_grid_k_60": {
+     "eta": "7/60",
+     "eta_dec": "0.11666667",
+     "c_star": 89,
+     "size": {
+      "frac": "2109514240864819200769186686897849865582868589/45671926166590716193865151022383844364247891968",
+      "dec": "0.0461884229093"
+     },
+     "power": {
+      "dec": "0.896999497608"
+     }
+    }
+   }
+  ],
+  "holdout_support_1632": {
+   "source": "results/1632_g4_c3_stability.json readings.design_panel.[fam].runs.{learn,new,old}.held_quadrants and readings.design_panel.[fam].variants.{min,max,box_center}.held_quadrants (1632 has no top-level held_quadrants key); n_pos = a+c",
+   "n_pos_by_mu": {
+    "F1_aktinhib": {
+     "10": 155,
+     "40": 26,
+     "45": 23,
+     "50": 14,
+     "70": 8,
+     "80": 4,
+     "90": 4,
+     "100": 3,
+     "110": 3,
+     "120": 2,
+     "130": 2,
+     "150": 1,
+     "160": 0,
+     "170": 0,
+     "180": 0,
+     "190": 0,
+     "200": 0,
+     "210": 0,
+     "230": 0,
+     "240": 0,
+     "260": 0,
+     "270": 0,
+     "300": 0,
+     "350": 0,
+     "370": 0,
+     "390": 0,
+     "400": 0
+    },
+    "F2_u0126": {
+     "10": 31,
+     "40": 1,
+     "45": 1,
+     "50": 1,
+     "70": 0,
+     "80": 0,
+     "90": 0,
+     "100": 0,
+     "110": 0,
+     "120": 0,
+     "130": 0,
+     "150": 0,
+     "160": 0,
+     "170": 0,
+     "180": 0,
+     "190": 0,
+     "200": 0,
+     "210": 0,
+     "230": 0,
+     "240": 0,
+     "260": 0,
+     "270": 0,
+     "300": 0,
+     "350": 0,
+     "370": 0,
+     "390": 0,
+     "400": 0
+    },
+    "F3_pma": {
+     "10": 156,
+     "40": 67,
+     "45": 57,
+     "50": 52,
+     "70": 38,
+     "80": 31,
+     "90": 26,
+     "100": 24,
+     "110": 18,
+     "120": 14,
+     "130": 10,
+     "150": 8,
+     "160": 5,
+     "170": 4,
+     "180": 1,
+     "190": 0,
+     "200": 0,
+     "210": 0,
+     "230": 0,
+     "240": 0,
+     "260": 0,
+     "270": 0,
+     "300": 0,
+     "350": 0,
+     "370": 0,
+     "390": 0,
+     "400": 0
+    }
+   },
+   "inconsistency": [],
+   "F1_max_n_pos": 155,
+   "F2_max_n_pos": 31,
+   "F3_max_n_pos": 156,
+   "F2_n_pos_note": "mu=10->31, 20->15, 30->4, 40->1, 45->1, 50->1, >=60->0; Erk_max=276/5=55.2; mu=0 -> n_pos=200,n_neg=0 (missing class, not benign)",
+   "F2_max_n_pos_benign": 31,
+   "F1_max_at_mu": 10,
+   "F3_max_at_mu": 10,
+   "design_BA_ERM_16_counterfactual": {
+    "mu_by_family": {
+     "A": 90,
+     "B": 90,
+     "b2camp200": 20,
+     "g0076": 200,
+     "icam2": 100,
+     "icam2_aktinhib": 160,
+     "icam2_g0076": 10,
+     "icam2_ly": 190,
+     "icam2_psit": 70,
+     "icam2_u0126": 110,
+     "ly": 110,
+     "psitect": 130
+    },
+    "n_mu_ge_70": 10,
+    "F2_n_pos_counts": {
+     "0": 10,
+     "15": 1,
+     "31": 1
+    }
+   },
+   "design_BA_ERM_1640_primary": {
+    "mu_by_family": {
+     "A": 90,
+     "B": 50,
+     "b2camp200": 50,
+     "g0076": 200,
+     "icam2": 100,
+     "icam2_aktinhib": 160,
+     "icam2_g0076": 10,
+     "icam2_ly": 190,
+     "icam2_psit": 70,
+     "icam2_u0126": 110,
+     "ly": 110,
+     "psitect": 130
+    },
+    "n_mu_ge_70": 9,
+    "F2_n_pos_counts": {
+     "0": 9,
+     "1": 2,
+     "31": 1
+    }
+   }
+  },
+  "verdict": {
+   "primary_proof": "(A9) two-class floor (corollary W6-2s of W6-2 by class symmetry): certifying eta=1/10 at alpha=1/20, power=4/5 requires n_pos>=158 AND n_neg>=158 => n>=316. All three current holdout families have n=200 < 316 (F1/F2/F3). Hence under the pre-registered guard (holdout labels/thresholds fixed independently of the rule) no rule and no labeling can reach even one CERTIFIED_WIN cell for eta=1/10, let alone the 3x3x2 conjunction (needs n_pos,n_neg>=446, n>=892). Independent of the rule-determined-threshold convention.",
+   "current_convention_margin": "Conditional on CURRENT convention B=1[Erk>mu] with mu chosen by the rule on the 10-step grid and n=200: F2 n_pos in {0,1,4,15,31,200}; held_benign(h)=True (0<n_pos<200 and 0<pp<200) forces n_pos<=31 (mu=10). Even 31 << single floor 158 / six-comparison floor 446; MDE(31)=7/30 single, 22/60 joint (n_pos-floor-only). This margin relies on the rule-determined-threshold convention; if the guard fixes holdout labels/thresholds independently of the rule, the F2 n_pos table must be re-reported and this margin no longer applies (primary_proof is unaffected).",
+   "frozen_design_16": "10/12 families mu>=70 -> F2 n_pos=0, held_benign=False, BA=1/2 (A 90, B 90, g0076 200, icam2 100, icam2_aktinhib 160, icam2_ly 190, icam2_psit 70, icam2_u0126 110, ly 110, psitect 130). Remaining 2: b2camp200 design_rule [-,10,20] (mu=20 -> n_pos=15, F2 BA=1/2, cmp_new=T, cmp_old=L, held_benign=False); icam2_g0076 design_rule [+,280,10] (mu=10 -> n_pos=31, held_benign=True, F2 BA=2706/5239 > new 171/338 => cmp_new=W and ng_above_win_new=true; vs old 108/199 => L; n_pos=31 < 158 => uncertifiable point-estimate win). NOTE: the rule identical to M_new [20,10,+] and tied on F2 is the 1632 frozen M_learn (20,10,+), NOT the 16 counterfactual rule [+,280,10].",
+   "frozen_design_1640": "9/12 mu>=70 -> F2 n_pos=0; B, b2camp200 mu=50 -> n_pos=1; icam2_g0076 mu=10 -> n_pos=31. 3/3 strict wins against BOTH arms: 0/12 (vs new only: 2/12 = ly, icam2_ly; vs old only: 0/12).",
+   "conclusion": "Structural: on the current n=200 holdout families, criterion-3 certified 3/3 strict wins over both arms is unreachable for every eta<=1/10 by (A9)+n=200<316, for any rule/labeling; under the current rule-determined-threshold convention F2 is additionally capped at n_pos<=31 (MDE 7/30 single, 22/60 joint). Frozen fixture: 10/12 (16 cf) or 9/12 (1640) families have F2 n_pos=0 and not benign; 1640 both-arms 0/12 (vs new 2/12, vs old 0/12). F1/F3 max n_pos=155/156 < 158 (single) and < 446 (joint), and under (A9) their n_neg=45/44 < N(7/60)=115, so even the n_pos-only MDE 7/60 is not certifiable under (A9).",
+   "point_estimate_caveat": "A purely mechanical strict point-estimate BA win on F2 is arithmetically possible for retrained rules with mu<=50 (n_pos>=1) and is attained by the 16 cf icam2_g0076 rule [+,280,10]: F2 BA 2706/5239 > new 171/338 (cmp_new=W, ng_above_win_new=true, cmp_old=L). It is uncertifiable: n_pos=31<158, MDE(31)=7/30, and n_pos<=4 admits no non-randomised non-trivial level-1/20 test (randomised power at n_pos=4, eta=1/10 is 324/3125=0.10368).",
+   "structural_flag": true
+  },
+  "theorem_two_point": {
+   "reduction": "least-favourable pair: on positives (h2,h1) in {(1,0),(0,1)}; P0: (1/2,1/2) gap 0; P1: (1/2+eta,1/2-eta) gap eta; X=#{(h2,h1)=(1,0)} ~ Bin(n_pos,1/2) vs Bin(n_pos,1/2+eta); negatives identical",
+   "symmetric_corollary": "Corollary W6-2s: swapping class labels Y->1-Y (BA is symmetric by M3) maps the positive-side least-favourable pair to the negative side, giving the same binomial reduction; therefore certifying BA gap > eta also requires n_neg >= N(eta;alpha,beta). Hence (A9) two-class floor is a corollary of W6-2 (not merely a design choice) and total n >= 2*N.",
+   "monotonicity_note": "N is defined as min{n: exists feasible c}; feasibility of the UMP one-sided tail test is exact-checked at n=N (feasible) and n=N-1 (infeasible) for all four etas; lower n scanned by float and independently in notes/29. The lower bound uses the definition of N as minimum and does not assume monotonicity of power in n."
+  },
+  "mde_table_note": "MDE table uses the n_pos floor only (positive-side least-favourable pair). Under (A9) both n_pos and n_neg must be >= N(eta); e.g. F1/F3 at their max n_pos=155/156 have n_neg=45/44 < N(7/60;1/20,4/5)=115, so even the single-test MDE 7/60 is NOT certifiable under (A9); it holds only if (A9) is not applied.",
+  "n_pos_small_count_qualification": "For n_pos<=4 no NON-RANDOMISED non-trivial level-1/20 test exists (P_{1/2}(X>=n)=2^-n>1/20). A randomised test of exact size 1/20 exists but its power at n_pos=4, eta=1/10 (p1=0.6) is (1/20)/(1/16)*(3/5)^4 = 324/3125 = 0.10368 << 4/5. 'zero information' is stated under the W6-2 least-favourable pair (difference only in TPR); if the difference is in TNR, large n_neg can certify."
+ },
+ "part2_criterion1_win_rate": {
+  "n9_one_sided_tails_P_S_ge_k": {
+   "0": {
+    "frac": "1",
+    "dec": "1"
+   },
+   "1": {
+    "frac": "511/512",
+    "dec": "0.998046875"
+   },
+   "2": {
+    "frac": "251/256",
+    "dec": "0.98046875"
+   },
+   "3": {
+    "frac": "233/256",
+    "dec": "0.91015625"
+   },
+   "4": {
+    "frac": "191/256",
+    "dec": "0.74609375"
+   },
+   "5": {
+    "frac": "1/2",
+    "dec": "0.5"
+   },
+   "6": {
+    "frac": "65/256",
+    "dec": "0.25390625"
+   },
+   "7": {
+    "frac": "23/256",
+    "dec": "0.08984375"
+   },
+   "8": {
+    "frac": "5/256",
+    "dec": "0.01953125"
+   },
+   "9": {
+    "frac": "1/512",
+    "dec": "0.001953125"
+   }
+  },
+  "n9_exact_alpha_1_20": {
+   "k_min": 8,
+   "size": {
+    "frac": "5/256",
+    "dec": "0.01953125"
+   },
+   "six_of_nine": {
+    "S": 6,
+    "p_one_sided": {
+     "frac": "65/256",
+     "dec": "0.25390625"
+    },
+    "significant_at_1_20": false,
+    "passes_literal_gt_2_3": false,
+    "note": "6/9 = 2/3 is not > 2/3; P(S>=6)=65/256=0.2539"
+   },
+   "seven_of_nine": {
+    "S": 7,
+    "p_one_sided": {
+     "frac": "23/256",
+     "dec": "0.08984375"
+    },
+    "significant_at_1_20": false,
+    "passes_literal_gt_2_3": true
+   },
+   "eight_of_nine": {
+    "S": 8,
+    "p_one_sided": {
+     "frac": "5/256",
+     "dec": "0.01953125"
+    },
+    "significant_at_1_20": true
+   },
+   "nine_of_nine": {
+    "S": 9,
+    "p_one_sided": {
+     "frac": "1/512",
+     "dec": "0.001953125"
+    },
+    "significant_at_1_20": true
+   },
+   "power_0_8_required_p1": {
+    "root_approx": 0.90737322,
+    "power_at_0_91": {
+     "frac": "202208586874515403/250000000000000000",
+     "dec": "0.808834347498"
+    },
+    "power_at_0_84": 0.56515703,
+    "power_at_0_80": 0.43620762,
+    "note": "Solve 9 p^8 (1-p) + p^9 = 0.8 => p ~= 0.9074 (~0.91). At p=0.91 power=0.80883435; at p=0.84 power=0.56515703; at p=0.80 power=0.43620762 (the @0.8 column)."
+   }
+  },
+  "by_p1": {
+   "N_min": [
+    {
+     "p1": "3/5",
+     "p1_dec": "0.6",
+     "N_min": 158,
+     "k": 90,
+     "size": {
+      "frac": "8629667994558053805685576712976320070211938981/182687704666362864775460604089535377456991567872",
+      "dec": "0.047237267611"
+     },
+     "power": {
+      "dec": "0.805654935837"
+     }
+    },
+    {
+     "p1": "2/3",
+     "p1_dec": "0.66666667",
+     "N_min": 58,
+     "k": 36,
+     "size": {
+      "frac": "1566332129695607/36028797018963968",
+      "dec": "0.043474449865"
+     },
+     "power": {
+      "frac": "141660821882603498050158592/174449211009120179071170507",
+      "dec": "0.812046217138"
+     }
+    },
+    {
+     "p1": "7/10",
+     "p1_dec": "0.7",
+     "N_min": 37,
+     "k": 24,
+     "size": {
+      "frac": "424650931/8589934592",
+      "dec": "0.0494358747965"
+     },
+     "power": {
+      "frac": "20177392291319687506169270509124827/25000000000000000000000000000000000",
+      "dec": "0.807095691653"
+     }
+    },
+    {
+     "p1": "3/4",
+     "p1_dec": "0.75",
+     "N_min": 23,
+     "k": 16,
+     "size": {
+      "frac": "763/16384",
+      "dec": "0.0465698242188"
+     },
+     "power": {
+      "frac": "3534695401473/4398046511104",
+      "dec": "0.803696685005"
+     }
+    },
+    {
+     "p1": "4/5",
+     "p1_dec": "0.8",
+     "N_min": 18,
+     "k": 13,
+     "size": {
+      "frac": "1577/32768",
+      "dec": "0.0481262207031"
+     },
+     "power": {
+      "frac": "3307661688832/3814697265625",
+      "dec": "0.867083665757"
+     }
+    }
+   ],
+   "threshold_table": [
+    {
+     "N": 9,
+     "k_min": 8,
+     "size": {
+      "frac": "5/256",
+      "dec": "0.01953125"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "137781/1953125",
+       "dec": "0.070543872"
+      },
+      "2/3": {
+       "frac": "2816/19683",
+       "dec": "0.143067621806"
+      },
+      "7/10": {
+       "frac": "98001617/500000000",
+       "dec": "0.196003234"
+      },
+      "3/4": {
+       "frac": "19683/65536",
+       "dec": "0.300338745117"
+      },
+      "4/5": {
+       "frac": "851968/1953125",
+       "dec": "0.436207616"
+      },
+      "0.91": {
+       "frac": "202208586874515403/250000000000000000",
+       "dec": "0.808834347498"
+      }
+     }
+    },
+    {
+     "N": 12,
+     "k_min": 10,
+     "size": {
+      "frac": "79/4096",
+      "dec": "0.019287109375"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "4074381/48828125",
+       "dec": "0.08344332288"
+      },
+      "2/3": {
+       "frac": "96256/531441",
+       "dec": "0.181122645788"
+      },
+      "7/10": {
+       "frac": "50563069571/200000000000",
+       "dec": "0.252815347855"
+      },
+      "3/4": {
+       "frac": "6554439/16777216",
+       "dec": "0.390675008297"
+      },
+      "4/5": {
+       "frac": "27262976/48828125",
+       "dec": "0.55834574848"
+      },
+      "0.91": {
+       "frac": "182675101009204206676091/200000000000000000000000",
+       "dec": "0.913375505046"
+      }
+     }
+    },
+    {
+     "N": 15,
+     "k_min": 12,
+     "size": {
+      "frac": "9/512",
+      "dec": "0.017578125"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "2761898877/30517578125",
+       "dec": "0.0905019024015"
+      },
+      "2/3": {
+       "frac": "3002368/14348907",
+       "dec": "0.20924018812"
+      },
+      "7/10": {
+       "frac": "37108490985881/125000000000000",
+       "dec": "0.296867927887"
+      },
+      "3/4": {
+       "frac": "123825753/268435456",
+       "dec": "0.461286876351"
+      },
+      "4/5": {
+       "frac": "19780337664/30517578125",
+       "dec": "0.648162104574"
+      },
+      "0.91": {
+       "frac": "240014958051584490085457045809/250000000000000000000000000000",
+       "dec": "0.960059832206"
+      }
+     }
+    },
+    {
+     "N": 18,
+     "k_min": 13,
+     "size": {
+      "frac": "1577/32768",
+      "dec": "0.0481262207031"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "796349989593/3814697265625",
+       "dec": "0.208758371672"
+      },
+      "2/3": {
+       "frac": "159711232/387420489",
+       "dec": "0.412242605992"
+      },
+      "7/10": {
+       "frac": "66797512221825161/125000000000000000",
+       "dec": "0.534380097775"
+      },
+      "3/4": {
+       "frac": "12325711113/17179869184",
+       "dec": "0.717450812983"
+      },
+      "4/5": {
+       "frac": "3307661688832/3814697265625",
+       "dec": "0.867083665757"
+      },
+      "0.91": {
+       "frac": "249049245584624002021457098407338713/250000000000000000000000000000000000",
+       "dec": "0.996196982338"
+      }
+     }
+    },
+    {
+     "N": 21,
+     "k_min": 15,
+     "size": {
+      "frac": "5135/131072",
+      "dec": "0.039176940918"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "19096945977393/95367431640625",
+       "dec": "0.200245992252"
+      },
+      "2/3": {
+       "frac": "1459683328/3486784401",
+       "dec": "0.418633090013"
+      },
+      "7/10": {
+       "frac": "1720369116796534967/3125000000000000000",
+       "dec": "0.550518117375"
+      },
+      "3/4": {
+       "frac": "408814709337/549755813888",
+       "dec": "0.743629624298"
+      },
+      "4/5": {
+       "frac": "17003775524864/19073486328125",
+       "dec": "0.891487546238"
+      },
+      "0.91": {
+       "frac": "24955405214310062470944499212572447644909/25000000000000000000000000000000000000000",
+       "dec": "0.998216208572"
+      }
+     }
+    },
+    {
+     "N": 24,
+     "k_min": 17,
+     "size": {
+      "frac": "536155/16777216",
+      "dec": "0.0319573283195"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "11440828065889953/59604644775390625",
+       "dec": "0.19194524368"
+      },
+      "2/3": {
+       "frac": "39898316800/94143178827",
+       "dec": "0.423804648378"
+      },
+      "7/10": {
+       "frac": "564674009933431109188603/1000000000000000000000000",
+       "dec": "0.564674009933"
+      },
+      "3/4": {
+       "frac": "215667300714075/281474976710656",
+       "dec": "0.766204169317"
+      },
+      "4/5": {
+       "frac": "54289623572021248/59604644775390625",
+       "dec": "0.910828741226"
+      },
+      "0.91": {
+       "frac": "999155959752893331116003869271426928949428109723/1000000000000000000000000000000000000000000000000",
+       "dec": "0.999155959753"
+      }
+     }
+    },
+    {
+     "N": 27,
+     "k_min": 19,
+     "size": {
+      "frac": "3505699/134217728",
+      "dec": "0.0261194929481"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "2192814302298093/11920928955078125",
+       "dec": "0.183946595988"
+      },
+      "2/3": {
+       "frac": "3264526942208/7625597484987",
+       "dec": "0.428101135503"
+      },
+      "7/10": {
+       "frac": "23093204446140586379062861/40000000000000000000000000",
+       "dec": "0.577330111154"
+      },
+      "3/4": {
+       "frac": "14158412331209793/18014398509481984",
+       "dec": "0.785949768112"
+      },
+      "4/5": {
+       "frac": "276072801205485568/298023223876953125",
+       "dec": "0.92634660351"
+      },
+      "0.91": {
+       "frac": "39983916110198092642626173005628767908114583370411521/40000000000000000000000000000000000000000000000000000",
+       "dec": "0.999597902755"
+      }
+     }
+    },
+    {
+     "N": 30,
+     "k_min": 20,
+     "size": {
+      "frac": "26504551/536870912",
+      "dec": "0.0493685733527"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "54290864844526489173/186264514923095703125",
+       "dec": "0.291471861223"
+      },
+      "2/3": {
+       "frac": "40132271931392/68630377364883",
+       "dec": "0.584759598771"
+      },
+      "7/10": {
+       "frac": "73037038630272310010076207499/100000000000000000000000000000",
+       "dec": "0.730370386303"
+      },
+      "3/4": {
+       "frac": "515512639156383981/576460752303423488",
+       "dec": "0.894271877307"
+      },
+      "4/5": {
+       "frac": "181493115548914941952/186264514923095703125",
+       "dec": "0.974383744665"
+      },
+      "0.91": {
+       "frac": "99996626496168464079510474037379005076628806216180236174201/100000000000000000000000000000000000000000000000000000000000",
+       "dec": "0.999966264962"
+      }
+     }
+    },
+    {
+     "N": 36,
+     "k_min": 24,
+     "size": {
+      "frac": "280226581/8589934592",
+      "dec": "0.0326226676116"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "152219314287551715828633/582076609134674072265625",
+       "dec": "0.261510790674"
+      },
+      "2/3": {
+       "frac": "28895092227964928/50031545098999707",
+       "dec": "0.577537475023"
+      },
+      "7/10": {
+       "frac": "736514387941780052322781748237497/1000000000000000000000000000000000",
+       "dec": "0.736514387942"
+      },
+      "3/4": {
+       "frac": "535866319449429975099/590295810358705651712",
+       "dec": "0.907792855795"
+      },
+      "4/5": {
+       "frac": "571473061878006844227584/582076609134674072265625",
+       "dec": "0.981783244524"
+      },
+      "0.91": {
+       "frac": "4999960078998598296399529255400269094575898521261060554850897153606739/5000000000000000000000000000000000000000000000000000000000000000000000",
+       "dec": "0.9999920158"
+      }
+     }
+    },
+    {
+     "N": 45,
+     "k_min": 29,
+     "size": {
+      "frac": "637314412245/17592186044416",
+      "dec": "0.0362271300813"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "9300507559269186928823228979477/28421709430404007434844970703125",
+       "dec": "0.32723251858"
+      },
+      "2/3": {
+       "frac": "2029629501899957862400/2954312706550833698643",
+       "dec": "0.687005643444"
+      },
+      "7/10": {
+       "frac": "417920909053775325077766413919056533379657699/500000000000000000000000000000000000000000000",
+       "dec": "0.835841818108"
+      },
+      "3/4": {
+       "frac": "594550098778145489799002055/618970019642690137449562112",
+       "dec": "0.960547490041"
+      },
+      "4/5": {
+       "frac": "28295318777281164007828290011136/28421709430404007434844970703125",
+       "dec": "0.995553024232"
+      },
+      "0.91": {
+       "dec": "0.999999845383"
+      }
+     }
+    },
+    {
+     "N": 54,
+     "k_min": 34,
+     "size": {
+      "frac": "683689022885551/18014398509481984",
+      "dec": "0.0379523647446"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "4256376920722193972058038401188258933/11102230246251565404236316680908203125",
+       "dec": "0.383380350282"
+      },
+      "2/3": {
+       "frac": "44600777147663120947216384/58149737003040059690390169",
+       "dec": "0.766998776716"
+      },
+      "7/10": {
+       "frac": "179481644506088651934141066494838178282339485376829843/200000000000000000000000000000000000000000000000000000",
+       "dec": "0.89740822253"
+      },
+      "3/4": {
+       "frac": "319040052346399561392929586046299/324518553658426726783156020576256",
+       "dec": "0.983118064436"
+      },
+      "4/5": {
+       "frac": "11090213487421870261451040154129006592/11102230246251565404236316680908203125",
+       "dec": "0.998917626588"
+      },
+      "0.91": {
+       "dec": "0.999999997031"
+      }
+     }
+    },
+    {
+     "N": 58,
+     "k_min": 36,
+     "size": {
+      "frac": "1566332129695607/36028797018963968",
+      "dec": "0.043474449865"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "2977535720331300839142920323558294765989/6938893903907228377647697925567626953125",
+       "dec": "0.429108120338"
+      },
+      "2/3": {
+       "frac": "141660821882603498050158592/174449211009120179071170507",
+       "dec": "0.812046217138"
+      },
+      "7/10": {
+       "frac": "231398878965699032394068497579712136911945711690299175623/250000000000000000000000000000000000000000000000000000000",
+       "dec": "0.925595515863"
+      },
+      "3/4": {
+       "frac": "20564810290361673275633188997572881/20769187434139310514121985316880384",
+       "dec": "0.990159598471"
+      },
+      "4/5": {
+       "frac": "6935686315125837203581616216035353952256/6938893903907228377647697925567626953125",
+       "dec": "0.999537737739"
+      },
+      "0.91": {
+       "dec": "0.999999999665"
+      }
+     }
+    },
+    {
+     "N": 63,
+     "k_min": 39,
+     "size": {
+      "frac": "354757791313306637/9223372036854775808",
+      "dec": "0.0384629168048"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "1873283193014179750446546198778431150048213/4336808689942017736029811203479766845703125",
+       "dec": "0.431949695489"
+      },
+      "2/3": {
+       "frac": "315029833278158365623775657984/381520424476945831628649898809",
+       "dec": "0.825722066414"
+      },
+      "7/10": {
+       "frac": "37425511679489276686335172109857121697953701662594496131105427/40000000000000000000000000000000000000000000000000000000000000",
+       "dec": "0.935637791987"
+      },
+      "3/4": {
+       "frac": "84454721489206150149060593805128373351/85070591730234615865843651857942052864",
+       "dec": "0.992760480108"
+      },
+      "4/5": {
+       "frac": "4335665636106275332398965142703043149561856/4336808689942017736029811203479766845703125",
+       "dec": "0.99973642973"
+      },
+      "0.91": {
+       "dec": "0.999999999943"
+      }
+     }
+    },
+    {
+     "N": 72,
+     "k_min": 44,
+     "size": {
+      "frac": "22540196021709020589/590295810358705651712",
+      "dec": "0.0381845773359"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "20094380177172959232534512862785428201054940931117/42351647362715016953416125033982098102569580078125",
+       "dec": "0.474465137214"
+      },
+      "2/3": {
+       "frac": "19579117461850351167766106673774592/22528399544939174411840147874772641",
+       "dec": "0.869086036174"
+      },
+      "7/10": {
+       "frac": "23986750350910700148836747440502846942913729292811736857842881070087369/25000000000000000000000000000000000000000000000000000000000000000000000",
+       "dec": "0.959470014036"
+      },
+      "3/4": {
+       "frac": "2778915374509905628873177246351538865615405/2787593149816327892691964784081045188247552",
+       "dec": "0.996887000778"
+      },
+      "4/5": {
+       "frac": "42348924542370775804617028989504771018242289303552/42351647362715016953416125033982098102569580078125",
+       "dec": "0.999935709222"
+      },
+      "0.91": {
+       "dec": "0.999999999999"
+      }
+     }
+    }
+   ]
+  },
+  "literal_gt_two_thirds_rule": {
+   "table": [
+    {
+     "N": 9,
+     "k_literal": 7,
+     "size": {
+      "frac": "23/256",
+      "dec": "0.08984375"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "452709/1953125",
+       "dec": "0.231787008"
+      },
+      "2/3": {
+       "frac": "7424/19683",
+       "dec": "0.377178275669"
+      },
+      "7/10": {
+       "frac": "231415583/500000000",
+       "dec": "0.462831166"
+      },
+      "3/4": {
+       "frac": "19683/32768",
+       "dec": "0.600677490234"
+      },
+      "4/5": {
+       "frac": "1441792/1953125",
+       "dec": "0.738197504"
+      }
+     }
+    },
+    {
+     "N": 18,
+     "k_literal": 13,
+     "size": {
+      "frac": "1577/32768",
+      "dec": "0.0481262207031"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "796349989593/3814697265625",
+       "dec": "0.208758371672"
+      },
+      "2/3": {
+       "frac": "159711232/387420489",
+       "dec": "0.412242605992"
+      },
+      "7/10": {
+       "frac": "66797512221825161/125000000000000000",
+       "dec": "0.534380097775"
+      },
+      "3/4": {
+       "frac": "12325711113/17179869184",
+       "dec": "0.717450812983"
+      },
+      "4/5": {
+       "frac": "3307661688832/3814697265625",
+       "dec": "0.867083665757"
+      }
+     }
+    },
+    {
+     "N": 27,
+     "k_literal": 19,
+     "size": {
+      "frac": "3505699/134217728",
+      "dec": "0.0261194929481"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "2192814302298093/11920928955078125",
+       "dec": "0.183946595988"
+      },
+      "2/3": {
+       "frac": "3264526942208/7625597484987",
+       "dec": "0.428101135503"
+      },
+      "7/10": {
+       "frac": "23093204446140586379062861/40000000000000000000000000",
+       "dec": "0.577330111154"
+      },
+      "3/4": {
+       "frac": "14158412331209793/18014398509481984",
+       "dec": "0.785949768112"
+      },
+      "4/5": {
+       "frac": "276072801205485568/298023223876953125",
+       "dec": "0.92634660351"
+      }
+     }
+    },
+    {
+     "N": 36,
+     "k_literal": 25,
+     "size": {
+      "frac": "247533737/17179869184",
+      "dec": "0.0144083598279"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "754400900607185344077/4656612873077392578125",
+       "dec": "0.162006359809"
+      },
+      "2/3": {
+       "frac": "21895203182870528/50031545098999707",
+       "dec": "0.437627963309"
+      },
+      "7/10": {
+       "frac": "6090759229080166046822459235628513/10000000000000000000000000000000000",
+       "dec": "0.609075922908"
+      },
+      "3/4": {
+       "frac": "983354950740208906773/1180591620717411303424",
+       "dec": "0.832934042123"
+      },
+      "4/5": {
+       "frac": "557380423819736945524736/582076609134674072265625",
+       "dec": "0.957572276695"
+      }
+     }
+    },
+    {
+     "N": 45,
+     "k_literal": 31,
+     "size": {
+      "frac": "4423983999/549755813888",
+      "dec": "0.00804718001564"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "4065440252592865423797998999829/28421709430404007434844970703125",
+       "dec": "0.143039962552"
+      },
+      "2/3": {
+       "frac": "1312176005892007788544/2954312706550833698643",
+       "dec": "0.444156098636"
+      },
+      "7/10": {
+       "frac": "19833750131297073018285933590020691456814203/31250000000000000000000000000000000000000000",
+       "dec": "0.634680004202"
+      },
+      "3/4": {
+       "frac": "67107302341106159547708849/77371252455336267181195264",
+       "dec": "0.86734155402"
+      },
+      "4/5": {
+       "frac": "27711336328964689936090474217472/28421709430404007434844970703125",
+       "dec": "0.975005968477"
+      }
+     }
+    },
+    {
+     "N": 54,
+     "k_literal": 37,
+     "size": {
+      "frac": "81725384344741/18014398509481984",
+      "dec": "0.00453667016979"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "1406135234680316179918376341483054197/11102230246251565404236316680908203125",
+       "dec": "0.126653402379"
+      },
+      "2/3": {
+       "frac": "26108492953329486794850304/58149737003040059690390169",
+       "dec": "0.4489872921"
+      },
+      "7/10": {
+       "frac": "131265985823646586797440253581917897646465273181969497/200000000000000000000000000000000000000000000000000000",
+       "dec": "0.656329929118"
+      },
+      "3/4": {
+       "frac": "289943802465248508165409017233889/324518553658426726783156020576256",
+       "dec": "0.893458322172"
+      },
+      "4/5": {
+       "frac": "10936334665674862333724821582562459648/11102230246251565404236316680908203125",
+       "dec": "0.985057454503"
+      }
+     }
+    },
+    {
+     "N": 63,
+     "k_literal": 43,
+     "size": {
+      "frac": "23761237400402597/9223372036854775808",
+      "dec": "0.00257619852105"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "2438182184252481329913014323004226432815913/21684043449710088680149056017398834228515625",
+       "dec": "0.112441306895"
+      },
+      "2/3": {
+       "frac": "172732860778025267778681831424/381520424476945831628649898809",
+       "dec": "0.452748659563"
+      },
+      "7/10": {
+       "frac": "135036126341387812855497713599687127029159155624191047234806767/200000000000000000000000000000000000000000000000000000000000000",
+       "dec": "0.675180631707"
+      },
+      "3/4": {
+       "frac": "77731885841532526345151375306988290811/85070591730234615865843651857942052864",
+       "dec": "0.913733926855"
+      },
+      "4/5": {
+       "frac": "21488289791344231210933981583943804141961216/21684043449710088680149056017398834228515625",
+       "dec": "0.990972455907"
+      }
+     }
+    },
+    {
+     "N": 72,
+     "k_literal": 49,
+     "size": {
+      "frac": "1737099211821736981/1180591620717411303424",
+      "dec": "0.00147138026506"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "847533788486742253226003162284390254153926857737/8470329472543003390683225006796419620513916015625",
+       "dec": "0.100059128896"
+      },
+      "2/3": {
+       "frac": "3422698203673410210305053296689152/7509466514979724803946715958257547",
+       "dec": "0.455784468423"
+      },
+      "7/10": {
+       "frac": "6919220941980431407866551009926901524178809496910203666996567789888893/10000000000000000000000000000000000000000000000000000000000000000000000",
+       "dec": "0.691922094198"
+      },
+      "3/4": {
+       "frac": "5183361339486586836096525202261135272776661/5575186299632655785383929568162090376495104",
+       "dec": "0.929719844488"
+      },
+      "4/5": {
+       "frac": "8423767087634282623746005615752680345447769833472/8470329472543003390683225006796419620513916015625",
+       "dec": "0.994502883854"
+      }
+     }
+    },
+    {
+     "N": 90,
+     "k_literal": 61,
+     "size": {
+      "frac": "37631857156768444948181/77371252455336267181195264",
+      "dec": "0.000486380353976"
+     },
+     "powers": {
+      "3/5": {
+       "frac": "64387925197725861973550866348867335478949754905591531578563513/807793566946316088741610050849573099185363389551639556884765625",
+       "dec": "0.0797083906488"
+      },
+      "2/3": {
+       "frac": "1339545934994716204754648053693726582636544/2909321189362570808630465826492242446680483",
+       "dec": "0.460432467853"
+      },
+      "7/10": {
+       "dec": "0.720732793557"
+      },
+      "3/4": {
+       "frac": "91252074820021494625394567080001443263624504050851947/95780971304118053647396689196894323976171195136475136",
+       "dec": "0.95271611446"
+      },
+      "4/5": {
+       "frac": "806118458598764167269973603395661914150205168499860530173837312/807793566946316088741610050849573099185363389551639556884765625",
+       "dec": "0.997926316306"
+      }
+     }
+    },
+    {
+     "N": 120,
+     "k_literal": 81,
+     "size": {
+      "frac": "105031628881832103399771347540675/1329227995784915872903807060280344576",
+      "dec": "7.90170153013e-05"
+     },
+     "powers": {
+      "3/5": {
+       "dec": "0.0553155568146"
+      },
+      "2/3": {
+       "frac": "30996180850157084223339030229428667483433119731805061120/66555937033867822607895549241096482953017615834735226163",
+       "dec": "0.465716241579"
+      },
+      "7/10": {
+       "dec": "0.759242332249"
+      },
+      "3/4": {
+       "frac": "1722500313319001424504405397646307714868222488930039524306320072988421315/1766847064778384329583297500742918515827483896875618958121606201292619776",
+       "dec": "0.974900628162"
+      },
+      "4/5": {
+       "dec": "0.999577454791"
+      }
+     }
+    },
+    {
+     "N": 150,
+     "k_literal": 101,
+     "size": {
+      "frac": "4686558588512523669847424540649689276403/356811923176489970264571492362373784095686656",
+      "dec": "1.31345347061e-05"
+     },
+     "powers": {
+      "3/5": {
+       "dec": "0.038867380869"
+      },
+      "2/3": {
+       "frac": "57881789393939993692613878792247736638395415145999457240913930000269312/123329495011708990974900260817232214728824366796574324605061468433916083",
+       "dec": "0.469326412051"
+      },
+      "7/10": {
+       "dec": "0.789868420463"
+      },
+      "3/4": {
+       "dec": "0.98638139862"
+      },
+      "4/5": {
+       "dec": "0.999911548034"
+      }
+     }
+    },
+    {
+     "N": 180,
+     "k_literal": 121,
+     "size": {
+      "frac": "212367928840651002811478046806297336578148616523/95780971304118053647396689196894323976171195136475136",
+      "dec": "2.21722463188e-06"
+     },
+     "powers": {
+      "3/5": {
+       "dec": "0.0275574899698"
+      },
+      "2/3": {
+       "dec": "0.471993338783"
+      },
+      "7/10": {
+       "dec": "0.815081718704"
+      },
+      "3/4": {
+       "dec": "0.992502639053"
+      },
+      "4/5": {
+       "dec": "0.999981156818"
+      }
+     }
+    },
+    {
+     "N": 300,
+     "k_literal": 201,
+     "size": {
+      "dec": "1.96611309973e-09"
+     },
+     "powers": {
+      "3/5": {
+       "dec": "0.00736484555968"
+      },
+      "2/3": {
+       "dec": "0.478297408906"
+      },
+      "7/10": {
+       "dec": "0.883683452764"
+      },
+      "3/4": {
+       "dec": "0.999252383108"
+      },
+      "4/5": {
+       "dec": "0.999999957249"
+      }
+     }
+    }
+   ],
+   "N_min": {
+    "3/5": "none (power -> 0 if p1<2/3, -> 1/2 if p1=2/3)",
+    "2/3": "none (power -> 0 if p1<2/3, -> 1/2 if p1=2/3)",
+    "7/10": 124,
+    "3/4": 16,
+    "4/5": 1
+   },
+   "proposition": "Under literal rule S > 2N/3: at p1=2/3 power -> 1/2 (never >= 4/5); at p1<2/3 power -> 0.",
+   "N_min_note": "Using power >= 1-beta (>=): at p1=4/5, N=1 gives k=1, size=1/2 (degenerate), power=4/5 exactly => N_min=1. Under strict >0.8 the minimum is N=4 (k=3, size=5/16, power=0.8192). Both are useless as level-1/20 rules. p1=0.7->124, 0.75->16; p1=0.6 and 2/3 -> none."
+  },
+  "continuous_score_sign_flip_permutation": {
+   "model": "H1(p,r): per-pair score X in {+2,+1,-1} with probs (p*r, p*(1-r), 1-p); H0: sign-flip permutation (signs iid fair given |X|), exact for any symmetric null; alpha=1/20, p=2/3",
+   "rows": [
+    {
+     "r": "0",
+     "power_at_N": {
+      "18": {
+       "frac": "159711232/387420489",
+       "dec": "0.412242605992"
+      },
+      "27": {
+       "frac": "3264526942208/7625597484987",
+       "dec": "0.428101135503"
+      },
+      "36": {
+       "frac": "28895092227964928/50031545098999707",
+       "dec": "0.577537475023"
+      },
+      "45": {
+       "frac": "2029629501899957862400/2954312706550833698643",
+       "dec": "0.687005643444"
+      },
+      "54": {
+       "frac": "44600777147663120947216384/58149737003040059690390169",
+       "dec": "0.766998776716"
+      },
+      "58": {
+       "frac": "141660821882603498050158592/174449211009120179071170507",
+       "dec": "0.812046217138"
+      },
+      "63": {
+       "frac": "315029833278158365623775657984/381520424476945831628649898809",
+       "dec": "0.825722066414"
+      },
+      "72": {
+       "frac": "19579117461850351167766106673774592/22528399544939174411840147874772641",
+       "dec": "0.869086036174"
+      },
+      "90": {
+       "frac": "897360141590132225878308596370251209244672/969773729787523602876821942164080815560161",
+       "dec": "0.92532939801"
+      }
+     },
+     "N_min_power_4_5": 58
+    },
+    {
+     "r": "1/4",
+     "power_at_N": {
+      "18": {
+       "frac": "190970778373/396718580736",
+       "dec": "0.481375936612"
+      },
+      "27": {
+       "frac": "1305647510818169747/1999004627104432128",
+       "dec": "0.653148818725"
+      },
+      "36": {
+       "frac": "2581333562484577254823/3278867339608044797952",
+       "dec": "0.787263800308"
+      },
+      "45": {
+       "frac": "115128011618956567355102584793/132173713091594538512566714368",
+       "dec": "0.87103561613"
+      },
+      "54": {
+       "frac": "230159167150770751921444738255604045/249751218699058108948113661334913024",
+       "dec": "0.921553729946"
+      },
+      "58": {
+       "frac": "352163527265076613851845498032228219/374626828048587163422170492002369536",
+       "dec": "0.940038195074"
+      },
+      "63": {
+       "frac": "300368699614999299598654215592614584152601/314614607209827888539246156547525955289088",
+       "dec": "0.954719497225"
+      },
+      "72": {
+       "frac": "3018170901982443643440611922000896890721838397/3096279656855521165058991049662476688977559552",
+       "dec": "0.974773352691"
+      },
+      "90": {
+       "frac": "135416409574497320206765625629573641797414348986391408399/136483519003274605467534680326469404876206880046928887808",
+       "dec": "0.992181404491"
+      }
+     },
+     "N_min_power_4_5": 38
+    },
+    {
+     "r": "1/2",
+     "power_at_N": {
+      "18": {
+       "frac": "237581908/387420489",
+       "dec": "0.613240431897"
+      },
+      "27": {
+       "frac": "6116678563958/7625597484987",
+       "dec": "0.802124499228"
+      },
+      "36": {
+       "frac": "45276466989740368/50031545098999707",
+       "dec": "0.904958399749"
+      },
+      "45": {
+       "frac": "2819809586700658285346/2954312706550833698643",
+       "dec": "0.954472280625"
+      },
+      "54": {
+       "frac": "19010070245908133908080727/19383245667680019896796723",
+       "dec": "0.980747526592"
+      },
+      "58": {
+       "frac": "516410857785911102475172921/523347633027360537213511521",
+       "dec": "0.986745377635"
+      },
+      "63": {
+       "frac": "126082939665997448986089501167/127173474825648610542883299603",
+       "dec": "0.991424822188"
+      },
+      "72": {
+       "frac": "7483126649274980498393590040142682/7509466514979724803946715958257547",
+       "dec": "0.996492445149"
+      },
+      "90": {
+       "frac": "323073528974474080684658202392314386253832/323257909929174534292273980721360271853387",
+       "dec": "0.999429616572"
+      }
+     },
+     "N_min_power_4_5": 27
+    },
+    {
+     "r": "3/4",
+     "power_at_N": {
+      "18": {
+       "frac": "288982641205/396718580736",
+       "dec": "0.728432332735"
+      },
+      "27": {
+       "frac": "1794078829143638027/1999004627104432128",
+       "dec": "0.897486081232"
+      },
+      "36": {
+       "frac": "1576455431113633680979/1639433669804022398976",
+       "dec": "0.961585369478"
+      },
+      "45": {
+       "frac": "391718377448404697535228793067/396521139274783615537700143104",
+       "dec": "0.987887753386"
+      },
+      "54": {
+       "frac": "248725668818259794929865846486586637/249751218699058108948113661334913024",
+       "dec": "0.995893714208"
+      },
+      "58": {
+       "frac": "93425677296196840670518314392807777/93656707012146790855542623000592384",
+       "dec": "0.997533228283"
+      },
+      "63": {
+       "frac": "104744468156928421577190582741206336040103/104871535736609296179748718849175318429696",
+       "dec": "0.998788350158"
+      },
+      "72": {
+       "frac": "3095172993958823517152183893118105908619458889/3096279656855521165058991049662476688977559552",
+       "dec": "0.999642583029"
+      },
+      "90": {
+       "frac": "545917046127252307258446909800300440736430405039587015857/545934076013098421870138721305877619504827520187715551232",
+       "dec": "0.999968805967"
+      }
+     },
+     "N_min_power_4_5": 21
+    },
+    {
+     "r": "1",
+     "power_at_N": {
+      "18": {
+       "frac": "300924928/387420489",
+       "dec": "0.776739838352"
+      },
+      "27": {
+       "frac": "7351631740928/7625597484987",
+       "dec": "0.964072881555"
+      },
+      "36": {
+       "frac": "49406187733516288/50031545098999707",
+       "dec": "0.987500738499"
+      },
+      "45": {
+       "frac": "980381659908668391424/984770902183611232881",
+       "dec": "0.995542879806"
+      },
+      "54": {
+       "frac": "58112263295587576885280768/58149737003040059690390169",
+       "dec": "0.999355565315"
+      },
+      "58": {
+       "frac": "174360531529428630461480960/174449211009120179071170507",
+       "dec": "0.999491660185"
+      },
+      "63": {
+       "frac": "1144459695219196252800803667968/1144561273430837494885949696427",
+       "dec": "0.999911251399"
+      },
+      "72": {
+       "frac": "22527654395319306740866919155367936/22528399544939174411840147874772641",
+       "dec": "0.999966923988"
+      },
+      "90": {
+       "frac": "969772074106681942428997450455031000072192/969773729787523602876821942164080815560161",
+       "dec": "0.999998292714"
+      }
+     },
+     "N_min_power_4_5": 17
+    }
+   ],
+   "caveat": "gain requires magnitude-sign association; r=0 equals the sign test; r=1 has non-symmetric support so its calibration is the pure sign-flip null"
+  },
+  "stratified_3x3_exact": {
+   "sizes": {
+    "S7": {
+     "frac": "23/256",
+     "dec": "0.08984375"
+    },
+    "S8": {
+     "frac": "5/256",
+     "dec": "0.01953125"
+    },
+    "row2": {
+     "frac": "1/8",
+     "dec": "0.125"
+    },
+    "row2_S7": {
+     "frac": "37/512",
+     "dec": "0.072265625"
+    },
+    "row2_S8": {
+     "frac": "5/256",
+     "dec": "0.01953125"
+    },
+    "two_rows3": {
+     "frac": "11/256",
+     "dec": "0.04296875"
+    },
+    "two_rows3_S7": {
+     "frac": "19/512",
+     "dec": "0.037109375"
+    },
+    "all3": {
+     "frac": "1/512",
+     "dec": "0.001953125"
+    }
+   },
+   "powers": {
+    "S7": {
+     "hom_3_5": {
+      "frac": "452709/1953125",
+      "dec": "0.231787008"
+     },
+     "hom_2_3": {
+      "frac": "7424/19683",
+      "dec": "0.377178275669"
+     },
+     "hom_7_10": {
+      "frac": "231415583/500000000",
+      "dec": "0.462831166"
+     },
+     "hom_3_4": {
+      "frac": "19683/32768",
+      "dec": "0.600677490234"
+     },
+     "hom_4_5": {
+      "frac": "1441792/1953125",
+      "dec": "0.738197504"
+     },
+     "het_9_10_5_5": {
+      "frac": "8883/32000",
+      "dec": "0.27759375"
+     },
+     "het_1_6_5": {
+      "frac": "441/1000",
+      "dec": "0.441"
+     },
+     "het_8_7_5": {
+      "frac": "92449/250000",
+      "dec": "0.369796"
+     }
+    },
+    "S8": {
+     "hom_3_5": {
+      "frac": "137781/1953125",
+      "dec": "0.070543872"
+     },
+     "hom_2_3": {
+      "frac": "2816/19683",
+      "dec": "0.143067621806"
+     },
+     "hom_7_10": {
+      "frac": "98001617/500000000",
+      "dec": "0.196003234"
+     },
+     "hom_3_4": {
+      "frac": "19683/65536",
+      "dec": "0.300338745117"
+     },
+     "hom_4_5": {
+      "frac": "851968/1953125",
+      "dec": "0.436207616"
+     },
+     "het_9_10_5_5": {
+      "frac": "2673/32000",
+      "dec": "0.08353125"
+     },
+     "het_1_6_5": {
+      "frac": "81/500",
+      "dec": "0.162"
+     },
+     "het_8_7_5": {
+      "frac": "8281/62500",
+      "dec": "0.132496"
+     }
+    },
+    "row2": {
+     "hom_3_5": {
+      "frac": "531441/1953125",
+      "dec": "0.272097792"
+     },
+     "hom_2_3": {
+      "frac": "8000/19683",
+      "dec": "0.406442107402"
+     },
+     "hom_7_10": {
+      "frac": "941192/1953125",
+      "dec": "0.481890304"
+     },
+     "hom_3_4": {
+      "frac": "19683/32768",
+      "dec": "0.600677490234"
+     },
+     "hom_4_5": {
+      "frac": "1404928/1953125",
+      "dec": "0.719323136"
+     },
+     "het_9_10_5_5": {
+      "frac": "243/1000",
+      "dec": "0.243"
+     },
+     "het_1_6_5": {
+      "frac": "81/250",
+      "dec": "0.324"
+     },
+     "het_8_7_5": {
+      "frac": "5488/15625",
+      "dec": "0.351232"
+     }
+    },
+    "row2_S7": {
+     "hom_3_5": {
+      "frac": "373977/1953125",
+      "dec": "0.191476224"
+     },
+     "hom_2_3": {
+      "frac": "6272/19683",
+      "dec": "0.318650612203"
+     },
+     "hom_7_10": {
+      "frac": "396124183/1000000000",
+      "dec": "0.396124183"
+     },
+     "hom_3_4": {
+      "frac": "137781/262144",
+      "dec": "0.525592803955"
+     },
+     "hom_4_5": {
+      "frac": "1294336/1953125",
+      "dec": "0.662700032"
+     },
+     "het_9_10_5_5": {
+      "frac": "2673/12800",
+      "dec": "0.208828125"
+     },
+     "het_1_6_5": {
+      "frac": "81/250",
+      "dec": "0.324"
+     },
+     "het_8_7_5": {
+      "frac": "17983/62500",
+      "dec": "0.287728"
+     }
+    },
+    "row2_S8": {
+     "hom_3_5": {
+      "frac": "137781/1953125",
+      "dec": "0.070543872"
+     },
+     "hom_2_3": {
+      "frac": "2816/19683",
+      "dec": "0.143067621806"
+     },
+     "hom_7_10": {
+      "frac": "98001617/500000000",
+      "dec": "0.196003234"
+     },
+     "hom_3_4": {
+      "frac": "19683/65536",
+      "dec": "0.300338745117"
+     },
+     "hom_4_5": {
+      "frac": "851968/1953125",
+      "dec": "0.436207616"
+     },
+     "het_9_10_5_5": {
+      "frac": "2673/32000",
+      "dec": "0.08353125"
+     },
+     "het_1_6_5": {
+      "frac": "81/500",
+      "dec": "0.162"
+     },
+     "het_8_7_5": {
+      "frac": "8281/62500",
+      "dec": "0.132496"
+     }
+    },
+    "two_rows3": {
+     "hom_3_5": {
+      "frac": "234009/1953125",
+      "dec": "0.119812608"
+     },
+     "hom_2_3": {
+      "frac": "4160/19683",
+      "dec": "0.211349895849"
+     },
+     "hom_7_10": {
+      "frac": "136119893/500000000",
+      "dec": "0.272239786"
+     },
+     "hom_3_4": {
+      "frac": "50301/131072",
+      "dec": "0.383766174316"
+     },
+     "hom_4_5": {
+      "frac": "1011712/1953125",
+      "dec": "0.517996544"
+     },
+     "het_9_10_5_5": {
+      "frac": "5603/32000",
+      "dec": "0.17509375"
+     },
+     "het_1_6_5": {
+      "frac": "157/500",
+      "dec": "0.314"
+     },
+     "het_8_7_5": {
+      "frac": "238587/1000000",
+      "dec": "0.238587"
+     }
+    },
+    "two_rows3_S7": {
+     "hom_3_5": {
+      "frac": "216513/1953125",
+      "dec": "0.110854656"
+     },
+     "hom_2_3": {
+      "frac": "3968/19683",
+      "dec": "0.201595285272"
+     },
+     "hom_7_10": {
+      "frac": "262710217/1000000000",
+      "dec": "0.262710217"
+     },
+     "hom_3_4": {
+      "frac": "98415/262144",
+      "dec": "0.375423431396"
+     },
+     "hom_4_5": {
+      "frac": "999424/1953125",
+      "dec": "0.511705088"
+     },
+     "het_9_10_5_5": {
+      "frac": "9747/64000",
+      "dec": "0.152296875"
+     },
+     "het_1_6_5": {
+      "frac": "279/1000",
+      "dec": "0.279"
+     },
+     "het_8_7_5": {
+      "frac": "53641/250000",
+      "dec": "0.214564"
+     }
+    },
+    "all3": {
+     "hom_3_5": {
+      "frac": "19683/1953125",
+      "dec": "0.010077696"
+     },
+     "hom_2_3": {
+      "frac": "512/19683",
+      "dec": "0.0260122948737"
+     },
+     "hom_7_10": {
+      "frac": "40353607/1000000000",
+      "dec": "0.040353607"
+     },
+     "hom_3_4": {
+      "frac": "19683/262144",
+      "dec": "0.0750846862793"
+     },
+     "hom_4_5": {
+      "frac": "262144/1953125",
+      "dec": "0.134217728"
+     },
+     "het_9_10_5_5": {
+      "frac": "729/64000",
+      "dec": "0.011390625"
+     },
+     "het_1_6_5": {
+      "frac": "27/1000",
+      "dec": "0.027"
+     },
+     "het_8_7_5": {
+      "frac": "343/15625",
+      "dec": "0.021952"
+     }
+    }
+   },
+   "alts": {
+    "hom_3_5": [
+     "3/5",
+     "3/5",
+     "3/5"
+    ],
+    "hom_2_3": [
+     "2/3",
+     "2/3",
+     "2/3"
+    ],
+    "hom_7_10": [
+     "7/10",
+     "7/10",
+     "7/10"
+    ],
+    "hom_3_4": [
+     "3/4",
+     "3/4",
+     "3/4"
+    ],
+    "hom_4_5": [
+     "4/5",
+     "4/5",
+     "4/5"
+    ],
+    "het_9_10_5_5": [
+     "9/10",
+     "1/2",
+     "1/2"
+    ],
+    "het_1_6_5": [
+     "1",
+     "3/5",
+     "1/2"
+    ],
+    "het_8_7_5": [
+     "4/5",
+     "7/10",
+     "1/2"
+    ]
+   }
+  },
+  "wilcoxon_signed_rank_N9_exact_null": {
+   "total_sign_patterns": 512,
+   "critical_W_plus_at_alpha_1_20": 37,
+   "size": {
+    "frac": "25/512",
+    "dec": "0.048828125"
+   },
+   "size_prev_w": {
+    "frac": "33/512",
+    "dec": "0.064453125"
+   }
+  }
+ },
+ "part3_criterion3_ba_test": {
+  "minimal_sample_size_table_3of3": {
+   "schemes": {
+    "single_comparison": "alpha=1/20 one-sided, power=4/5",
+    "three_holdout_conjunction": "per-test alpha=1/60, per-test power=14/15 (union bound => total alpha<=1/20, joint power>=4/5)",
+    "six_comparison_conjunction": "per-test alpha=1/120, per-test power=29/30 (3 holdouts x 2 arms; union bound)"
+   },
+   "floors_n_pos": {
+    "S1_single_alpha_1_20_power_4_5": [
+     {
+      "eta": "1/60",
+      "n_pos_min": 5574,
+      "n_total_p_half": 11148
+     },
+     {
+      "eta": "1/30",
+      "n_pos_min": 1403,
+      "n_total_p_half": 2806
+     },
+     {
+      "eta": "1/20",
+      "n_pos_min": 620,
+      "n_total_p_half": 1240
+     },
+     {
+      "eta": "1/10",
+      "n_pos_min": 158,
+      "n_total_p_half": 316
+     }
+    ],
+    "S2_three_holdouts_alpha_1_60_power_14_15": [
+     {
+      "eta": "1/60",
+      "n_pos_min": 11863,
+      "n_total_p_half": 23726
+     },
+     {
+      "eta": "1/30",
+      "n_pos_min": 2965,
+      "n_total_p_half": 5930
+     },
+     {
+      "eta": "1/20",
+      "n_pos_min": 1325,
+      "n_total_p_half": 2650
+     },
+     {
+      "eta": "1/10",
+      "n_pos_min": 330,
+      "n_total_p_half": 660
+     }
+    ],
+    "S3_six_comparisons_alpha_1_120_power_29_30": [
+     {
+      "eta": "1/60",
+      "n_pos_min": 16099,
+      "n_total_p_half": 32198
+     },
+     {
+      "eta": "1/30",
+      "n_pos_min": 4023,
+      "n_total_p_half": 8046
+     },
+     {
+      "eta": "1/20",
+      "n_pos_min": 1795,
+      "n_total_p_half": 3590
+     },
+     {
+      "eta": "1/10",
+      "n_pos_min": 446,
+      "n_total_p_half": 892
+     }
+    ]
+   },
+   "holdout_max_n_pos": {
+    "F1_aktinhib": 155,
+    "F2_u0126": 31,
+    "F3_pma": 156
+   },
+   "per_holdout_feasibility_alpha_1_20_power_4_5": {
+    "F1_aktinhib": {
+     "S1_single_alpha_1_20_power_4_5": [
+      {
+       "eta": "1/60",
+       "required": 5574,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 1403,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 620,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 158,
+       "available_max": 155,
+       "pass": false
+      }
+     ],
+     "S2_three_holdouts_alpha_1_60_power_14_15": [
+      {
+       "eta": "1/60",
+       "required": 11863,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 2965,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 1325,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 330,
+       "available_max": 155,
+       "pass": false
+      }
+     ],
+     "S3_six_comparisons_alpha_1_120_power_29_30": [
+      {
+       "eta": "1/60",
+       "required": 16099,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 4023,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 1795,
+       "available_max": 155,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 446,
+       "available_max": 155,
+       "pass": false
+      }
+     ]
+    },
+    "F2_u0126": {
+     "S1_single_alpha_1_20_power_4_5": [
+      {
+       "eta": "1/60",
+       "required": 5574,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 1403,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 620,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 158,
+       "available_max": 31,
+       "pass": false
+      }
+     ],
+     "S2_three_holdouts_alpha_1_60_power_14_15": [
+      {
+       "eta": "1/60",
+       "required": 11863,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 2965,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 1325,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 330,
+       "available_max": 31,
+       "pass": false
+      }
+     ],
+     "S3_six_comparisons_alpha_1_120_power_29_30": [
+      {
+       "eta": "1/60",
+       "required": 16099,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 4023,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 1795,
+       "available_max": 31,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 446,
+       "available_max": 31,
+       "pass": false
+      }
+     ]
+    },
+    "F3_pma": {
+     "S1_single_alpha_1_20_power_4_5": [
+      {
+       "eta": "1/60",
+       "required": 5574,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 1403,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 620,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 158,
+       "available_max": 156,
+       "pass": false
+      }
+     ],
+     "S2_three_holdouts_alpha_1_60_power_14_15": [
+      {
+       "eta": "1/60",
+       "required": 11863,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 2965,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 1325,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 330,
+       "available_max": 156,
+       "pass": false
+      }
+     ],
+     "S3_six_comparisons_alpha_1_120_power_29_30": [
+      {
+       "eta": "1/60",
+       "required": 16099,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/30",
+       "required": 4023,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/20",
+       "required": 1795,
+       "available_max": 156,
+       "pass": false
+      },
+      {
+       "eta": "1/10",
+       "required": 446,
+       "available_max": 156,
+       "pass": false
+      }
+     ]
+    }
+   },
+   "primary_proof_A9": "Certified BA gap > eta requires n_pos>=N and n_neg>=N (A9 = corollary W6-2s of W6-2 by class symmetry). eta=1/10 single comparison N=158 => n>=316; six-comparison conjunction N=446 => n>=892. Current holdouts n=200 => impossible for ANY labeling/rule. 10-step grid F2 n_pos in {0,1,4,15,31,200}; held_benign forces n_pos<=31 (current rule-determined-threshold convention). F1/F3 max n_pos=155/156 at mu=10 (paired n_neg=45/44).",
+   "n_total_floor": {
+    "single_eta_1_10": 316,
+    "conjunction_3of3_x_2arms_eta_1_10": 892
+   },
+   "n_neg_floor_note": "Under (A9) the negative side must also satisfy n_neg>=N; e.g. F1/F3 at max n_pos=155/156 have n_neg=45/44 < 115=N(7/60;1/20,4/5), so the n_pos-only MDE=7/60 is not certifiable under (A9)."
+  },
+  "axioms_BA_vs_U": {
+   "from_note04": [
+    "(M1) prior-degeneration immunity: constant predictors at chance level (BA=1/2; kappa/MCC/Youden=0) for every prior",
+    "(M2) endpoints: A=B a.e. => perfect; A=1-B => worst",
+    "(M3) class-swap symmetry m(A,B)=m(1-A,1-B)",
+    "(M4) row-permutation invariance (only 2x2 counts)",
+    "(M5) reduction consistency to BA's affine/monotone family (BA, Youden, kappa/MCC)",
+    "(M6) degenerate-domain convention: missing class => chance (BA=1/2) + flag, never a win"
+   ],
+   "added": [
+    "(A7) prior-degeneration immunity explicit: for every prior pi in [0,1] and both constant predictors A=0, A=1, m=chance exactly and chance is independent of pi; no term may increase with majority share. U violates: A=0 gives U=1-pi, A=1 gives U=pi.",
+    "(A8) n_pos-resolution transparency: every BA/Youden cell reports (n_pos,n_neg,pp), lattice step 1/(2*lcm(n_pos,n_neg)) and TPR-component step 1/(2*n_pos), and the n_pos floor N_floor(eta,alpha,beta); a cell with min(n_pos,n_neg)<N_floor is UNDERWEIGHT/UNRESOLVED, never WIN.",
+    "(A9) two-class floor: BA gap may come from either class; require both n_pos>=N_floor and n_neg>=N_floor.",
+    "(A10) cross-holdout comparability: chance level prior-independent (1/2) so BA aggregates across holdouts; U chance (1-p_h) shifts with each holdout prior => auxiliary only."
+   ],
+   "tradeoff": "BA is the target (prior-immune, comparable, chance 1/2) but its variance is governed by the minority count: approx Var(BA)<=(1/16)(1/n_pos+1/n_neg); U has Var<=1/(4n) because it hides the minority class. Hence BA + n_pos-transparency + floors; U auxiliary only."
+  },
+  "mde_table_six_comparison_conjunction": [
+   {
+    "n_pos": 1,
+    "mde_over_grid_k_60_S3": null
+   },
+   {
+    "n_pos": 4,
+    "mde_over_grid_k_60_S3": null
+   },
+   {
+    "n_pos": 15,
+    "mde_over_grid_k_60_S3": {
+     "eta": "28/60",
+     "eta_dec": "0.46666667",
+     "c_star": 13,
+     "size": "0.003692627",
+     "power_dec": "0.9875266634"
+    }
+   },
+   {
+    "n_pos": 31,
+    "mde_over_grid_k_60_S3": {
+     "eta": "22/60",
+     "eta_dec": "0.36666667",
+     "c_star": 23,
+     "size": "0.0053369203",
+     "power_dec": "0.9830511937"
+    }
+   },
+   {
+    "n_pos": 155,
+    "mde_over_grid_k_60_S3": {
+     "eta": "11/60",
+     "eta_dec": "0.18333333",
+     "c_star": 93,
+     "size": "0.0078468094",
+     "power_dec": "0.9886440661"
+    }
+   },
+   {
+    "n_pos": 156,
+    "mde_over_grid_k_60_S3": {
+     "eta": "11/60",
+     "eta_dec": "0.18333333",
+     "c_star": 94,
+     "size": "0.0064065718",
+     "power_dec": "0.9867478234"
+    }
+   }
+  ]
+ },
+ "part4_prereg_spec": {
+  "criterion3_prereg_minimal_spec": {
+   "id": "W6-C3-PREREG-v1",
+   "metric": "BA primary (M6: missing class => 1/2 + flag); Youden=2BA-1 auxiliary; U auxiliary only",
+   "eta_targets": {
+    "primary": "1/10",
+    "scale": "BA gap > eta",
+    "alpha": "1/20",
+    "beta": "1/5"
+   },
+   "n_pos_floor_rules": {
+    "single_comparison": {
+     "eta=1/10": 158,
+     "eta=1/20": 620,
+     "eta=1/30": 1403,
+     "eta=1/60": 5574
+    },
+    "six_comparison_conjunction_3of3_x_2arms": {
+     "eta=1/10": 446,
+     "eta=1/20": 1795,
+     "eta=1/30": 4023,
+     "eta=1/60": 16099
+    },
+    "two_class": "require n_pos>=floor AND n_neg>=floor (both necessary by W6-2 and corollary W6-2s; A9); hence holdout size n>=2*floor",
+    "holdout_size_at_p_half": "n_total = 2*floor"
+   },
+   "tie_break": "pre-register ONE data-independent tie-break (lexicographic min of (sign,thr,mu) over argmax plateau) as primary; report all 4 as sensitivity; direction_stable requires pre-registered set to agree",
+   "modifier": "design-side BA-ERM on fixed grid {0..400 step10}^2 x {+,-}; guard: design-family held_benign(learn); lexicographic-min tie-break; holdout reads=0 during design; controls M_old + M_new",
+   "guard_rules": [
+    "cell eligible iff held_benign(learn) AND held_benign(arm) AND n_pos>=N_floor AND n_neg>=N_floor AND BA_learn>1/2",
+    "any cell failing eligibility reports exact blocking status; never counted as win",
+    "holdout labels/thresholds fixed independently of the candidate rule; comparators must satisfy same floors or family is UNRESOLVED",
+    "TENSION NOTE (M2-4): if holdout labels/thresholds are fixed independently of the rule, the F2 n_pos<=31 margin under the rule-determined-threshold convention no longer applies; re-report the n_pos table for the fixed holdout labels before applying F1. The (A9)+n=200<316 primary impossibility is unaffected."
+   ],
+   "futility_conditions": [
+    "F1 (holdout support, pure machine-checkable): for a holdout h, if max over rules r with held_benign(r;h)=True of n_pos(r,h) < N_floor (equivalently: there is NO rule r with held_benign(r;h)=True AND n_pos>=N_floor AND n_neg>=N_floor) => FUTILITY_STRUCTURAL for h. Do NOT take max over all admissible rules: mu=0 gives n_pos=200,n_neg=0 and is excluded by held_benign.",
+    "F2 (comparator): if the frozen comparator arm has held_benign=False on deliverable h => 3/3 conjunction structurally unreachable for that family",
+    "F3 (direction): if no design family achieves BA_learn>1/2 on all 3 holdouts => informative_3of3=0 => FAILED",
+    "F4 (threshold): success requires >=a pre-registered families with CERTIFIED_3OF3 over the pre-registered panel K (e.g. a=2, K=12); no re-rolling / metric shopping",
+    "F5 (provenance): L3 independent-provenance count <3 => at most SCOPED (same-experiment sachs three conditions), never literal criterion 3"
+   ],
+   "verdict_table": [
+    {
+     "condition": "n_pos=0 or n_neg=0",
+     "cell_status": "DEGENERATE_MISSING_CLASS",
+     "is_win": false
+    },
+    {
+     "condition": "not held_benign(learn) or not held_benign(arm)",
+     "cell_status": "DEGENERATE_NOT_BENIGN",
+     "is_win": false
+    },
+    {
+     "condition": "min(n_pos,n_neg) < N_floor",
+     "cell_status": "UNDERPOWERED_STRUCTURAL",
+     "is_win": false
+    },
+    {
+     "condition": "BA_learn <= BA_arm",
+     "cell_status": "NOT_WIN",
+     "is_win": false
+    },
+    {
+     "condition": "BA_learn > BA_arm but exact one-sided test (certified_win_test) not rejecting at alpha_per_test",
+     "cell_status": "WIN_UNCERTIFIED",
+     "is_win": false
+    },
+    {
+     "condition": "BA_learn > BA_arm and exact one-sided test rejects at alpha_per_test (and floors met)",
+     "cell_status": "CERTIFIED_WIN",
+     "is_win": true
+    },
+    {
+     "condition": "all 6 cells (3 holdouts x 2 arms) CERTIFIED_WIN",
+     "family_status": "CERTIFIED_3OF3",
+     "criterion_candidate": true
+    },
+    {
+     "condition": "for some holdout h: max over held_benign-eligible rules of n_pos < N_floor (equivalently no rule with held_benign=True, n_pos>=N_floor, n_neg>=N_floor)",
+     "criterion_status": "FUTILITY_STRUCTURAL",
+     "criterion_candidate": false
+    },
+    {
+     "condition": "otherwise",
+     "criterion_status": "FAILED_OR_PARTIAL",
+     "criterion_candidate": false
+    }
+   ],
+   "certified_win_test": {
+    "name": "one-sided exact sign/binomial test on discordant positives (least-favourable-pair tail test)",
+    "statistic": "On the positives of holdout h: D=#{i: h_learn=1, h_arm=0} (f_i=+1), E=#{i: h_learn=0, h_arm=1} (f_i=-1); m=D+E; drop ties f_i=0 (pre-registered); under H0 (exchangeability) D~Bin(m,1/2)",
+    "reject": "D >= c where c = min{c: P_{Bin(m,1/2)}(X>=c) <= alpha_per_test}; if m=0 or c>m -> not reject (WIN_UNCERTIFIED)",
+    "alpha": "alpha_per_test = alpha/6 = 1/120 for the 3-holdout x 2-arm conjunction (alpha=1/20 for a single pre-registered comparison)",
+    "eta_gap": "CERTIFIED_WIN claims gap > eta only if additionally n_pos>=N_floor and n_neg>=N_floor (W6-2 / A9); otherwise WIN_UNCERTIFIED",
+    "alternative_test": "exact sign-flip permutation on T=sum_i f_i (section 2.4; identical to the sign test on discordant positives when f_i in {-1,+1}); pre-register ONE of the two"
+   },
+   "current_state_note": "(non-preregistered annotation; current fixture) Primary: all three holdouts n=200 < 316=2*158. Current convention: F2 max over held_benign-eligible rules n_pos=31 < 446 (six-comp eta=1/10) and <158 (single eta=1/10); MDE(31)=7/30 single, 22/60 joint. Frozen 16 cf icam2_g0076 [+,280,10]: F2 BA 2706/5239 > new 171/338 (point-estimate win; uncertifiable). 1640 both-arms 0/12 (vs new 2/12, vs old 0/12)."
+  },
+  "criterion1_prereg_minimal_spec": {
+   "id": "W6-C1-PREREG-v1",
+   "unit": "pair (design family row, holdout col); N pairs; d_i=BA_new-BA_old; primary = one-sided exact sign test on wins (d_i>0); ties pre-registered (discard & reduce N, or continuous score test)",
+   "alpha": "1/20",
+   "beta": "1/5",
+   "N_min_by_p1": {
+    "3/5": 158,
+    "2/3": 58,
+    "7/10": 37,
+    "3/4": 23,
+    "4/5": 18
+   },
+   "threshold_table": {
+    "9": {
+     "k_min": 8,
+     "size": "0.01953125",
+     "powers": {
+      "3/5": "0.070543872",
+      "2/3": "0.143067621806",
+      "7/10": "0.196003234",
+      "3/4": "0.300338745117",
+      "4/5": "0.436207616"
+     }
+    },
+    "12": {
+     "k_min": 10,
+     "size": "0.019287109375",
+     "powers": {
+      "3/5": "0.08344332288",
+      "2/3": "0.181122645788",
+      "7/10": "0.252815347855",
+      "3/4": "0.390675008297",
+      "4/5": "0.55834574848"
+     }
+    },
+    "15": {
+     "k_min": 12,
+     "size": "0.017578125",
+     "powers": {
+      "3/5": "0.0905019024015",
+      "2/3": "0.20924018812",
+      "7/10": "0.296867927887",
+      "3/4": "0.461286876351",
+      "4/5": "0.648162104574"
+     }
+    },
+    "18": {
+     "k_min": 13,
+     "size": "0.0481262207031",
+     "powers": {
+      "3/5": "0.208758371672",
+      "2/3": "0.412242605992",
+      "7/10": "0.534380097775",
+      "3/4": "0.717450812983",
+      "4/5": "0.867083665757"
+     }
+    },
+    "21": {
+     "k_min": 15,
+     "size": "0.039176940918",
+     "powers": {
+      "3/5": "0.200245992252",
+      "2/3": "0.418633090013",
+      "7/10": "0.550518117375",
+      "3/4": "0.743629624298",
+      "4/5": "0.891487546238"
+     }
+    },
+    "24": {
+     "k_min": 17,
+     "size": "0.0319573283195",
+     "powers": {
+      "3/5": "0.19194524368",
+      "2/3": "0.423804648378",
+      "7/10": "0.564674009933",
+      "3/4": "0.766204169317",
+      "4/5": "0.910828741226"
+     }
+    },
+    "27": {
+     "k_min": 19,
+     "size": "0.0261194929481",
+     "powers": {
+      "3/5": "0.183946595988",
+      "2/3": "0.428101135503",
+      "7/10": "0.577330111154",
+      "3/4": "0.785949768112",
+      "4/5": "0.92634660351"
+     }
+    },
+    "30": {
+     "k_min": 20,
+     "size": "0.0493685733527",
+     "powers": {
+      "3/5": "0.291471861223",
+      "2/3": "0.584759598771",
+      "7/10": "0.730370386303",
+      "3/4": "0.894271877307",
+      "4/5": "0.974383744665"
+     }
+    },
+    "36": {
+     "k_min": 24,
+     "size": "0.0326226676116",
+     "powers": {
+      "3/5": "0.261510790674",
+      "2/3": "0.577537475023",
+      "7/10": "0.736514387942",
+      "3/4": "0.907792855795",
+      "4/5": "0.981783244524"
+     }
+    },
+    "45": {
+     "k_min": 29,
+     "size": "0.0362271300813",
+     "powers": {
+      "3/5": "0.32723251858",
+      "2/3": "0.687005643444",
+      "7/10": "0.835841818108",
+      "3/4": "0.960547490041",
+      "4/5": "0.995553024232"
+     }
+    },
+    "54": {
+     "k_min": 34,
+     "size": "0.0379523647446",
+     "powers": {
+      "3/5": "0.383380350282",
+      "2/3": "0.766998776716",
+      "7/10": "0.89740822253",
+      "3/4": "0.983118064436",
+      "4/5": "0.998917626588"
+     }
+    },
+    "58": {
+     "k_min": 36,
+     "size": "0.043474449865",
+     "powers": {
+      "3/5": "0.429108120338",
+      "2/3": "0.812046217138",
+      "7/10": "0.925595515863",
+      "3/4": "0.990159598471",
+      "4/5": "0.999537737739"
+     }
+    },
+    "63": {
+     "k_min": 39,
+     "size": "0.0384629168048",
+     "powers": {
+      "3/5": "0.431949695489",
+      "2/3": "0.825722066414",
+      "7/10": "0.935637791987",
+      "3/4": "0.992760480108",
+      "4/5": "0.99973642973"
+     }
+    },
+    "72": {
+     "k_min": 44,
+     "size": "0.0381845773359",
+     "powers": {
+      "3/5": "0.474465137214",
+      "2/3": "0.869086036174",
+      "7/10": "0.959470014036",
+      "3/4": "0.996887000778",
+      "4/5": "0.999935709222"
+     }
+    }
+   },
+   "n9_fixed": {
+    "literal_gt_2_3": {
+     "k": 7,
+     "size": "23/256",
+     "valid_at_alpha_1_20": false
+    },
+    "alpha_1_20_valid": {
+     "k": 8,
+     "size": "5/256"
+    },
+    "six_of_nine_p": "65/256 (not significant)",
+    "power_at_p1_2_3_k8": "0.14307"
+   },
+   "better_alternatives": {
+    "continuous_score_sign_flip_permutation": {
+     "N_min_at_p1_2_3": {
+      "r=0": 58,
+      "r=1/4": 38,
+      "r=1/2": 27,
+      "r=3/4": 21,
+      "r=1": 17
+     },
+     "power_r1_2_at_N27": "0.8021",
+     "caveat": "gain only if magnitudes carry sign info; r=0 equals sign test"
+    },
+    "stratified_3x3": {
+     "S8_size": "5/256",
+     "S8_power_hom_2_3": "0.1431",
+     "two_rows3_size": "11/256",
+     "two_rows3_power_hom_2_3": "0.2113",
+     "two_rows3_power_het_1_6_5": "0.3140",
+     "S8_power_het_1_6_5": "0.1620",
+     "row2_size": "1/8",
+     "row2_S7_size": "37/512",
+     "note": "balanced 3x3: pooled=sum of strata, no power gain under homogeneity; row-consistency trades homogeneous power for heterogeneity robustness"
+    },
+    "wilcoxon_N9": {
+     "W_plus_critical": 37,
+     "size": "25/512"
+    }
+   },
+   "futility_conditions": [
+    "N != pre-registered N or undeclared ties => INVALID",
+    "at N=9: S<=7 => FAILED at alpha=1/20 (only S>=8 rejects); '6 of 9' p=65/256 not significant",
+    "if any row (family) has 0/3 wins => flag NEGATIVE_STRATUM / not MET (vacuous at N=9 when S>=8)",
+    "power at 3x3=9 pairs for p1=2/3 is only 0.143; N=9 reaches power 0.8 only at p1 ~= 0.9074 (~0.91; power at 0.91 = 0.80883); 80% power at p1=2/3 needs N=58 (calibrated) or 27 with graded r=1/2",
+    "literal '>2/3' rule cannot reach 80% power if p1<=2/3 and has size 23/256>1/20 at N=9; its N_min at p1=0.8 is 1 only degenerately (size 1/2), or 4 under strict >0.8 (size 5/16)"
+   ],
+   "verdict_table": [
+    {
+     "condition": "S >= k(N_pre) (e.g. k(9)=8) and row-consistency holds and tie-break direction stable",
+     "overall": "REJECT_H0_PASS_CANDIDATE"
+    },
+    {
+     "condition": "S >= k(N_pre) but some row 0 wins or direction unstable",
+     "overall": "PARTIAL_NOT_MET / SINGLE_FAMILY_DRIVEN"
+    },
+    {
+     "condition": "S < k(N_pre)",
+     "overall": "FAILED"
+    },
+    {
+     "condition": "N != N_pre or tie not pre-registered",
+     "overall": "INVALID"
+    }
+   ],
+   "guard_note_N9": "At N=9 with k=8, S>=8 forces row counts to be a permutation of (3,3,2) or (3,3,3), so the 'no row 0 wins' and two_rows3 guards hold automatically (vacuous at N=9); they discriminate only at N>=12."
+  }
+ },
+ "validation": {
+  "S1_n_pos": [
+   5574,
+   1403,
+   620,
+   158
+  ],
+  "S1_match": true,
+  "S2_match": true,
+  "S3_match": true,
+  "n9_kmin": 8,
+  "six_of_nine_p": "65/256",
+  "F2_max_n_pos_benign": 31,
+  "N16_mu_ge_70": 10,
+  "N1640_mu_ge_70": 9,
+  "no_mu_inconsistency": true,
+  "n9_power08_root_approx": 0.90737322,
+  "n9_power_at_0_91": 0.80883435,
+  "n9_power_at_0_84": 0.56515703,
+  "N_7_60_single": 115,
+  "randomized_power_n4_eta_1_10": "324/3125 = 0.10368",
+  "literal_Nmin_p1_0.8": 1,
+  "n200_lt_2x158_316": true,
+  "icam2_g0076_cf_rule": "[+,280,10] != M_new [20,10,+]",
+  "icam2_g0076_cf_F2": "BA=2706/5239 > new 171/338; cmp_new=W; cmp_old=L; n_pos=31; held_benign=True"
+ },
+ "revision_v6": {
+  "review": "notes/29_review_w6.md (PASS_WITH_FIXES)",
+  "fixes": [
+   "M2-1: N=9 power 0.8 root p1~=0.9074 (0.91); removed 0.83/0.84 contradiction; added p1=0.91 column to threshold table (N=9: 0.80883435; p1=0.80 column 0.43620762 retained as the correct @0.8 power)",
+   "M2-2: icam2_g0076 16-cf design_rule=[+,280,10] != M_new [20,10,+]; F2 BA=2706/5239 > new 171/338 => cmp_new=W, ng_above_win_new=true; vs old 108/199=L; frozen 1632 M_learn (20,10,+) is the rule equal to M_new",
+   "M2-3: futility F1 is now max over rules with held_benign(h)=True (equivalently no eligible rule reaches the floors); mu=0 excluded",
+   "M2-4: primary proof is (A9) two-class floor + n=200<2*158=316 (holds for any labeling/rule); F2 n_pos<=31 demoted to current-convention margin with explicit conditions",
+   "M2-5: literal >2/3 N_min at p1=0.8 set to 1 (power=0.8 exactly, size=1/2), strict >0.8 -> N=4 noted",
+   "M2-6: n_pos<=4 qualification: non-randomised only (randomised power 324/3125=0.10368 at n=4, eta=1/10) and least-favourable pair only",
+   "M2-7: criterion-1 PASS is S>=k(N_pre) (S>=8 at N=9); row-consistency guards are vacuous at N=9",
+   "M2-8: removed 'single-test certifiable eta>=7/60' under (A9); N(7/60)=115 > n_neg=45/44, so 7/60 holds only without (A9); documented in MDE note",
+   "M2-9: certified_win_test defined (discordant-positive exact sign/binomial tail, ties dropped, alpha/6=1/120; or sign-flip permutation)",
+   "M2-10: monotonicity note: N defined as minimum; exact check at n=N and n=N-1; no monotonicity assumed",
+   "M2-11: current fixture state moved to current_state_note; futility conditions are pure conditions",
+   "M2-12: source string fixed to readings.design_panel.[fam].runs/variants.held_quadrants; 1640 wording both=0/12 (vs new 2/12, vs old 0/12)"
+  ]
+ }
+}

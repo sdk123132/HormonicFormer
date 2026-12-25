@@ -1,0 +1,477 @@
+{
+  "schema": "44_foundation_checks",
+  "round": "W13",
+  "date": "2026-12-25",
+  "note": "notes/44（社会聚合）+ 45（有限样本/无限类）+ 46（公理依赖表）机检",
+  "all_passed": true,
+  "n_checks": 52,
+  "n_passed": 52,
+  "checks": [
+    {
+      "name": "A1_expert1_delta=-1/2",
+      "passed": true,
+      "detail": "-1/2"
+    },
+    {
+      "name": "A2_expert2_delta=-1/2",
+      "passed": true,
+      "detail": "-1/2"
+    },
+    {
+      "name": "A3_pool=54/101,41/202,53/202",
+      "passed": true,
+      "detail": "54/101/41/202/53/202"
+    },
+    {
+      "name": "A4_pool_delta=+1/2",
+      "passed": true,
+      "detail": "1/2"
+    },
+    {
+      "name": "A5_pool_A=[108/41,108/53]",
+      "passed": true,
+      "detail": "['108/41', '108/53']"
+    },
+    {
+      "name": "A6_pool_strong_threshold_all_ge_r",
+      "passed": true,
+      "detail": "r=2/1"
+    },
+    {
+      "name": "A7_expert1_fails_weak",
+      "passed": true,
+      "detail": "['6/1', '6/53']"
+    },
+    {
+      "name": "A8_expert2_fails_weak",
+      "passed": true,
+      "detail": "['18/41', '18/1']"
+    },
+    {
+      "name": "A9_per_rival_product_ge_r",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "A10_linear_mixture_delta=-1/2",
+      "passed": true,
+      "detail": "-1/2"
+    },
+    {
+      "name": "B1_grid_points",
+      "passed": true,
+      "detail": "561"
+    },
+    {
+      "name": "B2_weak_threshold_no_violation",
+      "passed": true,
+      "detail": "weak_true=216 viol=0"
+    },
+    {
+      "name": "B3_strong_threshold_no_violation",
+      "passed": true,
+      "detail": "strong_true=99 viol=0"
+    },
+    {
+      "name": "B4_strong_implies_weak",
+      "passed": true,
+      "detail": "99 <= 216"
+    },
+    {
+      "name": "B5_pool_theorem_no_violation",
+      "passed": true,
+      "detail": "pairs=8 viol=0"
+    },
+    {
+      "name": "B6_pool_theorem_has_cases",
+      "passed": true,
+      "detail": "8"
+    },
+    {
+      "name": "C1_uniform_delta=0",
+      "passed": true,
+      "detail": "0/1"
+    },
+    {
+      "name": "C2_report_hstar_gives=+1/2",
+      "passed": true,
+      "detail": "1/2"
+    },
+    {
+      "name": "C3_report_worst_gives=-1/2",
+      "passed": true,
+      "detail": "-1/2"
+    },
+    {
+      "name": "C4_single_report_flips_sign",
+      "passed": true,
+      "detail": "base=0/1 good=1/2 bad=-1/2"
+    },
+    {
+      "name": "C5_loglinear_support_truncation",
+      "passed": true,
+      "detail": "任何正对数权重代理的零支撑都会删掉该假设"
+    },
+    {
+      "name": "D1_pool_associative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D2_pool_not_idempotent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "D3_iteration_squares_dominance",
+      "passed": true,
+      "detail": "11664/1681 == 108/41^2"
+    },
+    {
+      "name": "D4_sign_stable_under_iteration",
+      "passed": true,
+      "detail": "1/2 vs 1/2"
+    },
+    {
+      "name": "E1_monotone_increasing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "E2_below_ln20",
+      "passed": true,
+      "detail": "ln(1/beta)=2.995732"
+    },
+    {
+      "name": "E3_cap_is_one_from_m50",
+      "passed": true,
+      "detail": "1.0000"
+    },
+    {
+      "name": "E4_m10_value",
+      "passed": true,
+      "detail": "2.5887"
+    },
+    {
+      "name": "E5_m5000_value",
+      "passed": true,
+      "detail": "2.9948"
+    },
+    {
+      "name": "E6_ln20_value",
+      "passed": true,
+      "detail": "2.995732"
+    },
+    {
+      "name": "F1_no_violation",
+      "passed": true,
+      "detail": "hits=155 viol=0"
+    },
+    {
+      "name": "F2_has_hits",
+      "passed": true,
+      "detail": "155"
+    },
+    {
+      "name": "F3_symmetric_takes_equality_2/5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F3_symmetric_takes_equality_1/2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F3_symmetric_takes_equality_3/5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "F4_converse_fails_C1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "G1_G8_exact_fwer=0.0489198156",
+      "passed": true,
+      "detail": "0.0489198156"
+    },
+    {
+      "name": "G2_monotone_decreasing_in_G",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "G3_alpha_prime_G8",
+      "passed": true,
+      "detail": "0.0063912"
+    },
+    {
+      "name": "G4_single_alpha_is_005",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "H1_anchor_count",
+      "passed": true,
+      "detail": "8"
+    },
+    {
+      "name": "H2_03_negative_is_1/6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "H3_27_C1_is_-6/25",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "H4_44_pool_is_1/2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "H5_01_gain_is_5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "I1_G1_n600",
+      "passed": true,
+      "detail": "600"
+    },
+    {
+      "name": "I2_G8_n1016_total8128",
+      "passed": true,
+      "detail": "1016 8128"
+    },
+    {
+      "name": "I3_G32_n1293_total41376",
+      "passed": true,
+      "detail": "1293 41376"
+    },
+    {
+      "name": "I4_n_j_increasing_in_G",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "I5_total_superlinear_in_G",
+      "passed": true,
+      "detail": "N_G double growth ratio > 2 each step"
+    },
+    {
+      "name": "I6_G2_n738_total1476",
+      "passed": true,
+      "detail": "738 1476"
+    }
+  ],
+  "group_a": {
+    "pi1": [
+      "1/10",
+      "1/60",
+      "53/60"
+    ],
+    "pi2": [
+      "3/10",
+      "41/60",
+      "1/60"
+    ],
+    "delta1": "-1/2",
+    "delta2": "-1/2",
+    "pool": [
+      "54/101",
+      "41/202",
+      "53/202"
+    ],
+    "delta_pool": "1/2",
+    "pool_A": [
+      "108/41",
+      "108/53"
+    ],
+    "r": "2/1",
+    "delta_linear_mixture": "-1/2",
+    "N": 3,
+    "gamma": "1/2",
+    "n": 1
+  },
+  "group_b": {
+    "grid_points": 561,
+    "weak_true": 216,
+    "viol_weak": 0,
+    "strong_true": 99,
+    "viol_strong": 0,
+    "pool_pairs": 8,
+    "viol_pool": 0
+  },
+  "group_c": {
+    "delta_uniform": "0/1",
+    "delta_report_hstar": "1/2",
+    "delta_report_worst": "-1/2"
+  },
+  "group_d": {
+    "associative": true,
+    "idempotent": false,
+    "m_pool": "108/41",
+    "m_pool2": "11664/1681",
+    "delta_pool": "1/2",
+    "delta_pool2": "1/2"
+  },
+  "group_e": {
+    "beta": "1/20",
+    "ln_inv_beta": "2.995732",
+    "rows": [
+      {
+        "m": 10,
+        "eps_hi": "0.258866",
+        "m_eps_hi": "2.5887",
+        "cap_min1": "1.0000"
+      },
+      {
+        "m": 50,
+        "eps_hi": "0.058155",
+        "m_eps_hi": "2.9078",
+        "cap_min1": "1.0000"
+      },
+      {
+        "m": 200,
+        "eps_hi": "0.014867",
+        "m_eps_hi": "2.9734",
+        "cap_min1": "1.0000"
+      },
+      {
+        "m": 1000,
+        "eps_hi": "0.002991",
+        "m_eps_hi": "2.9912",
+        "cap_min1": "1.0000"
+      },
+      {
+        "m": 5000,
+        "eps_hi": "0.000599",
+        "m_eps_hi": "2.9948",
+        "cap_min1": "1.0000"
+      }
+    ]
+  },
+  "group_f": {
+    "grid_size": 276,
+    "hits": 155,
+    "violations": 0,
+    "equality_hits": 1
+  },
+  "group_g": {
+    "rows": [
+      {
+        "G": 1,
+        "alpha_over_G": "1/20",
+        "fwer_exact": "1/20",
+        "fwer_float": "0.0500000000"
+      },
+      {
+        "G": 2,
+        "alpha_over_G": "1/40",
+        "fwer_exact": "79/1600",
+        "fwer_float": "0.0493750000"
+      },
+      {
+        "G": 4,
+        "alpha_over_G": "1/80",
+        "fwer_exact": "2009919/40960000",
+        "fwer_float": "0.0490702881"
+      },
+      {
+        "G": 8,
+        "alpha_over_G": "1/160",
+        "fwer_exact": "21010900811060479/429496729600000000",
+        "fwer_float": "0.0489198156"
+      },
+      {
+        "G": 16,
+        "alpha_over_G": "0.003125",
+        "fwer_exact": "0.0488450426",
+        "fwer_float": "0.0488450426"
+      },
+      {
+        "G": 32,
+        "alpha_over_G": "0.001563",
+        "fwer_exact": "0.0488077709",
+        "fwer_float": "0.0488077709"
+      }
+    ],
+    "alpha": "1/20",
+    "alpha_prime_G8": "0.0063912"
+  },
+  "group_h": {
+    "anchors": {
+      "01_R3.1_alternating_gain": 5,
+      "03_negative_transfer": "1/6",
+      "03_residual_negative": "1/15",
+      "27_C1_delta": "-6/25",
+      "27_C3_same_p_diff_sign": [
+        "-6/25",
+        "33/200"
+      ],
+      "40_c_half_divergence": "log10_E2=36.5405",
+      "42_modifiable_root_B1": "1/1",
+      "44_pool_gain": "1/2"
+    },
+    "axioms": [
+      "A1_T1_T2",
+      "A2_measurability",
+      "A3_finite_or_KL_prior",
+      "A4_loss_L",
+      "A5_sound_gate",
+      "A6_delta_gt_2kappa",
+      "A7_readonly_root",
+      "A8_rank_function",
+      "A9_alignment_p_ge_gamma",
+      "A10_indep_regime"
+    ],
+    "n_axioms": 10,
+    "n_theorems": 0
+  },
+  "group_i": {
+    "alpha": "1/20",
+    "delta0": "1/20",
+    "rows": [
+      {
+        "G": 1,
+        "ln_G_over_alpha": "2.995732",
+        "n_j": 600,
+        "N_G": 600
+      },
+      {
+        "G": 2,
+        "ln_G_over_alpha": "3.688879",
+        "n_j": 738,
+        "N_G": 1476
+      },
+      {
+        "G": 4,
+        "ln_G_over_alpha": "4.382027",
+        "n_j": 877,
+        "N_G": 3508
+      },
+      {
+        "G": 8,
+        "ln_G_over_alpha": "5.075174",
+        "n_j": 1016,
+        "N_G": 8128
+      },
+      {
+        "G": 16,
+        "ln_G_over_alpha": "5.768321",
+        "n_j": 1154,
+        "N_G": 18464
+      },
+      {
+        "G": 32,
+        "ln_G_over_alpha": "6.461468",
+        "n_j": 1293,
+        "N_G": 41376
+      }
+    ]
+  }
+}

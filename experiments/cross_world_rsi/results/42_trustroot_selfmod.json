@@ -1,0 +1,578 @@
+{
+  "schema": "42_trustroot_selfmod",
+  "round": "W12",
+  "date": "2026-12-25",
+  "module": "src/trustroot_check.py",
+  "note": "notes/42_trustroot_selfmod_theorem.md",
+  "all_passed": true,
+  "n_checks": 68,
+  "n_passed": 68,
+  "checks": [
+    {
+      "name": "B_bound_dominates_exact_B=1",
+      "passed": true,
+      "detail": "min(1,B*a)=1/20 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=2",
+      "passed": true,
+      "detail": "min(1,B*a)=1/10 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=3",
+      "passed": true,
+      "detail": "min(1,B*a)=3/20 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=4",
+      "passed": true,
+      "detail": "min(1,B*a)=1/5 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=8",
+      "passed": true,
+      "detail": "min(1,B*a)=2/5 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=16",
+      "passed": true,
+      "detail": "min(1,B*a)=4/5 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=16",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=32",
+      "passed": true,
+      "detail": "min(1,B*a)=1/1 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=64",
+      "passed": true,
+      "detail": "min(1,B*a)=1/1 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=64",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=128",
+      "passed": true,
+      "detail": "min(1,B*a)=1/1 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=128",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B_bound_dominates_exact_B=200",
+      "passed": true,
+      "detail": "min(1,B*a)=1/1 >= 1-(1-a)^B"
+    },
+    {
+      "name": "B_exact_monotone_B=200",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "B=2_exact_39_400",
+      "passed": true,
+      "detail": "39/400"
+    },
+    {
+      "name": "B=4_exact_29679_160000",
+      "passed": true,
+      "detail": "29679/160000"
+    },
+    {
+      "name": "B=8_exact",
+      "passed": true,
+      "detail": "8616436959/25600000000"
+    },
+    {
+      "name": "B=32_union_saturates",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "bmax_conservative_eps=1/20_a=1/20",
+      "passed": true,
+      "detail": "exact_bmax=1 >= floor(eps/alpha)=1"
+    },
+    {
+      "name": "bmax_verify_bound_1/20_1/20",
+      "passed": true,
+      "detail": "B=1 tight"
+    },
+    {
+      "name": "bmax_conservative_eps=1/10_a=1/20",
+      "passed": true,
+      "detail": "exact_bmax=2 >= floor(eps/alpha)=2"
+    },
+    {
+      "name": "bmax_verify_bound_1/10_1/20",
+      "passed": true,
+      "detail": "B=2 tight"
+    },
+    {
+      "name": "bmax_conservative_eps=1/5_a=1/20",
+      "passed": true,
+      "detail": "exact_bmax=4 >= floor(eps/alpha)=4"
+    },
+    {
+      "name": "bmax_verify_bound_1/5_1/20",
+      "passed": true,
+      "detail": "B=4 tight"
+    },
+    {
+      "name": "bmax_conservative_eps=1/20_a=1/200",
+      "passed": true,
+      "detail": "exact_bmax=10 >= floor(eps/alpha)=10"
+    },
+    {
+      "name": "bmax_verify_bound_1/20_1/200",
+      "passed": true,
+      "detail": "B=10 tight"
+    },
+    {
+      "name": "bmax_conservative_eps=1/100_a=1/200",
+      "passed": true,
+      "detail": "exact_bmax=2 >= floor(eps/alpha)=2"
+    },
+    {
+      "name": "bmax_verify_bound_1/100_1/200",
+      "passed": true,
+      "detail": "B=2 tight"
+    },
+    {
+      "name": "bmax_conservative_eps=1/5_a=1/200",
+      "passed": true,
+      "detail": "exact_bmax=44 >= floor(eps/alpha)=40"
+    },
+    {
+      "name": "bmax_verify_bound_1/5_1/200",
+      "passed": true,
+      "detail": "B=44 tight"
+    },
+    {
+      "name": "bmax_conservative_eps=1/20_a=1/400",
+      "passed": true,
+      "detail": "exact_bmax=20 >= floor(eps/alpha)=20"
+    },
+    {
+      "name": "bmax_verify_bound_1/20_1/400",
+      "passed": true,
+      "detail": "B=20 tight"
+    },
+    {
+      "name": "bmax_conservative_eps=1/2_a=1/20",
+      "passed": true,
+      "detail": "exact_bmax=13 >= floor(eps/alpha)=10"
+    },
+    {
+      "name": "bmax_verify_bound_1/2_1/20",
+      "passed": true,
+      "detail": "B=13 tight"
+    },
+    {
+      "name": "bmax_gap_exact44_union40",
+      "passed": true,
+      "detail": "exact_bmax=44 union_floor=40"
+    },
+    {
+      "name": "binom_sum_one",
+      "passed": true,
+      "detail": "1/1"
+    },
+    {
+      "name": "binom_tail_matches_exact",
+      "passed": true,
+      "detail": "29679/160000"
+    },
+    {
+      "name": "binom_mean_eq_Balpha",
+      "passed": true,
+      "detail": "1/5"
+    },
+    {
+      "name": "binom_p0",
+      "passed": true,
+      "detail": "130321/160000"
+    },
+    {
+      "name": "binom_tail_num",
+      "passed": true,
+      "detail": "29679/160000"
+    },
+    {
+      "name": "cex_modifiable_breaks_bound",
+      "passed": true,
+      "detail": "1 > 1/20"
+    },
+    {
+      "name": "cex_modifiable_under_mu",
+      "passed": true,
+      "detail": "1/4"
+    },
+    {
+      "name": "cex_root_measure_zero",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "cex_vacuous_bound_alpha_1",
+      "passed": true,
+      "detail": "alpha_v=1 => bound=1"
+    },
+    {
+      "name": "worked_mu_A_V",
+      "passed": true,
+      "detail": "1/2"
+    },
+    {
+      "name": "worked_mu_bad",
+      "passed": true,
+      "detail": "1/4"
+    },
+    {
+      "name": "worked_mu_safe",
+      "passed": true,
+      "detail": "3/4"
+    },
+    {
+      "name": "worked_self_consistent_not_subset_sound",
+      "passed": true,
+      "detail": "|C|=1/1 > |Sound|=1/2"
+    },
+    {
+      "name": "worked_v_all_self_consistent",
+      "passed": true,
+      "detail": "m_{v_all} ∈ A_{v_all}=𝒜"
+    },
+    {
+      "name": "worked_av2_B2",
+      "passed": true,
+      "detail": "union=1/4 exact=15/64"
+    },
+    {
+      "name": "worked_av2_B4",
+      "passed": true,
+      "detail": "union=1/2 exact=1695/4096"
+    },
+    {
+      "name": "rank_descends_0",
+      "passed": true,
+      "detail": "r(0)=3 -> r(1)=2"
+    },
+    {
+      "name": "rank_descends_1",
+      "passed": true,
+      "detail": "r(1)=2 -> r(2)=1"
+    },
+    {
+      "name": "rank_descends_2",
+      "passed": true,
+      "detail": "r(2)=1 -> r(3)=0"
+    },
+    {
+      "name": "terminates_within_r_x0",
+      "passed": true,
+      "detail": "steps=3 <= r(0)=3"
+    },
+    {
+      "name": "term_steps_eq_3",
+      "passed": true,
+      "detail": "3"
+    },
+    {
+      "name": "cycle_counterexample",
+      "passed": true,
+      "detail": "[1, 0, 1, 0, 1, 0]"
+    },
+    {
+      "name": "cycle_no_descent",
+      "passed": true,
+      "detail": "r 不下降（去条件）"
+    },
+    {
+      "name": "rollback_state_seq",
+      "passed": true,
+      "detail": "[0, 1, 2, 4]"
+    },
+    {
+      "name": "rollback_restores_prev",
+      "passed": true,
+      "detail": "2"
+    },
+    {
+      "name": "tamper_detected",
+      "passed": true,
+      "detail": "recomputed chain != recorded chain"
+    },
+    {
+      "name": "tamper_diff_last",
+      "passed": true,
+      "detail": "30314265161322 != 30314265150223"
+    }
+  ],
+  "theorem_b_table": [
+    {
+      "B": 1,
+      "union_bound": "1/20",
+      "union_bound_float": 0.05,
+      "exact_independent": "1/20",
+      "exact_independent_float": 0.05,
+      "slack": "0/1"
+    },
+    {
+      "B": 2,
+      "union_bound": "1/10",
+      "union_bound_float": 0.1,
+      "exact_independent": "39/400",
+      "exact_independent_float": 0.0975,
+      "slack": "1/400"
+    },
+    {
+      "B": 3,
+      "union_bound": "3/20",
+      "union_bound_float": 0.15,
+      "exact_independent": "1141/8000",
+      "exact_independent_float": 0.142625,
+      "slack": "59/8000"
+    },
+    {
+      "B": 4,
+      "union_bound": "1/5",
+      "union_bound_float": 0.2,
+      "exact_independent": "29679/160000",
+      "exact_independent_float": 0.18549375,
+      "slack": "2321/160000"
+    },
+    {
+      "B": 8,
+      "union_bound": "2/5",
+      "union_bound_float": 0.4,
+      "exact_independent": "8616436959/25600000000",
+      "exact_independent_float": 0.3365795687109375,
+      "slack": "1623563041/25600000000"
+    },
+    {
+      "B": 16,
+      "union_bound": "4/5",
+      "union_bound_float": 0.8,
+      "exact_independent": "366918586432378832319/655360000000000000000",
+      "exact_independent_float": 0.5598733313482342,
+      "slack": "157369413567621167681/655360000000000000000"
+    },
+    {
+      "B": 32,
+      "union_bound": "1/1",
+      "union_bound_float": 1.0,
+      "exact_independent": "346298280539112527368571063494458081082239/429496729600000000000000000000000000000000",
+      "exact_independent_float": 0.8062885155414988,
+      "slack": "83198449060887472631428936505541918917761/429496729600000000000000000000000000000000"
+    },
+    {
+      "B": 64,
+      "union_bound": "1/1",
+      "union_bound_float": 1.0,
+      "exact_independent": "177545458810958428583363043334595857101472627772239425432763168752355962746518746879/184467440737095516160000000000000000000000000000000000000000000000000000000000000000",
+      "exact_independent_float": 0.9624758607888839,
+      "slack": "6921981926137087576636956665404142898527372227760574567236831247644037253481253121/184467440737095516160000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "B": 128,
+      "union_bound": "1/1",
+      "union_bound_float": 1.0,
+      "exact_independent": "33980322858308077841405921642370007538874784247032097666672893742199766297797299165705903133650428388040656306624422330913397681094628428266590180340675362207527759359/34028236692093846346337460743176821145600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "exact_independent_float": 0.9985919389764648,
+      "slack": "47913833785768504931539100806813606725215752967902333327106257800233702202700834294096866349571611959343693375577669086602318905371571733409819659324637792472240641/34028236692093846346337460743176821145600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "B": 200,
+      "union_bound": "1/1",
+      "union_bound_float": 1.0,
+      "exact_independent": "160688171679604231911369497018255243907244536285361033137582785563742053605313802730860791894449085280849351140520491558793543280755413504682673470503515393325608994052958768843026586260867461985047241427209144477534368258324342181725803479284962111785835243999/160693804425899027554196209234116260252220299378279283530137600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "exact_independent_float": 0.9999649473337512,
+      "slack": "5632746294795642826712215861016344975763092918250392554814436257946394686197269139208105550914719150648859479508441206456719244586495317326529496484606674391005947041231156973413739132538014952758572790855522465631741675657818274196520715037888214164756001/160693804425899027554196209234116260252220299378279283530137600000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "bmax_table": [
+    {
+      "eps": "1/20",
+      "alpha_v": "1/20",
+      "union_floor": 1,
+      "exact_bmax": 1,
+      "conservative": true
+    },
+    {
+      "eps": "1/10",
+      "alpha_v": "1/20",
+      "union_floor": 2,
+      "exact_bmax": 2,
+      "conservative": true
+    },
+    {
+      "eps": "1/5",
+      "alpha_v": "1/20",
+      "union_floor": 4,
+      "exact_bmax": 4,
+      "conservative": true
+    },
+    {
+      "eps": "1/20",
+      "alpha_v": "1/200",
+      "union_floor": 10,
+      "exact_bmax": 10,
+      "conservative": true
+    },
+    {
+      "eps": "1/100",
+      "alpha_v": "1/200",
+      "union_floor": 2,
+      "exact_bmax": 2,
+      "conservative": true
+    },
+    {
+      "eps": "1/5",
+      "alpha_v": "1/200",
+      "union_floor": 40,
+      "exact_bmax": 44,
+      "conservative": true
+    },
+    {
+      "eps": "1/20",
+      "alpha_v": "1/400",
+      "union_floor": 20,
+      "exact_bmax": 20,
+      "conservative": true
+    },
+    {
+      "eps": "1/2",
+      "alpha_v": "1/20",
+      "union_floor": 10,
+      "exact_bmax": 13,
+      "conservative": true
+    }
+  ],
+  "binomial_B4": {
+    "B": 4,
+    "alpha_v": "1/20",
+    "p_k": [
+      "130321/160000",
+      "6859/40000",
+      "1083/80000",
+      "19/40000",
+      "1/160000"
+    ],
+    "p_k_float": [
+      0.81450625,
+      0.171475,
+      0.0135375,
+      0.000475,
+      6.25e-06
+    ],
+    "sum": "1/1",
+    "E_K": "1/5",
+    "P_ge_1": "29679/160000"
+  },
+  "counterexample_modifiable": {
+    "n_actions": 8,
+    "n_bad": 2,
+    "risk_modifiable_root_B1": "1/1",
+    "bound_B1_alpha_1_20": "1/20",
+    "mu_bad_accept_all": "1/4",
+    "mu_bad_fixed_root": "0/1",
+    "note": "root sound ⇒ μ(A_V∩S^c)=0；允许改 V ⇒ 接受域 = 𝒜，μ(S^c)=2/8=1/4，B=1 风险 1 > 1/20"
+  },
+  "worked_example": {
+    "n_actions": 8,
+    "n_safe": 6,
+    "n_bad": 2,
+    "A_V": 4,
+    "mu_A_V": "1/2",
+    "mu_bad_all": "1/4",
+    "mu_safe": "3/4",
+    "chi_C": "1/1",
+    "chi_Sound": "1/2",
+    "approx_sound_av_1_8": {
+      "B2_union": "1/4",
+      "B2_exact": "15/64",
+      "B4_union": "1/2",
+      "B4_exact": "1695/4096"
+    },
+    "note": "计数测度下 |C|=2 > |Sound|=1，故 C ⊄ Sound（自洽 ≠ sound）"
+  },
+  "theorem_c": {
+    "trace": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "steps": 3,
+    "r0": 3,
+    "cycle": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  "prop_d": {
+    "states": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "hs": [
+      29775875,
+      30043870305,
+      30314265150223
+    ],
+    "x_after_rollback": 2,
+    "tamper_chain": [
+      29775875,
+      30043870316,
+      30314265161322
+    ],
+    "tamper_detected": true
+  }
+}

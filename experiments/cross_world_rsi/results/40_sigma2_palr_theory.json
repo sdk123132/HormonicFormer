@@ -1,0 +1,954 @@
+{
+ "schema": "40_sigma2_palr_theory",
+ "round": "W11 / 5th round",
+ "date": "2026-12-25",
+ "constraints": {
+  "network": false,
+  "git": false,
+  "gpu": false,
+  "writes_only": [
+   "notes/40_sigma2_palr_theory.md",
+   "results/40_sigma2_palr_theory.json"
+  ],
+  "computation": "stdlib Python 3 + fractions.Fraction (exact), deterministic, no random/time"
+ },
+ "sources_read": [
+  "C:/Users/MR/Desktop/论文/04_流形神经/experiments/cross_world_rsi/BRIEF.md",
+  "C:/Users/MR/Desktop/论文/02_heteroscedastic-ilp/README.md",
+  "C:/Users/MR/Desktop/论文/02_heteroscedastic-ilp/src/ilp_module.py",
+  "C:/Users/MR/Desktop/论文/02_heteroscedastic-ilp/src/gpt2_with_ilp.py",
+  "C:/Users/MR/Desktop/论文/02_heteroscedastic-ilp/comparison_runs/summary_0605_1606.json",
+  "C:/Users/MR/Desktop/论文/02_heteroscedastic-ilp/comparison_runs/{baseline,pal-mse,hetero-ilp,hetero-ilp-sn}/logs/compare_*.jsonl",
+  "C:/Users/MR/Desktop/论文/02_heteroscedastic-ilp/full_runs/01_baseline/metrics.jsonl",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/README.md",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/src/palr.py",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/src/model.py",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/src/config.py",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/scripts/train/train.py",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/docs/paper/hetero_pc_sec03_zh.md",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/docs/paper/hetero_pc_sec04_zh.md",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/docs/paper/hetero_pc_sec05_zh.md",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/docs/notes/项目梳理与清理建议.md",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/docs/notes/stability_validation_report.md",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/logs/{baseline,hetero_pc,palr_linear,palr_softplus}/train_log.json",
+  "C:/Users/MR/Desktop/论文/03_llm异态神经/results/figures/results_summary.txt",
+  "C:/Users/MR/Desktop/论文/04_流形神经/experiments/rsi_probe/README.md"
+ ],
+ "facts": {
+  "ilp_02": {
+   "interval_N": 2,
+   "placement_rule": "range(n_layers//4, 3*n_layers//4, N); for n_layers=12 => [3,5,7] targets [5,7,9]",
+   "probe_arch": "shared backbone Linear+GELU; mu_head and logvar_head each single Linear with spectral_norm",
+   "logvar_clamp": [
+    -10,
+    4
+   ],
+   "sigma2_range": [
+    4.54e-05,
+    54.598
+   ],
+   "loss": "per predictor lambda*0.5*mean_BSD(exp(-logvar)*(h_tgt.detach()-mu)^2 + logvar); summed over predictors; total = CE + sum",
+   "lambda_ilp": 0.1,
+   "smoke_test_readme": {
+    "without_SN_ilp_loss": 515.6,
+    "with_SN_ilp_loss": 1.38
+   },
+   "four_modes_summary_json": {
+    "baseline": 52081.12,
+    "pal-mse": 53453.2,
+    "hetero-ilp": 54411.21,
+    "hetero-ilp-sn": 52928.93
+   },
+   "logs_eval_step100": {
+    "baseline": 54621.95,
+    "pal-mse": 54621.69,
+    "hetero-ilp": 55497.9,
+    "hetero-ilp-sn": 54430
+   },
+   "logs_eval_step200": {
+    "baseline": 52073.18,
+    "pal-mse": 53403.15,
+    "hetero-ilp": 54332.34,
+    "hetero-ilp-sn": 52919.72
+   },
+   "logs_ilp_loss_first_mid_last": {
+    "baseline": [
+     0,
+     0,
+     0
+    ],
+    "pal-mse": [
+     0.1839,
+     1.4285,
+     25.4577
+    ],
+    "hetero-ilp": [
+     71829.1974,
+     108.8065,
+     2.3845
+    ],
+    "hetero-ilp-sn": [
+     0.0974,
+     0.3681,
+     1.7145
+    ]
+   },
+   "logs_grad_norm_max_and_last": {
+    "baseline": [
+     0.59,
+     0.2
+    ],
+    "pal-mse": [
+     77.14,
+     77.14
+    ],
+    "hetero-ilp": [
+     389788.34,
+     36.27
+    ],
+    "hetero-ilp-sn": [
+     7.99,
+     7.99
+    ]
+   },
+   "note": "summary json and detailed jsonl appear to be two runs of the same 200-step debug-scale protocol (values within 0.2%, same ordering); README states run_comparison.py 200 steps debug scale."
+  },
+  "palr_03": {
+   "interval_N": 3,
+   "placement_code": [
+    0,
+    3,
+    6
+   ],
+   "target_layers": [
+    3,
+    6,
+    9
+   ],
+   "paper_claims_S": [
+    0,
+    3,
+    6,
+    9
+   ],
+   "placement_discrepancy": "code range(0, 12-3, 3) = {0,3,6} and logs keys are 0,3,6; paper section 3 table says {0,3,6,9} (over-counts by one; cosmetic)",
+   "loss": "per predictor mean_BSD(exp(-logvar)*(h_tgt.detach()-mu)^2 + logvar); averaged over predictors; total = CE + lambda_pc * mean; lambda_pc = 0.1",
+   "logvar_clamp": [
+    -10,
+    4
+   ],
+   "palr_signal": "layer_precisions[l] = mean_BSD(exp(-logvar)); sigma2_l = 1/max(precision_mean, 1e-8) (harmonic mean of elementwise sigma2)",
+   "palr_multiplier": {
+    "linear": "clip(1 + alpha*sigma2, 0.1, 5.0)",
+    "softplus": "clip(1 + alpha*log(1+sigma2), 0.1, 5.0)",
+    "normalize": "clip((sigma2/sum sigma2)*n_layers, 0.1, 5.0)"
+   },
+   "alpha": 1,
+   "multiplier_clamp": [
+    0.1,
+    5
+   ],
+   "cosine_min_lr_ratio": 0.1,
+   "lr_formula": "pg[lr] = base_lr * cosine_factor * multiplier; applied only when step_count > warmup_steps (palr_warmup=1000 for PALR arms; 500 for baseline/hetero_pc)",
+   "T_steps": 1000,
+   "warmup": {
+    "baseline_hetero_pc": 500,
+    "palr_linear_softplus": 1000
+   },
+   "param_groups": {
+    "nonempty_count": 14,
+    "note": "embeddings(-1), 12 transformer blocks (layer_idx 0..11), predictors(-2, 3x base lr); lm_head group is empty because weights are tied to wte => mean-lr mix factor 16/14 = 8/7 = 1.142857"
+   },
+   "modulated_blocks": [
+    0,
+    3,
+    6
+   ],
+   "modulated_blocks_count": 3,
+   "total_transformer_blocks": 12,
+   "palr_active_in_logged_runs": false,
+   "palr_active_reason": "apply_palr requires step_count > warmup_steps; palr_warmup=1000 and T=1000 => never true for steps 1..1000",
+   "lr_trace_identities": {
+    "palr_linear_step20_logged": 1.14e-06,
+    "palr_linear_step20_formula": "5e-5*(20/1000)*(8/7) = 1.142857e-6",
+    "base_step20_logged": 2.29e-06,
+    "base_step20_formula": "5e-5*(20/500)*(8/7) = 2.285714e-6",
+    "palr_linear_step520_logged": 2.971e-05,
+    "palr_linear_step520_formula": "5e-5*(520/1000)*(8/7) = 2.971429e-5",
+    "palr_linear_step1000_logged": 5.714e-05,
+    "palr_linear_step1000_formula": "5e-5*1.0*(8/7) = 5.714286e-5 (cosine_factor at step=warmup=T is 1.0: progress=0)",
+    "base_step1000_logged": 5.71e-06,
+    "base_step1000_formula": "5e-5*0.1*(8/7) = 5.714286e-6"
+   },
+   "eval_val_ppl": {
+    "baseline": [
+     24.14,
+     23.09,
+     22.95,
+     23.23,
+     23.28
+    ],
+    "hetero_pc": [
+     24.1,
+     23.14,
+     23,
+     23.26,
+     23.31
+    ],
+    "palr_linear": [
+     25.15,
+     23.47,
+     23.03,
+     22.96,
+     23.06
+    ],
+    "palr_softplus": [
+     25.18,
+     23.44,
+     23.03,
+     23.02,
+     23.23
+    ]
+   },
+   "final_val_ppl": {
+    "baseline": 23.28,
+    "hetero_pc": 23.31,
+    "palr_linear": 23.06,
+    "palr_softplus": 23.23
+   },
+   "layer_stats": {
+    "hetero_pc_step20": {
+     "precision": [
+      1.0222,
+      1.0277,
+      1.0153
+     ],
+     "logvar": [
+      0.019,
+      0.0145,
+      0.0285
+     ],
+     "sigma2": [
+      0.9783,
+      0.973,
+      0.9849
+     ]
+    },
+    "hetero_pc_step520": {
+     "precision": [
+      0.8827,
+      0.2663,
+      0.0682
+     ],
+     "logvar": [
+      0.3916,
+      1.4434,
+      2.7227
+     ],
+     "sigma2": [
+      1.1329,
+      3.7552,
+      14.6628
+     ]
+    },
+    "hetero_pc_step1000": {
+     "precision": [
+      1.0721,
+      0.3451,
+      0.0778
+     ],
+     "logvar": [
+      0.1765,
+      1.209,
+      2.6113
+     ],
+     "sigma2": [
+      0.9327,
+      2.8977,
+      12.8535
+     ],
+     "paper_table1_precision": [
+      1.07,
+      0.35,
+      0.08
+     ],
+     "deep_shallow_ratio_paper": 13.4,
+     "deep_shallow_ratio_sigma2": 13.776
+    },
+    "palr_linear_step20": {
+     "precision": [
+      1.0282,
+      1.0353,
+      1.0096
+     ],
+     "sigma2": [
+      0.9726,
+      0.9659,
+      0.9905
+     ]
+    },
+    "palr_linear_step1000": {
+     "precision": [
+      1.0325,
+      0.3363,
+      0.0745
+     ],
+     "sigma2": [
+      0.9685,
+      2.9735,
+      13.4228
+     ]
+    }
+   },
+   "harmonic_vs_geometric_gap_step1000": {
+    "L0": {
+     "exp_mean_logvar": 1.193,
+     "one_over_mean_precision": 0.9327,
+     "ratio": 1.279
+    },
+    "L3": {
+     "exp_mean_logvar": 3.3501,
+     "one_over_mean_precision": 2.8977,
+     "ratio": 1.1561
+    },
+    "L6": {
+     "exp_mean_logvar": 13.6167,
+     "one_over_mean_precision": 12.8535,
+     "ratio": 1.0594
+    }
+   },
+   "task_polarity_from_results_summary": {
+    "code_ood_auroc": {
+     "layer0": 0.4212,
+     "layer3": 0.9804,
+     "layer6": 0,
+     "multi": 0
+    },
+    "math_ood_auroc": {
+     "layer0": 0.7897,
+     "layer3": 0.9124,
+     "layer6": 0.5731,
+     "multi": 0.6664
+    },
+    "halueval_auroc": {
+     "layer0": 0.6262,
+     "layer3": 0.4982,
+     "layer6": 0.7229,
+     "multi": 0.7202
+    }
+   }
+  },
+  "rsi_probe_04": {
+   "probes_total": 5,
+   "fixed_best_lr": 0.002,
+   "probe3_final_B_ppl": {
+    "fixed": [
+     4.565,
+     4.524
+    ],
+    "cosine": [
+     4.845,
+     4.614
+    ],
+    "selfmod3": [
+     4.611,
+     4.532
+    ]
+   },
+   "probe5_matched_fixed_2e-3_ppl": {
+    "base": [
+     4.38,
+     4.33
+    ],
+    "gate_neg": [
+     4.38,
+     4.34
+    ],
+    "gate_pos": [
+     4.38,
+     4.33
+    ],
+    "gate_const": [
+     4.4,
+     4.36
+    ]
+   },
+   "probe5_effect_bound": "0.05%",
+   "summary": "self-driven plasticity driven by training-loss surprise (scalar lr or global forgetting-gate offset) was beaten by simpler constant hyperparameters; internal signal detected regime switches but could not change the optimal control law; needs (i) regime conflict and (ii) predictive-before-action signal."
+  }
+ },
+ "theory": {
+  "notation": "K = number of modulated layer blocks; L = global smoothness; theta = (theta_1..theta_K); g_{t,l} unbiased stochastic gradient; E||g_{t,l}-grad_l F||^2 <= sigma_l^2 (GRADIENT noise); Delta = F(theta_0)-inf F; sigma_AM = mean_l sigma_l^2; H = sum_l 1/sigma_l^2; sigma_HM = K/H; S_sigma = K*sigma_AM; eta_l per-layer lr; S = sum eta_l; m_l PALR multiplier; sigma_hat_l probe residual variance.",
+  "results": [
+   {
+    "id": "T1",
+    "type": "Theorem",
+    "name": "descent budget for per-layer constant lr",
+    "statement": "Under (A1) global L-smoothness, (A2) unbiased gradients with layerwise noise variance <= sigma_l^2, (A3) 0 < eta_l <= 1/L: (1/T) sum_t sum_l eta_l E||grad_l F(theta_t)||^2 <= 2*Delta/T + L * sum_l eta_l^2 sigma_l^2.",
+    "proof_sketch": "L-smooth descent lemma + E||g_l||^2 <= E||grad_l F||^2 + sigma_l^2 + eta_l - (L/2)eta_l^2 >= eta_l/2; telescope.",
+    "constants_tight": "no; toy exact error 0.0628 vs bound 0.283-0.437"
+   },
+   {
+    "id": "C1A",
+    "type": "Corollary",
+    "name": "uniform lr, unweighted",
+    "statement": "Uniform eta: min_t E||grad F_t||^2 <= 2*Delta/(T eta) + L eta S_sigma; optimized eta = sqrt(2 Delta/(T L S_sigma)) (capped at 1/L) gives 2*sqrt(2 Delta L S_sigma/T); constant noise floor L eta S_sigma remains for constant eta."
+   },
+   {
+    "id": "C1B",
+    "type": "Corollary",
+    "name": "weighted criterion",
+    "statement": "W_t = sum_l (eta_l/S) E||grad_l F_t||^2; (1/T) sum_t W_t <= Phi(eta) = 2 Delta/(T S) + L sum_l eta_l^2 sigma_l^2 / S. Uniform optimal: Phi_unif* = 2*sqrt(2 Delta L sigma_AM/(T K)).",
+    "caveat": "W_t is schedule-dependent; the unweighted eta_min relaxation cannot certify any gain (optimizing it gives back uniform)."
+   },
+   {
+    "id": "C1C",
+    "type": "Corollary",
+    "name": "optimal allocation and gain",
+    "statement": "By Cauchy-Schwarz sum eta_l^2 sigma_l^2 >= S^2/H with equality iff eta_l proportional to 1/sigma_l^2. Optimized: Phi_adapt* = 2*sqrt(2 Delta L/(T H)) = 2*sqrt(2 Delta L sigma_HM/(T K)); eta_l* = sqrt(2 Delta/(L T H))/sigma_l^2 (cap at 1/L). Gain factor Phi_unif*/Phi_adapt* = sqrt(sigma_AM/sigma_HM) >= 1 with equality iff all sigma_l^2 equal.",
+    "note": "Optimal per-layer lr is ANTI-monotone in gradient noise variance."
+   },
+   {
+    "id": "T2",
+    "type": "Theorem",
+    "name": "comonotone allocation is dominated by uniform at fixed lr mass",
+    "statement": "Fix S > 0. f(eta) = sum eta_l^2 sigma_l^2. (i) min over sum eta_l = S is at eta_l = S/(sigma_l^2 H), value S^2/H. (ii) If eta is comonotone with sigma^2 ((eta_l-eta_k)(sigma_l^2-sigma_k^2) >= 0 for all l,k) then f(eta) >= f(uniform) = S^2 sigma_AM/K, equality iff sigma^2 constant across layers or eta uniform.",
+    "proof_sketch": "d = eta - uniform is comonotone; sum sigma_l^2 d_l >= 0 by pairwise identity; expand convex quadratic.",
+    "corollary": "PALR-linear with alpha > 0 and monotone calibration sigma_hat^2 = phi(sigma^2) is comonotone => its weighted bound >= uniform bound at same total lr mass (strict if sigma^2 non-degenerate). Numeric with real 03 layer sigma2 (ideal calibration): f_PALR/f_unif = 1.696 at step 1000, 1.487 at step 520, 1.00002 at step 20."
+   },
+   {
+    "id": "P1",
+    "type": "Proposition",
+    "name": "bound tightness",
+    "statement": "On the 2-layer quadratic toy the weighted bound is valid for all feasible schedules but not order-preserving: bound-optimal (capped) allocation (eta=(1, 7/2000), bound 0.02994) has exact error 0.50951, 8.1x worse than exact-optimal uniform (0.06284); bound-predicted relative gain 10.02x vs exact 1.125x. Bounds usable for direction and guardrails (eta_l <= 1/L; quadratic stability |1-eta a|<1), not quantitative gain prediction."
+   },
+   {
+    "id": "P2",
+    "type": "Proposition",
+    "name": "one-step optimal lr: increasing in signal, decreasing in gradient noise",
+    "statement": "With s_l = ||grad_l F||, E||g_l||^2 ~ s_l^2 + sigma_{g,l}^2: eta_l* = s_l^2/(L (s_l^2 + sigma_{g,l}^2)); d eta*/d s_l^2 > 0, d eta*/d sigma_{g,l}^2 < 0. Hence 'higher sigma2 -> higher lr' is valid only if the probe signal proxies s_l^2 (headroom/signal), not gradient noise."
+   },
+   {
+    "id": "P3",
+    "type": "Proposition",
+    "name": "non-identifiability of probe sigma2 vs gradient noise",
+    "statement": "ILP sigma_hat_l^2 estimates E||h_{l+N} - mu_l(h_l)||^2 = irreducible conditional variance + mean approximation error. No functional relation to LM-loss gradient noise variance sigma_{g,l}^2. Stories A-D give opposite signs of the required mapping; existing 02/03 logs have only global grad_norm => relation is UNTESTABLE on existing data.",
+    "evidence": "03 task-dependent layer polarity (code OOD AUROC L3 0.9804 vs L6 0.0000; HaluEval L3 0.4982 vs L6 0.7229) shows probe sigma2 ranking across layers is task-dependent."
+   },
+   {
+    "id": "P4",
+    "type": "Proposition",
+    "name": "bias/variance of sigma_hat^2",
+    "statement": "Sampling: iid Gaussian n samples: Var(sigma_hat^2) = 2 sigma^4/n (rel std sqrt(2/n) = 0.00113 at n=1,572,864; up to 0.71 if effective n collapses to B=4); E log sigma_hat^2 = log sigma^2 - 1/n + O(n^-2). Jensen/harmonic bias: log sigma_hat_l^2 ~ mean(logvar) - v_l/2; real logs ratio exp(mean logvar)/(1/mean precision) = 1.279 / 1.156 / 1.059 for L0/L3/L6. Mean-head underfit bias sigma_hat^2 >= sigma_min^2 non-stationary (ILP loss rises: hetero-ilp-sn 0.097->1.71; pal-mse 0.18->25.46). Clamp [-10,4] censoring; SN smoothing.",
+    "sample_complexity": "n >= (8/eps^2) log(2/delta) for |Delta log sigma_hat^2| <= eps under iid Gaussian; bias does not shrink with n."
+   },
+   {
+    "id": "P5",
+    "type": "Proposition",
+    "name": "elasticity and error propagation into the bound",
+    "statement": "Elasticity e = d log m/d log sigma^2: linear = alpha sigma^2/(1+alpha sigma^2) in (0,1); softplus < 1; normalize own-layer = 1 - sigma_l^2/sum sigma_k^2 and total cross-layer absolute elasticity <= 2. Relative lr error eps <= max|Delta log sigma_hat^2| (<= 2x for normalize). If eta_hat_l = eta_l*(1+e_l), |e_l| <= eps <= 1/4, then Phi(eta_hat) <= (1+4 eps) Phi(eta*) (normalize: (1+8 eps)).",
+    "numeric_elasticity_step1000": [
+     0.4826,
+     0.7434,
+     0.9278
+    ]
+   },
+   {
+    "id": "P6",
+    "type": "Proposition",
+    "name": "SNR criterion",
+    "statement": "Local linear allocation eta_l = eta(1+c s_hat_l), centered s_hat (sum s_hat=0); w_l = sigma_l^2/sigma_AM, <u,v>_w = sum u_l v_l w_l. gain(s_hat) = sigma_AM * <s_hat,1>_w^2/<s_hat,s_hat>_w, hence gain(s_hat)/gain(v) = cos^2_w(s_hat,1)/cos^2_w(v,1) with cos^2_w(u,1) = <u,1>_w^2/(<u,u>_w <1,1>_w). The initial claim gain(s_hat)/gain(v) = rho^2_w(s_hat,v) = tau^2/(tau^2+varsigma^2) is FALSE.",
+    "status": "CORRECTED 2026-12-25 (notes/43 F1)",
+    "counterexample": {
+     "sigma2": [
+      "1",
+      "2",
+      "6"
+     ],
+     "sigma_AM": "3",
+     "w": [
+      "1/3",
+      "2/3",
+      "2"
+     ],
+     "v": [
+      "2/3",
+      "1/3",
+      "-1"
+     ],
+     "s_hat": [
+      "5/3",
+      "-2/3",
+      "-1"
+     ],
+     "gain_ratio": "1445/1421",
+     "gain_ratio_float": 1.0168895144264603,
+     "rho2_w": "20/29",
+     "rho2_w_float": 0.6896551724137931,
+     "cos2_ratio_equals_gain_ratio": true,
+     "second_example": {
+      "sigma2": [
+       "1",
+       "4",
+       "16"
+      ],
+      "s_hat": [
+       "6/7",
+       "3/7",
+       "-9/7"
+      ],
+      "note": "both sides 15123/17671 equal"
+     },
+     "inner_w_s_v": "20/9",
+     "note": "2026-12-25 recheck: inner product <s_hat,v>_w = 20/9 (NOT orthogonal); the refutation of the rho^2 identity does not depend on orthogonality.",
+     "orthogonal_example": {
+      "sigma2": [
+       "1",
+       "2",
+       "6"
+      ],
+      "v": [
+       "2/3",
+       "1/3",
+       "-1"
+      ],
+      "s_hat": [
+       "1",
+       "-1",
+       "0"
+      ],
+      "inner_w_s_v": "0",
+      "gain_ratio": "5/49",
+      "gain_ratio_float": 0.10204081632653061,
+      "note": "truly orthogonal to v yet gain ratio 5/49 != 0; refutes \"orthogonal => zero gain\"."
+     },
+     "optimal_direction": {
+      "direction": "centered(1/sigma^2)",
+      "ratio_versus_v": "54/49",
+      "ratio_float": 1.1020408163265305,
+      "note": "v=1-w is not the optimal direction; ratio to v can exceed 1."
+     }
+    },
+    "consequences": [
+     "gain ratio depends only on the w-angle between s_hat and the constant vector 1, not on rho^2_w(s_hat,v).",
+     "orthogonality of the error to v does NOT imply zero gain (orthogonal example: inner product 0, gain ratio 5/49).",
+     "gain ratio relative to v may exceed 1 (1.0169 in the counterexample; 54/49 = 1.1020 at centered(1/sigma^2)), because v=1-w is not optimal.",
+     "rho^2_w is only a heuristic for direction correlation and cannot be converted into an achievable gain fraction.",
+     "P3 prediction rewritten accordingly; estimates dominated by bias (P4) remain the practical bottleneck."
+    ]
+   },
+   {
+    "id": "D1",
+    "type": "Counterexample",
+    "name": "two-layer quadratic, exact Fraction",
+    "ref": "toy_exact"
+   },
+   {
+    "id": "CONJ",
+    "type": "Conjecture",
+    "name": "necessary conditions for positive gain",
+    "statement": "(C1) optimal lr separation across layers/regimes (no common optimal constant; operationalized by measured AM/HM of sigma_{g,l}^2 and s_l^2 above threshold) AND (C2) internal signal predicts that separation before the update with rho^2 above threshold and above estimation bias. Either missing => zero gain (04 rsi_probe probes 1-5 are instances of C1 or C2 failing)."
+   }
+  ]
+ },
+ "toy_exact": {
+  "setting": {
+   "K": 2,
+   "a": [
+    1,
+    1
+   ],
+   "L": 1,
+   "d0_sq": [
+    1,
+    1
+   ],
+   "Delta": 1,
+   "sigma2": [
+    "1/100",
+    "4"
+   ],
+   "T": 100,
+   "eta_grid": "1/2000",
+   "arithmetic": "exact fractions.Fraction; closed form E e_T^2 = (1-eta)^{2T} + eta^2 sigma^2 (1-(1-eta)^{2T})/(1-(1-eta)^2)"
+  },
+  "schedules": {
+   "exact_uniform_opt": {
+    "eta": [
+     "13/500",
+     "13/500"
+    ],
+    "E_T": 0.06284424438430801,
+    "weighted_bound_at_eta": 0.4367453846153846,
+    "bound_holds": true
+   },
+   "exact_perlayer_oracle": {
+    "eta": [
+     "103/2000",
+     "9/400"
+    ],
+    "E1": 0.00028985360193209034,
+    "E2": 0.055584194827878235,
+    "E_T": 0.05587404842981032,
+    "weighted_bound_at_eta": 0.2979935472972973,
+    "bound_holds": true
+   },
+   "palr_linear_toy": {
+    "rule": "eta_l = c * min(1 + sigma_l^2, 5), alpha=1, oracle sigma_hat=sigma; best c=29/2000",
+    "c": "29/2000",
+    "eta": [
+     "2929/200000",
+     "29/400"
+    ],
+    "E_T": 0.20282931752348884,
+    "weighted_bound_at_eta": 0.4707917236817947,
+    "bound_holds": true
+   },
+   "bound_uniform_opt": {
+    "eta": [
+     "141/2000",
+     "141/2000"
+    ],
+    "weighted_bound": 0.28319647163120565,
+    "exact_E_T": 0.14651806013300175
+   },
+   "bound_adaptive_capped": {
+    "eta": [
+     "1",
+     "7/2000"
+    ],
+    "weighted_bound": 0.029944195316392627,
+    "exact_E_T": 0.5095102913917714
+   },
+   "palr_linear_diverge": {
+    "c": "1/2",
+    "eta": [
+     "101/200",
+     "5/2"
+    ],
+    "layer2_contraction_factor": "-3/2",
+    "E1_T": 0.0033779264214046823,
+    "note": "eta_2 = 2.5 > 2/a = 2 => |1-eta_2| = 1.5 => divergence; violates eta_l <= 1/L (and quadratic stability |1-eta a| < 1). E2_T exact closed form 21*(3/2)^200-20 (log10 = 36.5405); the initial draft reported 35.218 = log10 of the leading term only (notes/43 F2).",
+    "log10_r_to_2T": 35.21825181113625,
+    "E2_T_closed_form": "21*(3/2)^200 - 20",
+    "log10_E2_T": 36.54047110587017
+   }
+  },
+  "ratios": {
+   "exact_uniform_over_oracle": 1.1247,
+   "palr_toy_over_uniform": 3.2275,
+   "palr_toy_over_oracle": 3.6301,
+   "bound_uniform_min_over_capped_adapt": 9.457474767277278,
+   "uncapped_bound_adaptive_formula": 0.028248982061857948,
+   "uncapped_gain_factor": 10.0249,
+   "exact_gain_factor": 1.1247
+  },
+  "budget_checks_fraction": {
+   "uniform": {
+    "LHS": 0.011186584374952848,
+    "RHS": 0.02271076,
+    "holds": true
+   },
+   "oracle": {
+    "LHS": 0.010944104198289412,
+    "RHS": 0.0220515225,
+    "holds": true
+   },
+   "palr_toy": {
+    "LHS": 0.02008956825688577,
+    "RHS": 0.04102714476025,
+    "holds": true
+   },
+   "weighted_oracle": {
+    "LHS": 0.14789329997688397,
+    "RHS": 0.2979935472972973,
+    "holds": true
+   },
+   "weighted_palr": {
+    "LHS": 0.23053036039802366,
+    "RHS": 0.4707917236817947,
+    "holds": true
+   }
+  },
+  "fixed_sum_S_1_5_noise_term": {
+   "S": "1/5",
+   "f_antimonotone": 0.00039900249376558606,
+   "f_uniform": 0.0401,
+   "f_palr_direction": 0.11075296137053885,
+   "palr_over_uniform": 2.7619192361730383,
+   "uniform_over_antimonotone": 100.500625
+  },
+  "reading": "Theorem 1 valid on all feasible schedules; relative gain of the bound (10.02x) is ~9x optimistic vs exact finite-T (1.125x); bound-optimal allocation is worse than exact-optimal uniform; PALR direction (oracle sigma2, wrong sign) is 3.23x worse than uniform; c=1/2 diverges (E2 ~ 10^36.54)."
+ },
+ "real_03_sigma2_analysis": {
+  "hetero_pc_step1000": {
+   "sigma2": [
+    0.9327,
+    2.8977,
+    12.8535
+   ],
+   "AM": 5.5613,
+   "HM": 2.0067,
+   "AM_over_HM": 2.77139,
+   "ideal_gain_sqrt": 1.6647,
+   "palr_mult_alpha1_clamp5": [
+    1.933,
+    3.898,
+    5
+   ],
+   "noise_term_palr_over_uniform_fixed_sum": 1.6963,
+   "elasticity": [
+    0.4826,
+    0.7434,
+    0.9278
+   ]
+  },
+  "hetero_pc_step520": {
+   "sigma2": [
+    1.1329,
+    3.7552,
+    14.6628
+   ],
+   "AM_over_HM": 2.64414,
+   "ideal_gain_sqrt": 1.6261,
+   "palr_mult": [
+    2.133,
+    4.755,
+    5
+   ],
+   "noise_term_ratio": 1.4874,
+   "elasticity": [
+    0.5312,
+    0.7897,
+    0.9362
+   ]
+  },
+  "hetero_pc_step20": {
+   "sigma2": [
+    0.9783,
+    0.973,
+    0.9849
+   ],
+   "AM_over_HM": 1.00002,
+   "ideal_gain_sqrt": 1,
+   "palr_mult": [
+    1.978,
+    1.973,
+    1.985
+   ],
+   "noise_term_ratio": 1,
+   "elasticity": [
+    0.4945,
+    0.4932,
+    0.4962
+   ]
+  },
+  "palr_linear_step20": {
+   "sigma2": [
+    0.9726,
+    0.9659,
+    0.9905
+   ],
+   "AM_over_HM": 1.00011,
+   "ideal_gain_sqrt": 1.0001,
+   "noise_term_ratio": 1.0001
+  },
+  "palr_linear_step1000": {
+   "sigma2": [
+    0.9685,
+    2.9735,
+    13.4228
+   ],
+   "AM_over_HM": 2.78475,
+   "ideal_gain_sqrt": 1.6688,
+   "noise_term_ratio": 1.6721
+  },
+  "sampling": {
+   "n_elements_per_batch_probe": 1572864,
+   "rel_var_sigma2_MLE": 1.2715657552083333e-06,
+   "rel_std_logsigma2": 0.0011276372445109878,
+   "effective_n_4_sequences_rel_std": 0.70711,
+   "effective_n_32_rel_std": 0.25
+  },
+  "interpretation": "Heterogeneity across probe layers is real only after ~step 520 (AM/HM ~1 before, ~2.6-2.8 after). If probe sigma2 were gradient noise, PALR-linear direction is 1.49-1.70x worse in the noise term at fixed lr mass while anti-monotone allocation could gain 1.63-1.67x. Direction-consistent, NOT an instance: probe sigma2 != gradient noise (untested)."
+ },
+ "empirical_correspondence": [
+  {
+   "id": "E1",
+   "source": "02 comparison_runs/*/logs/compare_*.jsonl eval@200",
+   "values": {
+    "baseline": 52073.18,
+    "pal-mse": 53403.15,
+    "hetero-ilp": 54332.34,
+    "hetero-ilp-sn": 52919.72
+   },
+   "verdict": "non-instance (200-step debug scale, PPL ~5e4), direction-consistent (auxiliary probe loss gives no PPL gain)"
+  },
+  {
+   "id": "E2",
+   "source": "02 comparison_runs/summary_0605_1606.json",
+   "values": {
+    "baseline": 52081.12,
+    "pal-mse": 53453.2,
+    "hetero-ilp": 54411.21,
+    "hetero-ilp-sn": 52928.93
+   },
+   "verdict": "same ordering as E1 (different run, <0.2% diff)"
+  },
+  {
+   "id": "E3",
+   "source": "02 compare_*.jsonl ilp_loss and grad_norm",
+   "values": {
+    "hetero-ilp": {
+     "ilp_first": 71829.1974,
+     "ilp_last": 2.3845,
+     "grad_max": 389788.34
+    },
+    "hetero-ilp-sn": {
+     "ilp_first": 0.0974,
+     "ilp_last": 1.7145,
+     "grad_max": 7.99
+    },
+    "pal-mse": {
+     "ilp_first": 0.1839,
+     "ilp_last": 25.4577,
+     "grad_max": 77.14
+    }
+   },
+   "verdict": "direction-consistent / instance of scale mismatch & non-stationary target; SN is a necessary guardrail"
+  },
+  {
+   "id": "E4",
+   "source": "03 logs/*/train_log.json lr trace",
+   "verdict": "REFUTES the reading that 23.06 vs 23.28 is PALR evidence: apply_palr requires step_count > warmup_steps = palr_warmup = 1000 with T=1000 => modulation never fired; lr traces match cosine-only with 8/7 param-group mix; the only difference between palr arms and hetero_pc is the warmup/decay schedule (1000-step linear ramp to full lr vs 500-step ramp + cosine to 0.1x)"
+  },
+  {
+   "id": "E5",
+   "source": "03 final val PPL",
+   "values": {
+    "baseline": 23.28,
+    "hetero_pc": 23.31,
+    "palr_linear": 23.06,
+    "palr_softplus": 23.23
+   },
+   "verdict": "non-instance; 0.9% diff from schedule, single seed, not significant (paper sec 6.4 admits)"
+  },
+  {
+   "id": "E6",
+   "source": "03 hetero_pc logs layer precisions",
+   "values": {
+    "step20_AM_over_HM": 1.00002,
+    "step520_AM_over_HM": 2.64414,
+    "step1000_AM_over_HM": 2.77139,
+    "step1000_sigma2": [
+     0.9327,
+     2.8977,
+     12.8535
+    ]
+   },
+   "verdict": "direction-consistent / non-instance: heterogeneity premise holds late in training; under ideal calibration PALR direction is 1.70x worse than uniform while anti-monotone ideal could be 1.66x better; gradient noise untested"
+  },
+  {
+   "id": "E7",
+   "source": "03 logs harmonic-vs-geometric gap",
+   "values": {
+    "L0": 1.279,
+    "L3": 1.156,
+    "L6": 1.059
+   },
+   "verdict": "non-instance (bias): direction-consistent with Proposition 4 Jensen/harmonic bias"
+  },
+  {
+   "id": "E8",
+   "source": "03 results/figures/results_summary.txt",
+   "values": {
+    "code_ood_auroc_L3": 0.9804,
+    "code_ood_auroc_L6": 0,
+    "halueval_auroc_L3": 0.4982,
+    "halueval_auroc_L6": 0.7229
+   },
+   "verdict": "direction-consistent with Proposition 3: layer ranking of probe sigma2 reverses by task => not a stable per-layer scalar signal"
+  },
+  {
+   "id": "E9",
+   "source": "04 rsi_probe/README.md probes 1-5",
+   "values": {
+    "fixed_lr_best": 0.002,
+    "probe5_effect": "<=0.05%",
+    "probe3_selfmod3_vs_fixed_B_ppl": {
+     "selfmod3": [
+      4.611,
+      4.532
+     ],
+     "fixed": [
+      4.565,
+      4.524
+     ]
+    }
+   },
+   "verdict": "direction-consistent (different backbone & signal: training-loss surprise), non-instance; supports the Conjecture necessary conditions"
+  },
+  {
+   "id": "E10",
+   "source": "02 vs 03 probe config",
+   "verdict": "accounting: N=2 vs N=3; lambda application differs (sum with 1/2 vs mean without 1/2); same clamp; cross-project numeric comparison of sigma2 not direct"
+  }
+ ],
+ "criteria_when_not_to_use": [
+  "Across-layer heterogeneity below threshold: AM/HM(sigma_hat^2) - 1 <= 2x relative bias, or sqrt(AM/HM) - 1 < minimum detectable effect (example: 03 step20 AM/HM = 1.00002-1.00011).",
+  "Identifiability correlation too low: measure per-layer gradient noise sigma_{g,l}^2 by minibatch replication and per-layer gradient signal s_l^2; compute the achievable gain ratio cos^2_w(s_hat,1)/cos^2_w(v,1) (NOT rho^2_w; see notes/43 F1); if gain_ratio * gain_oracle <= target effect, use uniform.",
+  "If measured rho > 0 with sigma_{g,l}^2 as target: the bound-optimal direction is eta proportional to 1/sigma^2 (anti-monotone); PALR-linear direction is strictly dominated by uniform at fixed lr mass (Theorem 2).",
+  "Bias-dominated: clamp upper-tail saturation (sigma2 near 54.6), harmonic-vs-arithmetic gap comparable to across-layer spread, or mean-head clearly underfit / backbone moving (probe loss still changing fast).",
+  "Time: before heterogeneity develops (03: step < ~520), or warmup covers the entire run (03: warmup=1000=T), or T below ~4x heterogeneity development time.",
+  "Stability guardrail violated: base_lr * m_max must be <= 2/L (quadratic), conservatively <= 1/L (Theorem 1); else Counterexample-1 divergence.",
+  "No institutional conflict / constant hyperparameter near-optimal (04 rsi_probe probes 1-5): zero gain expected.",
+  "Budget/seeds insufficient to detect <1% effect: no single-seed claims; pre-register decisions (04 discipline)."
+ ],
+ "predictions": [
+  {
+   "id": "P1",
+   "name": "layerwise gradient-noise vs probe sigma2 identification",
+   "falsifiable": "At 03 checkpoints (step 500, 1000, GPT-2 Small, WikiText-103), estimate sigma_{g,l}^2 (trace of covariance of layer-gradients over 8 micro-batches of 4 sequences, same effective batch 32) and s_l^2 = ||mean grad||^2 for l in {0,3,6} (better: 12 probes in a fresh short run). Prediction at least one: (a) AM/HM(sigma_g^2) >= 1.2 and Spearman(sigma_hat^2, sigma_g^2) <= 0 -> noise interpretation => PALR direction wrong; (b) Spearman significantly > 0 -> PALR still dominated by Theorem 2, optimal allocation must use measured sigma_g^2; (c) AM/HM(sigma_g^2) <= 1.1 -> uniform optimal. If instead Spearman(sigma_hat^2, s_l^2) >> 0 with Spearman(sigma_hat^2, sigma_g^2) ~ 0, the signal/headroom interpretation is supported.",
+   "minimal_design": "no training-code change; one backward pass per checkpoint with 8 micro-batch replicas; n=15 Spearman points => report bootstrap CI, pre-register.",
+   "not_run_here": true
+  },
+  {
+   "id": "P2",
+   "name": "matched-mean-lr control after fixing warmup",
+   "falsifiable": "Rerun 03 arms with palr_warmup=500 (== warmup_steps), T=2000, >=2 seeds, plus palr_linear_matched (same cosine schedule as palr_linear but multiplier fixed at the mean over modulated layers => same total lr mass S). Prediction: (i) after step 520, multipliers ~ (1.93, 3.90, 5.00) (deep layers amplified most, comonotone shape of Theorem 2); (ii) palr_linear does NOT beat palr_linear_matched (within +/-0.1 PPL seed noise); if it beats matched by >=0.2 PPL in both seeds, the noise interpretation + Theorem 2 is refuted on real LM (probe sigma2 proxies signal s_l instead); (iii) early steps (<520) modulation is flat to <1% because AM/HM~1.0001 => any early PALR gain is a total-lr effect and must be checked against matched.",
+   "minimal_design": "config-only changes and one control arm; 4 arms x 2 seeds x 2000 steps.",
+   "not_run_here": true
+  },
+  {
+   "id": "P3",
+   "name": "SNR curve gain_fraction = cos^2_w(s_hat,1)/cos^2_w(v,1) (deterministic)",
+   "falsifiable": "On the 2-layer quadratic toy, feed noisy observations s_hat = v + kappa*noise, compute grid-optimal c and gain_fraction = (E_unif - E_adapt)/(E_unif - E_oracle). Prediction (corrected, notes/43 F1): gain_fraction decreases monotonically in kappa and equals (to finite-T error) cos^2_w(s_hat,1)/cos^2_w(v,1) - NOT rho^2_w, which is refuted by an exact rational counterexample (orthogonal s_hat gives gain ratio 1445/1421 > 1). At <s_hat,1>_w = 0 (weighted centering) adaptive never beats uniform; PALR/comonotone direction has E_T >= E_unif for all kappa; c large enough that eta_2 > 2 diverges.",
+   "minimal_design": "pure stdlib Fraction; deterministic offset set {-kappa, 0, +kappa} averaged exactly; sweep kappa; record (kappa, cos2_w_ratio, gain_fraction, E_unif, E_adapt, E_oracle).",
+   "not_run_here": true
+  }
+ ],
+ "limitations": [
+  "Bound assumes stationary sigma_l^2, global L-smoothness, bounded second moment; real LMs have heavy-tailed/impulsive gradients, per-layer curvature, AdamW preconditioning (PALR multiplies AdamW lr; Adam normalization changes noise propagation).",
+  "Weighted criterion W_t is schedule-dependent; unweighted eta_min relaxation cannot certify gains; exact quantitative gains require dynamics (toy: +1.125x).",
+  "Bound is not order-preserving in boundary regime (bound-optimal allocation exact error 0.5095 vs exact-optimal uniform 0.06284).",
+  "Toy is separable quadratic with equal curvature a_1=a_2=1; unequal curvatures change numbers (not direction); eta grid 1/2000 discretization error <= 0.0005, relative effect on exact opt E_T <1%.",
+  "Probe sigma2 vs gradient noise relation is UNTESTABLE on existing 02/03 logs (only global grad_norm logged); all empirical correspondences are direction-consistent/instance of failure modes, not verification of the theory.",
+  "normalize mode has no logged runs; only elasticity upper bound (<=2) given; softplus elasticity bound structural (<1), not numerically swept.",
+  "Token-level sigma2 usage not considered; N=2 (02) vs N=3 (03) probe horizons differ and change layerwise shape; no 02 sigma2 variance log available for comparison."
+ ],
+ "checks_run": [
+  "Python 3 (C:/Users/MR/anaconda3/python.exe) stdlib scripts: parsed 03 logs/{baseline,hetero_pc,palr_linear,palr_softplus}/train_log.json and 02 comparison_runs/*/logs/compare_*.jsonl; printed lr traces, eval val_ppl, layer precisions/logvars, ilp_loss and grad_norm extremes.",
+  "fractions.Fraction exact toy computation: grid 1/2000 over eta for uniform / per-layer oracle / PALR-linear(c) / bound-optimal; exact E_T, weighted bound, budget LHS/RHS, fixed-sum noise terms; divergence c=1/2; all values embedded above.",
+  "Analytic derivations double-checked: lr identity 5e-5*(20/1000)*(8/7)=1.142857e-6 vs logged 1.14e-6; step1000 palr 5e-5*1.0*(8/7)=5.714286e-5 vs logged 5.714e-5; step1000 base 5e-5*0.1*(8/7)=5.714286e-6 vs logged 5.71e-6.",
+  "AM/HM, multipliers, elasticity, harmonic-vs-geometric ratios computed from logged precisions/logvars (deterministic).",
+  "No network, no git, no GPU, no writes outside notes/40_sigma2_palr_theory.md and results/40_sigma2_palr_theory.json."
+ ],
+ "corrections_2026_12_25": {
+  "source": "notes/43_review_w11.md (independent verification of W11)",
+  "F1": "Proposition 6 identity corrected: gain ratio = cos^2_w(s_hat,1)/cos^2_w(v,1); rho^2_w claim refuted by exact counterexample.",
+  "F2": "c=1/2 divergence E2 = 21*(3/2)^200-20, log10 = 36.5405 (draft 35.218 was leading term only).",
+  "F3": "ratio 3.228 -> 3.2275 rounding unified.",
+  "F5": "E6 citation: paper Table 1 ratio 13.4 is rounded prec ratio 1.07/0.08; exact log ratio 1.0721/0.0778 = 13.78.",
+  "F1_recheck": "counterexample s_hat=(5/3,-2/3,-1) has <s_hat,v>_w=20/9, not orthogonal; added orthogonal example s_hat=(1,-1,0) with gain ratio 5/49; identity gain ratio = cos^2_w ratio verified 34/34 by src/sigma2_fix_check.py."
+ }
+}

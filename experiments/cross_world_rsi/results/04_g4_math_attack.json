@@ -1,0 +1,836 @@
+{
+ "unit": "04_g4_math_attack",
+ "agent": "D",
+ "date_static": "2026-12-25",
+ "nature": "notes/04_g4_math_attack.md 的精确数值附件；13 只读；纯 stdlib、确定性、精确 Fraction（float 项已标注）",
+ "sources": {
+  "fixture": "results/1633_g4_c4_assumption_c.json readings.data (K_plus=55,K_minus=1,K_zero=797,X_plus=17,X_minus=0,M=853,n=200,alpha=1/20,delta=1/20) + external_data/sachs/raw/Data Files/cd3cd28.csv",
+  "c3": "results/1632_g4_c3_stability.json readings.criterion_counts (raw_3of3_stability=3, raw_3of3_min=0, informative_3of3=0, dmax0=7)",
+  "c5": "results/1634_g4_c2c5_caliber.json readings (K06=False, K07=False, L3=0; split rule A; MG strict -3/8, all9 -58/225)",
+  "rejudge": "results/1635_g4_rejudge_v3.json (5/5 DEVICE_READY_SCOPED, 0 MET)",
+  "external": "results/1418_transport_check.json worlds; results/1427_partial_id.json"
+ },
+ "n2_c4": {
+  "L_M": "49/853",
+  "L_joint": 49,
+  "alpha_sens": {
+   "1/10": {
+    "L": 53,
+    "M": "53/853"
+   },
+   "1/20": {
+    "L": 49,
+    "M": "49/853"
+   },
+   "1/40": {
+    "L": 46,
+    "M": "46/853"
+   }
+  },
+  "c_t": {
+   "0": 3,
+   "1": 3,
+   "2": 4,
+   "3": 4,
+   "4": 4,
+   "5": 5,
+   "6": 5,
+   "7": 5,
+   "8": 5,
+   "9": 6,
+   "10": 6,
+   "11": 6,
+   "12": 7,
+   "13": 7,
+   "14": 7,
+   "15": 7,
+   "16": 8,
+   "17": 8,
+   "18": 8,
+   "19": 9,
+   "20": 9,
+   "21": 9,
+   "22": 10,
+   "23": 10,
+   "24": 10,
+   "25": 10,
+   "26": 11,
+   "27": 11,
+   "28": 11,
+   "29": 12,
+   "30": 12,
+   "31": 12,
+   "32": 12,
+   "33": 13,
+   "34": 13,
+   "35": 13,
+   "36": 14,
+   "37": 14,
+   "38": 14,
+   "39": 15,
+   "40": 15,
+   "41": 15,
+   "42": 15,
+   "43": 16,
+   "44": 16,
+   "45": 16,
+   "46": 16,
+   "47": 17,
+   "48": 17,
+   "49": 17,
+   "50": 18,
+   "51": 18,
+   "52": 18,
+   "53": 18,
+   "54": 19,
+   "55": 19,
+   "56": 19,
+   "57": 20,
+   "58": 20,
+   "59": 20,
+   "60": 20,
+   "-1": 3,
+   "-10": 1,
+   "-2": 3,
+   "-3": 2,
+   "-4": 2,
+   "-5": 2,
+   "-6": 1,
+   "-7": 1,
+   "-8": 1,
+   "-9": 1
+  },
+  "coverage_viol": 0,
+  "cp1633": {
+   "L0": 0,
+   "L17": 50,
+   "U0": 11,
+   "U17": 102,
+   "certifies": false,
+   "coverage": "1-2*alpha=9/10",
+   "lower": "39/853",
+   "per_tail_alpha": "1/20",
+   "upper": "102/853",
+   "width": "63/853"
+  },
+  "cp_realloc": {
+   "1/10": {
+    "gap": 40,
+    "split": [
+     90,
+     110
+    ]
+   },
+   "1/20": {
+    "gap": 34,
+    "split": [
+     39,
+     61
+    ]
+   }
+  },
+  "fixture": {
+   "K0": 797,
+   "Km": 1,
+   "Kp": 55,
+   "M": 853,
+   "Xm": 0,
+   "Xp": 17,
+   "d42": "13/17060",
+   "d43": "7/17060",
+   "dU853": "54/853",
+   "delta": "1/20",
+   "gap_needed": 43,
+   "n": 200
+  },
+  "margin": "127/17060",
+  "min_n": {
+   "first": {
+    "L": 43,
+    "Xp": 15,
+    "n": 195
+   },
+   "tail": [
+    {
+     "L": 43,
+     "Xp": 15,
+     "n": 195
+    },
+    {
+     "L": 46,
+     "Xp": 16,
+     "n": 196
+    },
+    {
+     "L": 46,
+     "Xp": 16,
+     "n": 197
+    },
+    {
+     "L": 50,
+     "Xp": 17,
+     "n": 198
+    },
+    {
+     "L": 49,
+     "Xp": 17,
+     "n": 199
+    },
+    {
+     "L": 49,
+     "Xp": 17,
+     "n": 200
+    }
+   ]
+  },
+  "q": {
+   "48": {
+    "f": "306754956952886508649598324418146113346657254958288277842571/8321804044063968661752981421099185321208182111744545259445021",
+    "k": 0,
+    "x": 0.036861593
+   },
+   "49": {
+    "f": "373264595466764166822662104903653229436644059167254598186571/8321804044063968661752981421099185321208182111744545259445021",
+    "k": 0,
+    "x": 0.044853807
+   },
+   "50": {
+    "f": "30119388982987298319916739251760665451806183442172311012206257/557560870952285900337449755213645416520948201486884532382816407",
+    "k": 0,
+    "x": 0.054019912
+   }
+  },
+  "verify1633": {
+   "n243": {
+    "Lxm": 0,
+    "Lxp": 51,
+    "Uxm": 8,
+    "Uxp": 95,
+    "lower": "43/853",
+    "upper": "95/853"
+   },
+   "n324": {
+    "Lxm": 0,
+    "Lxp": 60,
+    "Uxm": 6,
+    "Uxp": 96,
+    "lower": "54/853",
+    "upper": "96/853"
+   }
+  },
+  "classical": {
+   "chebyshev_eps_sigma_sqrtV": 0.08819,
+   "empbernstein_lb_R2": -0.05507,
+   "hoeffding_lb_R2": -0.088082,
+   "mean": "17/200",
+   "note": "float; iid",
+   "var": "3111/40000"
+  },
+  "iid_joint": {
+   "L": 46,
+   "L_M": "46/853",
+   "note": "sup over pi- attained at pi-=0; exact tail = P(Bin(200,t/853)>=17); grid 4000/20000",
+   "sup_t46_at_u0": "676855846607464948980363349953208028627512434618517184663278125458412424097345645544772172666854572179328889248269237796637809299453619074086817078948507709650876673729807215358663295754478337613730035995259464656449446506356245769110987223624169666452207217981937300445836195510824252166389345773375763330407021905212577056918555930104111968130179746802816084409286901423116242895309336773363230913441942528063163646037555502791138489947517948745235161975555591798618774276773260805491777299269463677426610218721538036899648252605557849728353249025158201854764441310028019789935411200/15481257470689005637594854656899034086710854291136965107337949141804939239036053993420301407348957209881534026419829128863920568681682618897062770460479263135082779901582078699222011322551512282941993223364763611165782213027745653145985828051784479245153073764379959096865709956991697191063472233545191712953570635376856782611643070540659860896738471358281609841553242783561935718202417288904595501653076740084146216296168616303855393065361180119445296826089427023255302760565402255267705146613708228308576932003292729319121533674785086808081974178598839013425171480794334080087774684001",
+   "sup_t46_u0_float": 0.043720986,
+   "sup_t47_at_u0": "797374223573823117867114206846293144676855775914012761188420068963916293489413913158011575119675165944913477245154953108249918579904323307298785352265637154622768351602498695874526126592723419600835680406060165961313573671618035398107091058068279167818339910938121142230139807211424757777196460012283399126693124235982605663702947926728916822959136701827699579178322615459821945677873928976233196251786233448748379350098711600679446740892400675540386653987562975819848383214436436706888469052909680014980368055044030029536899692888478753667939753001218807031178017974665683247436882785/15481257470689005637594854656899034086710854291136965107337949141804939239036053993420301407348957209881534026419829128863920568681682618897062770460479263135082779901582078699222011322551512282941993223364763611165782213027745653145985828051784479245153073764379959096865709956991697191063472233545191712953570635376856782611643070540659860896738471358281609841553242783561935718202417288904595501653076740084146216296168616303855393065361180119445296826089427023255302760565402255267705146613708228308576932003292729319121533674785086808081974178598839013425171480794334080087774684001",
+   "sup_t47_u0_float": 0.051505779
+  },
+  "iid_sep_binom_cp": {
+   "budget_1_20_best_a1": 0.0279,
+   "budget_1_20_best_gap": 0.032088,
+   "note": "float",
+   "per_tail_1_20": {
+    "L17": 0.054883,
+    "U0": 0.014867,
+    "gap": 0.040016
+   }
+  }
+ },
+ "n1_c3": {
+  "ba_convention": "one class absent => BA := 1/2 (chance), flagged; only benign cells can be informative wins",
+  "ba_wins": {
+   "A": {
+    "vs_new": {
+     "lose": 0,
+     "tie": 2,
+     "win": 1
+    },
+    "vs_old": {
+     "lose": 1,
+     "tie": 1,
+     "win": 1
+    }
+   },
+   "icam2": {
+    "vs_new": {
+     "lose": 0,
+     "tie": 3,
+     "win": 0
+    },
+    "vs_old": {
+     "lose": 1,
+     "tie": 1,
+     "win": 1
+    }
+   },
+   "icam2_aktinhib": {
+    "vs_new": {
+     "lose": 0,
+     "tie": 3,
+     "win": 0
+    },
+    "vs_old": {
+     "lose": 1,
+     "tie": 1,
+     "win": 1
+    }
+   }
+  },
+  "cells": [
+   {
+    "BA": "45/98",
+    "U": "9/10",
+    "arm": "old",
+    "benign": true,
+    "fam": "A",
+    "ho": "F1_aktinhib",
+    "p_prior": "1/50",
+    "quad": [
+     0,
+     16,
+     4,
+     180
+    ]
+   },
+   {
+    "BA": "195/392",
+    "U": "39/40",
+    "arm": "new",
+    "benign": true,
+    "fam": "A",
+    "ho": "F1_aktinhib",
+    "p_prior": "1/50",
+    "quad": [
+     0,
+     1,
+     4,
+     195
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "99/100",
+    "arm": "learn",
+    "benign": true,
+    "fam": "A",
+    "ho": "F1_aktinhib",
+    "p_prior": "1/100",
+    "quad": [
+     0,
+     0,
+     2,
+     198
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "2/25",
+    "arm": "old",
+    "benign": false,
+    "fam": "A",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     184,
+     0,
+     16
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "11/50",
+    "arm": "new",
+    "benign": false,
+    "fam": "A",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     156,
+     0,
+     44
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "29/100",
+    "arm": "learn",
+    "benign": false,
+    "fam": "A",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     142,
+     0,
+     58
+    ]
+   },
+   {
+    "BA": "212/403",
+    "U": "4/5",
+    "arm": "old",
+    "benign": true,
+    "fam": "A",
+    "ho": "F3_pma",
+    "p_prior": "31/200",
+    "quad": [
+     4,
+     13,
+     27,
+     156
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "87/100",
+    "arm": "new",
+    "benign": true,
+    "fam": "A",
+    "ho": "F3_pma",
+    "p_prior": "13/100",
+    "quad": [
+     0,
+     0,
+     26,
+     174
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "19/20",
+    "arm": "learn",
+    "benign": true,
+    "fam": "A",
+    "ho": "F3_pma",
+    "p_prior": "1/20",
+    "quad": [
+     0,
+     0,
+     10,
+     190
+    ]
+   },
+   {
+    "BA": "45/98",
+    "U": "9/10",
+    "arm": "old",
+    "benign": true,
+    "fam": "icam2",
+    "ho": "F1_aktinhib",
+    "p_prior": "1/50",
+    "quad": [
+     0,
+     16,
+     4,
+     180
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "49/50",
+    "arm": "new",
+    "benign": true,
+    "fam": "icam2",
+    "ho": "F1_aktinhib",
+    "p_prior": "1/50",
+    "quad": [
+     0,
+     0,
+     4,
+     196
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "197/200",
+    "arm": "learn",
+    "benign": true,
+    "fam": "icam2",
+    "ho": "F1_aktinhib",
+    "p_prior": "3/200",
+    "quad": [
+     0,
+     0,
+     3,
+     197
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "2/25",
+    "arm": "old",
+    "benign": false,
+    "fam": "icam2",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     184,
+     0,
+     16
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "57/200",
+    "arm": "new",
+    "benign": false,
+    "fam": "icam2",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     143,
+     0,
+     57
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "29/100",
+    "arm": "learn",
+    "benign": false,
+    "fam": "icam2",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     142,
+     0,
+     58
+    ]
+   },
+   {
+    "BA": "212/403",
+    "U": "4/5",
+    "arm": "old",
+    "benign": true,
+    "fam": "icam2",
+    "ho": "F3_pma",
+    "p_prior": "31/200",
+    "quad": [
+     4,
+     13,
+     27,
+     156
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "169/200",
+    "arm": "new",
+    "benign": true,
+    "fam": "icam2",
+    "ho": "F3_pma",
+    "p_prior": "31/200",
+    "quad": [
+     0,
+     0,
+     31,
+     169
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "91/100",
+    "arm": "learn",
+    "benign": true,
+    "fam": "icam2",
+    "ho": "F3_pma",
+    "p_prior": "9/100",
+    "quad": [
+     0,
+     0,
+     18,
+     182
+    ]
+   },
+   {
+    "BA": "45/98",
+    "U": "9/10",
+    "arm": "old",
+    "benign": true,
+    "fam": "icam2_aktinhib",
+    "ho": "F1_aktinhib",
+    "p_prior": "1/50",
+    "quad": [
+     0,
+     16,
+     4,
+     180
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "197/200",
+    "arm": "new",
+    "benign": true,
+    "fam": "icam2_aktinhib",
+    "ho": "F1_aktinhib",
+    "p_prior": "3/200",
+    "quad": [
+     0,
+     0,
+     3,
+     197
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "1",
+    "arm": "learn",
+    "benign": false,
+    "fam": "icam2_aktinhib",
+    "ho": "F1_aktinhib",
+    "p_prior": "0",
+    "quad": [
+     0,
+     0,
+     0,
+     200
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "2/25",
+    "arm": "old",
+    "benign": false,
+    "fam": "icam2_aktinhib",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     184,
+     0,
+     16
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "77/200",
+    "arm": "new",
+    "benign": false,
+    "fam": "icam2_aktinhib",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     123,
+     0,
+     77
+    ]
+   },
+   {
+    "BA": "1/2 (chance convention)",
+    "U": "83/200",
+    "arm": "learn",
+    "benign": false,
+    "fam": "icam2_aktinhib",
+    "ho": "F2_u0126",
+    "p_prior": "0",
+    "quad": [
+     0,
+     117,
+     0,
+     83
+    ]
+   },
+   {
+    "BA": "212/403",
+    "U": "4/5",
+    "arm": "old",
+    "benign": true,
+    "fam": "icam2_aktinhib",
+    "ho": "F3_pma",
+    "p_prior": "31/200",
+    "quad": [
+     4,
+     13,
+     27,
+     156
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "22/25",
+    "arm": "new",
+    "benign": true,
+    "fam": "icam2_aktinhib",
+    "ho": "F3_pma",
+    "p_prior": "3/25",
+    "quad": [
+     0,
+     0,
+     24,
+     176
+    ]
+   },
+   {
+    "BA": "1/2",
+    "U": "49/50",
+    "arm": "learn",
+    "benign": true,
+    "fam": "icam2_aktinhib",
+    "ho": "F3_pma",
+    "p_prior": "1/50",
+    "quad": [
+     0,
+     0,
+     4,
+     196
+    ]
+   }
+  ],
+  "identity": "U = p*TPR + (1-p)*TNR, p=(a+c)/n; BA=(TPR+TNR)/2"
+ },
+ "n3_c2": {
+  "external_worlds_1418": [
+   {
+    "cols": [
+     "data_id",
+     "treat",
+     "age",
+     "educ",
+     "black",
+     "hisp",
+     "marr",
+     "nodegree",
+     "re74",
+     "re75",
+     "re78"
+    ],
+    "has_Mek_Erk": false,
+    "n_rows": 445,
+    "name": "nsw_mixtape"
+   },
+   {
+    "cols": [
+     "data_id",
+     "treat",
+     "age",
+     "educ",
+     "black",
+     "hisp",
+     "marr",
+     "nodegree",
+     "re74",
+     "re75",
+     "re78"
+    ],
+    "has_Mek_Erk": false,
+    "n_rows": 15992,
+    "name": "cps_mixtape"
+   },
+   {
+    "cols": [
+     "villnum",
+     "got",
+     "distvct",
+     "tinc",
+     "any",
+     "age",
+     "hiv2004"
+    ],
+    "has_Mek_Erk": false,
+    "n_rows": 4820,
+    "name": "thornton_hiv"
+   },
+   {
+    "cols": [
+     "A",
+     "S",
+     "T",
+     "L",
+     "B",
+     "E",
+     "X",
+     "D"
+    ],
+    "has_Mek_Erk": false,
+    "n_rows": 5000,
+    "name": "asia"
+   }
+  ],
+  "sachs_csv_count": 14,
+  "sachs_csv_files": [
+   "b2camp.csv",
+   "cd3cd28.csv",
+   "cd3cd28_aktinhib.csv",
+   "cd3cd28_g0076.csv",
+   "cd3cd28_icam2.csv",
+   "cd3cd28_ly.csv",
+   "cd3cd28_psitect.csv",
+   "cd3cd28_u0126.csv",
+   "cd3cd28icam2_aktinhib.csv",
+   "cd3cd28icam2_g0076.csv",
+   "cd3cd28icam2_ly.csv",
+   "cd3cd28icam2_psit.csv",
+   "cd3cd28icam2_u0126.csv",
+   "pma.csv"
+  ],
+  "verdict": "0/4 external worlds carry the Mek/Erk U interface (1634 K07); 14 sachs files are one experiment (1634 K06 false); cannot reach >=3 same-interface independent families on disk",
+  "worlds_1418": [
+   "W1_nsw_to_cps",
+   "W2_asia_E_stratum",
+   "W3_nsw_iid_parity_split",
+   "W4a_thornton_young_to_old",
+   "W4b_thornton_any_strata"
+  ]
+ },
+ "n4_n5": {
+  "n4_c1": {
+   "observed": "same_start 16/16 ok; A-B: REF 1/100, H1 1/40, H2 -13/200, H3 -3/100 (2正2负); holdout pairs 3/9 (strict 2/6); proposer 手写",
+   "minimal_prereg": [
+    "new proposer 必须学习型（候选生成/排序由历史候选与接受/拒绝反馈驱动，绝非固定表或手写函数）",
+    "同起点/同可见信息/同预算/同评价器（沿 1623 order_agnostic hash 校验）",
+    "预注册：≥3 个独立留出族上 old/new 交换臂的胜率 > 2/3（严格留出 6 对中 ≥5 胜）且差值为正、方向稳定（不随 tiebreak/族翻转）",
+    "预注册失败条件：任一族显著负迁移即判负"
+   ]
+  },
+  "n5_c5": {
+   "convention": "A = 候选层比例 (m_g-k_g)/m_g（G4-C5-SPLIT-RULE-A-v1），C 作共同主要敏感性，B 仅作反例",
+   "open_status": "唯一真分账 OPEN（三规则产品份额两两不同：G3 8/27,8/9,46/105; G5 4/15,4/5,69/175）",
+   "mg_definition": "修改器留出增益 = 交换臂在留出评估族上的 U 差均值（分母 |H_strict|=6 / 全 9 对=9）",
+   "mg_observed": "strict -3/8；全9对 -58/225；正 3/9（strict 2/6）",
+   "minimal_prereg": [
+    "把规则 A 写入预注册并登记为约定（不是真值）；C 作共同敏感性、B 作反例",
+    "把修改器留出增益写成独立一栏，并预注册 MG>0 且稳定为判据 5 通过的必要附加条件",
+    "产品增益账（CumU 等）与修改器增益账分列，不得互替"
+   ]
+  },
+  "priority": {
+   "most_likely_first_MET": "判据4（若采纳 N2 的预注册随机锚点设计 + 联合超几何检验：n=200 即可给 1-1/20 单侧下界 49/853 > delta，不需等 n≥243）",
+   "why": "判据4 的统计片不依赖修改器质量（其余 4 条都依赖胜出/分账/数据）；联合检验把不确定性片从 34-40/853 提到 49/853，且已对全参数校验覆盖 0 违例",
+   "caveat": "判据4 字面还含「独立重复运行」；须预注册真正随机化的锚点抽取（SRSWOR）与重复次数，否则仍是条件于被拒的前提 C",
+   "next_best": "判据5（选 A 约定 + 补 MG 定义与预注册门槛）——但 MG 现为负；判据3/2/1 分别被退化、无数据、proposer 手写卡住"
+  }
+ },
+ "revision_v1": {
+  "review": "notes/12_review_d.md",
+  "verdict": "PASS_WITH_FIXES",
+  "fixes": [
+   "N-D1 model-qualified every L/M claim (conditional on SRSWOR / iid)",
+   "N-D2 legal domain D_t=[max(0,-t), floor((M-t)/2)] with K0>=0",
+   "N-D3 boundary-term monotonicity argument for c_t + L=-M convention when X-=0 but no t qualifies",
+   "N-D4 A==0 => a=b=0, c=p*n, d=(1-p)*n",
+   "N-D5 U satisfies (M2), violates (M1); (0,0,0,200) not an (M2) counterexample",
+   "N-D6 chance scale unified (BA 1/2; kappa/MCC/Youden 0); (M5) reduced to affine/monotone family of BA",
+   "N-D7 new section 1.8: route A as new pre-registration unit; five remaining items for criterion 4 MET"
+  ],
+  "domain_note": "sup in c_t is over K- in D_t = {K- in Z: max(0,-t) <= K- <= floor((M-t)/2)} (K+=K-+t>=0, K0=M-t-2K->=0)",
+  "c_t_monotone_checked": "t in [-30,120] monotone (V1 recheck); coverage t in [-5,79] x K- in [0,120]: 10270 pairs, 0 violations, max 0.041896 at t=74,K-=0 (V1)",
+  "numeric_values_unchanged": true
+ }
+}
