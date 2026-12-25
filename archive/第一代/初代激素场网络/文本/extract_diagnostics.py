@@ -3,7 +3,7 @@ import sys
 import os
 
 # Add model path
-sys.path.insert(0, r'C:\Users\MR\Desktop\Kimi_Agent_模型评估\hormonic_v3')
+sys.path.insert(0, r'C:\Users\MR\Desktop\hormonic_v3')
 
 def extract_diagnostics(checkpoint_path):
     """Extract neuromodulation diagnostics from checkpoint"""
@@ -82,9 +82,9 @@ def extract_diagnostics(checkpoint_path):
 if __name__ == "__main__":
     # Check common checkpoint locations
     checkpoint_paths = [
-        r'C:\Users\MR\Desktop\Kimi_Agent_模型评估\hormonic_v3\checkpoints\best.pt',
-        r'C:\Users\MR\Desktop\Kimi_Agent_模型评估\hormonic_v3\checkpoints\latest.pt',
-        r'C:\Users\MR\Desktop\Kimi_Agent_模型评估\hormonic_v3\checkpoints\epoch_22.pt',
+        r'C:\Users\MR\Desktop\hormonic_v3\checkpoints\best.pt',
+        r'C:\Users\MR\Desktop\hormonic_v3\checkpoints\latest.pt',
+        r'C:\Users\MR\Desktop\hormonic_v3\checkpoints\epoch_22.pt',
     ]
     
     for path in checkpoint_paths:

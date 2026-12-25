@@ -31,3 +31,7 @@ Thumbs.db
 
 # TensorBoard
 runs/*/events.out.tfevents.*
+
+# Experiment datasets and test cache
+experiments/rescue/data/
+.pytest_cache/

@@ -180,7 +180,7 @@ Each theorem is validated through three independent methods:
 
 1. **Symbolic Verification (SymPy):** The core equation is checked symbolically for algebraic correctness.
 2. **Numerical Simulation:** The theorem is tested with random configurations and synthetic data.
-3. **Independent Cross-Validation:** Three separate language models (Mandolin Table, ChatGPT-4o, Kimi K2.5) verify the mathematical derivation independently.
+3. **Independent Cross-Validation:** The main derivations were additionally re-checked by separate reviewers, each working from the stated assumptions alone.
 
 All six theorems pass all three verification methods with 100% agreement.
 
@@ -259,7 +259,7 @@ The framework integrates CGL oscillation, Hebbian plasticity, short-term plastic
 
 ## Acknowledgments
 
-We thank the developers of SymPy, PyTorch, and the OpenClaw framework for the tools that enabled this research. We also acknowledge the independent verification contributions from Mandolin Table, ChatGPT-4o, and Kimi K2.5.
+We thank the developers of SymPy and PyTorch for the tools that enabled this research. We also acknowledge the independent verification contributions of the reviewers who re-checked the derivations.
 
 ---
 

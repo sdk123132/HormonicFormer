@@ -1,56 +1,57 @@
 # HormonicFormer: A Field-Theoretic Neural Framework (Abandoned)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Status: Open Discussion](https://img.shields.io/badge/Status-Open%20Discussion-green.svg)]()
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Status: Archived / Open Discussion](https://img.shields.io/badge/Status-Archived%20%2F%20Open%20Discussion-lightgrey.svg)]()
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
-> **Status: 🔓 OPEN FOR DISCUSSION** — A failed experiment in deriving neural architectures from physics. Published as a community puzzle: *Can you fix it?*
+> **状态**：已停止主动开发（2026-06）。仓库保留为公开失败案例、理论笔记与可复现的对照实验记录。
+> **最后校订**：2026-12-24（README 重写：说明可复现性边界、并入 2026-09-30 的目录校订、补入社区实验结论与新挑战规则）。
 
-**🔥 开放性探讨邀请**
-- 6个定理全部验证，但模型性能崩了（PPL 805 vs GPT-2的18）
-- 问题已定位，但作者放弃继续投入
-- **邀请社区一起探讨**：这个架构还有救吗？
-- 适合方向：架构改良、任务适配、理论分析
+## 先读这一段：仓库当前的真实状态
+
+**1. 主树里能直接运行的模型是视觉分类模型，不是语言模型。**
+- `src/v1/hormonic_v6_fix/` 的 `HormonicFormer` 以 `patch_embed(images)` 开始，`config.yaml` 的数据集是 `fashion_mnist`，`scripts/train.py` 是图像分类训练脚本。
+- 每个 `HormonicBlock` 内部仍含标准缩放点积注意力 `FieldAttention`（`models/hormonicformer_v3.py:282`，无 causal mask）；Hebbian 的 `G` 矩阵在 forward 中只取对角线 `G_mask.diag()` 做 0.1 倍缩放（第 400 行），非对角连接不参与 token 混合；扩散项系数 `D0·dt·n_steps ≈ 4e-4`。
+- 因此“用场动力学替代 self-attention”只是最初的设计意图，**不是当前代码的事实**。
+- `src/v2/` 是 CIFAR-10 / MLM 阶段的尝试代码。
+
+**2. “WikiText-103 PPL 805 vs GPT-2 18”等语言实验数字无法由当前主树代码复现。**
+- `archive/研究论文数据/experiment1_*.py` 里的 WikiText 脚本（包括名为 `HormonicFormerLM`、`SimpleLM` 的）实际都是 `nn.TransformerEncoderLayer` 包装，并非 HormonicFormer。
+- `docs/HormonicFormer_完整数据汇总.txt` 记载 805 来自 “Run 4: Pure CGL, n_steps=1”，对应的可运行代码不在仓库中。
+- GPT-2 的 PPL 18 是预训练模型、且规模/数据/分词条件不同，不能当作同条件对照。
+
+**3. “把 WikiText-103 PPL 降到 100 以下请喝咖啡”的旧挑战已作废。**
+- PR #1 中**不含任何训练的纯计数插值基线**已经达到验证 79.57 / 测试 75.42，门槛可被 n-gram 直接跨过（见下文“社区挑战（2026-12 修订）”）。
+
+**4. 2026-12-24 的社区实验：PR #1（by @SunXT-0719）与本仓库独立复测（`experiments/rescue/`）**
+- **PR #1**（[#1](https://github.com/sdk123132/HormonicFormer/pull/1)）：在历史长度方向做 CGL 扩散的可学习分布混合，WikiText-103 raw v1 / GPT-2 词表，3 种子，验证 PPL 49.22 ± 0.10、测试 44.83 ± 0.07。它**没有重训原 12 层模型**，改动全部隔离在 `experiments/order_field/`；它验证的是“可学习的长度轴分布重加权 + 局部 cache”这一混合方案，不能与原报告的 ~805 直接对比。
+- **独立复测**（`experiments/rescue/`，完整报告见 [REPORT.md](experiments/rescue/REPORT.md)）：字符级 WikiText-2 / tinyshakespeare，0.86–1.20M 参数、严格因果、参数匹配对照、2 个种子。
+
+| 轮次 | 候选 | 结果 |
+|---|---|---|
+| 第 1 轮 | 局部因果 CGL 混合器（无注意力） | 4.289 vs 参数匹配卷积 4.224，慢约 10× → 不通过 |
+| 第 2 轮 A | 空洞（步长 1..128）因果 CGL | 崩溃到 PPL 9.233（同结构空洞卷积 4.327）→ 不通过 |
+| 第 2 轮 B | CGL 场门控的 Hebbian 快权（门控线性注意力） | 固定 4000 步好 3.58%（两 seed 一致）；等算力 13000 步对照 4.141 反超 4.267 → 不通过 |
+
+结论：在该规模下，CGL 场动力学没有超出“门控局部卷积 / 门控线性注意力”的独立贡献；Theorem 4 的稳态等价在有限 8–10 步内无法兑现。详见 [experiments/rescue/REPORT.md](experiments/rescue/REPORT.md)。
 
 ---
 
 ## What Is This?
 
-**HormonicFormer** is an experimental neural sequence model derived from the **Complex Ginzburg-Landau (CGL) field equation** — a reaction-diffusion PDE from non-equilibrium physics. Instead of empirically designing attention mechanisms, we attempted to derive a neural architecture from first principles of field theory.
+**HormonicFormer** is an experimental neural framework inspired by the **Complex Ginzburg-Landau (CGL) field equation** — a reaction-diffusion PDE from non-equilibrium physics. The original intent was to derive sequence-mixing / plasticity mechanisms from field theory instead of designing attention empirically:
 
-The core idea: replace self-attention with **oscillatory field dynamics**, where:
-- **Phase** encodes positional/relational information
-- **Amplitude** encodes feature magnitude  
-- **Diffusion (∇²)** provides O(S) local connectivity
-- **Hebbian plasticity** provides adaptive long-range connectivity
-- **Neuromodulation** provides global state-dependent modulation
+- **Phase** encodes positional / relational information
+- **Amplitude** encodes feature magnitude
+- **Diffusion (∇²)** provides local connectivity
+- **Hebbian plasticity** was intended for adaptive long-range connectivity
+- **Neuromodulation** was intended for global state-dependent modulation
 
-## Why It Failed
+（上述为设计意图；代码实际实现与意图的差距见开头“真实状态”。）
 
-Despite proving 6 theoretical properties and achieving elegant mathematical results, the architecture **could not compete on real-world tasks**:
+## 理论结果（Theorems，历史存档）
 
-| Task | HormonicFormer | Baseline | Verdict |
-|------|---------------|----------|---------|
-| WikiText-103 LM | PPL 805 | GPT-2: PPL 18 | ❌ 45× worse |
-| CIFAR-10 | 35.08% | ResNet: 95%+ | ❌ Unusable |
-| Adding Problem (LRA) | ~50% | Transformer: 99%+ | ❌ Random chance |
-| Copy Task (S=64) | 100% ✓ | Transformer: 100% | ⚠️ Parity, 3× slower |
-| Char LM (tiny) | PPL 5.68 | — | ✓ Works on toy scale |
-
-**Possible causes of failure:**
-
-1. **⚠️ Platform limitation** — Only tested on RTX 5070 (12GB) and Hygon DCU. Never tested on A100/H100/TPU.
-2. **Architecture-task mismatch** — CGL dynamics suit oscillatory/continuous data, not discrete token prediction
-3. **Hebbian update too slow** — η=10⁻³ can't keep up with gradient descent
-4. **Hyperparameter explosion** — CGL (α,β,D) × Hebbian (θ_c, η+, η-) × Neuromod (da, cb) = nightmare to tune
-5. **O(S²) Hebbian matrix** — The G matrix that was supposed to replace attention has the same memory cost
-6. **Implementation overhead** — 1.5× faster in theory, 3× slower in practice (Python loops, no CUDA kernels)
-
-> **关键疑问**：PPL 805 是因为架构不行，还是因为5070显存不够、只能用极小batch size导致的优化困难？
-
-## What Worked (Theoretically)
-
-Six provable properties, all validated via SymPy + numerical simulation:
+Six properties were derived and checked with SymPy / numerical simulation（脚本在 `archive/研究论文数据/`，如 `sympy_symbolic_verification.py`、`theorem1_alpha_sweep.py` … `theorem6_sensitivity_analysis.py`）：
 
 1. **Theorem 1**: CGL limit-cycle attractor exists with capacity controlled by r* = √(α/β)
 2. **Theorem 2**: Hebbian G matrix converges spectrally to data covariance
@@ -59,227 +60,134 @@ Six provable properties, all validated via SymPy + numerical simulation:
 5. **Theorem 5**: Rotation invariance of learned representations
 6. **Theorem 6**: Approximate identifiability under parameter perturbation
 
-The theory is beautiful. The practice is not.
+注意：这些是理论/数值层面的验证，不等于模型在语言或视觉任务上有效。Theorem 4 只在**稳态**成立，而实际前向只有 8–10 个宏观步，远未到稳态。
 
-## Project Structure
+## 历史实验结果（仅存档，当前主树无法直接复现）
 
-```
-├── 论文草稿/
-│   ├── HormonicFormer_论文草稿.md          # Full paper draft (English)
-│   ├── hormonic_v7r3_complete.txt          # Complete theory document
-│   ├── theory_v2_content.txt               # Theoretical framework v2
-│   └── 方案B_HormonicFormer_论文规划.txt    # Paper plan (Chinese)
-│
-├── 第一版/                                  # Phase 1: Initial implementation
-│   ├── hormonic_v6_fix/                    # v6 codebase (DCU cluster)
-│   │   ├── models/hormonicformer_v3.py     # Core model (40KB)
-│   │   ├── field/laplacian_dft.py          # DFT-based Laplacian
-│   │   └── scripts/train.py               # Training script
-│   │
-│   ├── 超算运行产出/文本/                    # HPC outputs (logs & reports)
-│   └── 超算运行产出/视觉/                    # Visual experiments (CIFAR-10)
-│
-├── 第二版/                                  # Phase 2: CIFAR-10 & MLM attempts
-│   ├── run_phase0.py                       # Sanity check experiments
-│   ├── run_phase1_cifar10.py               # CIFAR-10 training (failed)
-│   ├── run_phase2_mlm.py                   # Masked LM (marginal)
-│   └── data/                               # CIFAR-10, WikiText-2
-│
-├── 研究论文数据/                             # Phase 3: Theorem validation
-│   ├── theorem1_alpha_sweep.py             # Limit cycle validation
-│   ├── theorem2_spectral_alignment.py      # Hebbian convergence
-│   ├── theorem3_spectral.py                # Phase transition
-│   ├── theorem4_softmax_validation.py      # Attention equivalence
-│   ├── theorem5c_rotation_invariance.py    # Rotation invariance
-│   ├── theorem6_sensitivity_analysis.py    # Identifiability
-│   ├── experiment1_wikitext103.py          # WikiText-103 (failed)
-│   ├── adding_problem.py                   # LRA Adding Problem (failed)
-│   └── *.json                              # All experimental results
-│
-└── sympy_output.txt                        # Symbolic verification results
-```
+> 以下数字来自 2026-06 之前的实验记录（`docs/HormonicFormer_完整数据汇总.txt`、`archive/` 下的日志与 JSON），不是当前代码的基线，且多数不是同条件对照。
 
-## Key Experimental Results
+| Task | HormonicFormer（历史记录） | 当时对照 | 备注 |
+|------|----------------------|----------|------|
+| WikiText-103 LM | PPL ~805 | GPT-2: PPL ~18 | 805 对应 “Run 4: Pure CGL, n_steps=1”，可运行代码不在主树；GPT-2 为预训练模型，非同条件 |
+| CIFAR-10 | 35.08% | ResNet: 95%+ | 历史记录 |
+| Adding Problem (LRA) | ~50% | Transformer: 99%+ | 接近随机猜测 |
+| Copy Task (S=64) | 100% | Transformer: 100% | 打平，约 3× 慢 |
+| Char LM (tiny) | PPL 5.68 | — | 玩具规模 |
 
-### Ablation Study (Copy Task, S=64, 3 epochs)
+**Ablation（Copy Task, S=64, 3 epochs，历史记录）**
 
-| Component Removed | Accuracy | Δ vs Full | Conclusion |
-|-------------------|----------|-----------|------------|
-| Full Model | 61.1% | baseline | — |
-| **No CGL Reaction (dt=0)** | **25.9%** | **-35.2%** | **Critical component** |
-| No Diffusion | 62.2% | +1.1% | Dispensable |
-| No Hebbian | 75.2% | +14.1% | Harmful in short training |
-| No E/I Balance | 71.3% | +10.2% | Dispensable |
-| No Cross-Frequency | 78.6% | +17.5% | Dispensable |
+| Component Removed | Accuracy | Δ vs Full |
+|-------------------|----------|-----------|
+| Full Model | 61.1% | — |
+| No CGL Reaction (dt=0) | 25.9% | −35.2% |
+| No Diffusion | 62.2% | +1.1% |
+| No Hebbian | 75.2% | +14.1% |
+| No E/I Balance | 71.3% | +10.2% |
+| No Cross-Frequency | 78.6% | +17.5% |
 
-**Key finding:** Only the CGL reaction term (α·ψ − β|ψ|²ψ) is essential. All bio-inspired add-ons (Hebbian, neuromodulation, STP) actually hurt performance on standard tasks.
+**Hebbian warmup（历史记录，玩具 char LM）**：No Hebbian 5.68 / Always-on 6.23 / Hebbian Warmup（full → decay → off）3.42。未在正规规模复测。
 
-### Hebbian Warmup Discovery
+**Complexity scaling（历史记录）**：S=128..1024 时 HormonicFormer 比当时写的 Transformer++ 快约 1.46–1.50×。
+注意：前向里非对角 `G` 未参与计算，这一测量不代表“Hebbian 矩阵替代注意力”的效率优势。
 
-The one genuinely interesting finding: a "Hebbian warmup" schedule (full → decay → off) improves Char LM by 65% PPL reduction compared to always-on Hebbian:
-
-| Strategy | Final PPL |
-|----------|-----------|
-| No Hebbian | 5.68 |
-| Always-on Hebbian | 6.23 |
-| **Hebbian Warmup** | **3.42** |
-
-This mirrors the "critical period" in neurodevelopment — plasticity helps early but must be reduced later for stability.
-
-### Complexity Scaling
-
-| Model | S=128 | S=256 | S=512 | S=1024 | Exponent |
-|-------|-------|-------|-------|--------|----------|
-| HormonicFormer | 14.4ms | 29.1ms | 61.4ms | 135.8ms | p=1.08 |
-| Transformer++ | 21.6ms | 43.3ms | 91.6ms | 197.7ms | p=1.07 |
-| **Speedup** | **1.50×** | **1.49×** | **1.49×** | **1.46×** | — |
-
-The O(S) diffusion step does give a real 1.5× throughput advantage — but this is meaningless when the model produces garbage outputs.
-
-## Lessons Learned
-
-1. **Beautiful math ≠ good engineering.** All 6 theorems are correct. The model still sucks at language.
-
-2. **Beware the toy task trap.** 100% on Copy Task means nothing when WikiText-103 PPL is 805.
-
-3. **Bio-inspiration is seductive but dangerous.** Hebbian learning, neuromodulation, STP — each sounds compelling in isolation. Together they create an untunable mess.
-
-4. **Complexity budget matters.** If your "O(S) alternative to attention" needs an S² Hebbian matrix anyway, you've gained nothing.
-
-5. **Don't mistake theoretical beauty for practical utility.** The CGL ↔ softmax equivalence (Theorem 4) is mathematically elegant, but it only holds at steady state — a condition never reached in real sequence processing.
-
-6. **Know when to stop.** This project consumed ~3 weeks of full-time work across two phases (HPC cluster + local GPU). The sunk cost fallacy is real.
-
-## Requirements
+## Project Structure（实际布局，2026-12-24 核对）
 
 ```
-torch >= 2.0
-numpy
-scipy (for SymPy verification)
-sympy (for theorem verification)
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── docs/                                   # 论文草稿、理论全文、验证报告与数据汇总
+│   ├── HormonicFormer_论文草稿.md
+│   ├── hormonic_v7r3_complete.txt
+│   ├── theory_v2_content.txt
+│   ├── 论文B_HormonicFormer_完整规划.txt
+│   ├── 三阶段验证方案.md / 实验报告.md
+│   └── HormonicFormer_完整数据汇总.txt ...
+├── src/
+│   ├── v1/hormonic_v6_fix/                 # 主树中可运行的模型（Fashion-MNIST 视觉分类）
+│   │   ├── models/hormonicformer_v3.py
+│   │   ├── field/laplacian_dft.py
+│   │   ├── scripts/train.py
+│   │   └── config.yaml
+│   └── v2/                                 # CIFAR-10 / MLM 阶段脚本
+├── experiments/
+│   ├── v1/训练报告/                         # 早期训练报告
+│   ├── v2/runs/                            # 早期 tensorboard 事件
+│   └── rescue/                             # 2026-12-24 可复现对照实验（README/REPORT/脚本/结果）
+├── archive/
+│   ├── 研究论文数据/                        # 定理验证脚本、历史实验脚本与 JSON（含 TransformerEncoder 版 WikiText 脚本）
+│   ├── 第一代/                              # 早期代码与 HPC/视觉产物
+│   └── 第二代/
+└── theory/                                 # 早期理论草稿与素材（00–09）
 ```
 
-## 🤔 开放性问题（邀请社区探讨）
+（根目录没有旧版 README 写的 `论文草稿/` 与 `第一版/`；对应内容分别在 `docs/` 与 `archive/第一代/`。2026-09-30 已做过一次目录校订。）
 
-### 核心问题：失败是架构问题还是平台问题？
+## 如何运行 / Requirements
 
-**重要提示：作者只在以下平台测试过：**
-- 🖥️ **NVIDIA RTX 5070** (12GB VRAM)
-- 🖥️ **Hygon DCU** (国产AI加速卡)
+依赖见 `requirements.txt`：`torch >= 2.0`、`numpy`、`scipy`（定理数值验证）、`sympy`（符号验证）。
 
-**从未在以下平台测试：**
-- ❌ A100/H100 (数据中心GPU)
-- ❌ TPU (Google)
-- ❌ 多卡分布式训练
-- ❌ 混合精度 (AMP/FP16/BF16)
-- ❌ 不同CUDA版本 (仅用CUDA 12.x)
+**可复现的对照实验（`experiments/rescue/`，字符级，CPU 线程限制 2，单卡即可）**
 
----
+```powershell
+# 数据：experiments/rescue/data/tinyshakespeare.txt 与 wikitext2_train.txt（后者由 HEAD:data/wikitext/wikitext2_train.txt 提取）
+cd experiments/rescue
+python rescue_lm.py --arms attn,cgl,conv_pm --seeds 0 --steps 4000 --eval_every 400 \
+    --data data\wikitext2_train.txt --tag demo
+python test_gla.py     # 分块 GLA 与逐 token 递推等价性 + 因果性检查
+```
+结果写入 `experiments/rescue/runs/results_<tag>.json`。详见 `experiments/rescue/README.md` 与 `REPORT.md`。
 
-#### 🔥 问题 0：平台适配？（最高优先级）
-> 性能差可能是因为平台限制，而非架构问题
-- 5070的显存带宽是否成为瓶颈？
-- DCU的算子支持是否不完善？
-- 混合精度训练能否解锁性能？
-- 大规模集群训练是否会不同？
+**原视觉模型（`src/v1/hormonic_v6_fix/`）**：入口为 `scripts/train.py`，配置 `config.yaml`（`dataset: fashion_mnist`）；需按原布局自行准备数据目录。
 
-**如果你有以下资源，欢迎测试：**
-- A100/H100 (40GB/80GB)
-- 多卡节点 (4x/8x GPU)
-- TPU v4/v5
-- 不同的PyTorch/CUDA版本
+## 社区挑战（2026-12 修订）
 
----
+旧规则“WikiText-103 PPL < 100 请喝咖啡”**已作废**：纯计数插值基线已是 79.57 / 75.42，门槛没有区分度。
 
-#### 问题 1：任务错配
-> CGL动力学适合振荡/连续数据，但语言是离散的。是否应该换任务？
-- 时间序列预测？
-- 物理模拟？
-- 连续控制？
+新规则（面向任何想提交改良/分析的人）：
 
-#### 问题 2：Hebbian学习太慢
-> η=10⁻³跟不上梯度下降。是否应该：
-- 增大学习率？
-- 改成可学习的η？
-- 完全去掉Hebbian，只用CGL？
+1. **分清类型**：明确你的工作是 (a) 修改原 `src/` 架构，还是 (b) 与原架构无关的新混合/记忆模块（社区实验）。两者都欢迎，但不得混称。
+2. **必须报告对照**：同 tokenizer、同数据划分、同算力或同参数预算的强基线（至少包括：调好的 Kneser–Ney / 计数插值 + 局部 cache；同参数预算的 Transformer、因果深度卷积 MLP、门控线性注意力）。
+3. **多种子**：≥2 个独立初始化，报告均值 ± 标准差；固定随机种子与评测脚本。
+4. **等算力**：至少同时报告“固定步数”和“固定墙钟/固定 FLOPs”两种比较；只赢固定步数不算数。
+5. **可复现**：提供代码、运行命令、逐次结果 JSON；不得覆盖/修改他人的实验目录。
+6. **诚实标注边界**：说明哪些结论不成立（如未重训原模型、不同分词、不同规模）。
 
-#### 问题 3：超参数爆炸
-> (α,β,D) × (θ_c, η+, η-) × (da, cb) = 调参噩梦。是否应该：
-- 用进化算法自动搜索？
-- 简化架构，去掉一些组件？
-- 从物理约束推导超参数关系？
+当前开放问题（按优先级）：
 
-#### 问题 4：O(S²)内存
-> G矩阵和attention一样贵。是否应该：
-- 稀疏化G矩阵？
-- 用低秩近似？
-- 完全去掉Hebbian？
+- **在线适应 / 测试时可塑性**：快权记忆、神经调质（DA/CB）、稳态（homeostatic）、STP 在分布漂移、持续学习、长上下文检索上是否有超出静态 LM 的价值？
+- **相位进动作为位置编码**：可学习频率的复相位旋转（RoPE 类）能否改善长度外推？
+- **幅值饱和作为温度/校准**：`(α − |ψ|²)ψ` 的饱和机制能否改善 OOD 校准、防止熵塌缩？
+- **理论**：Theorem 4 的稳态收敛步数/误差界；有限步 CGL 与 softmax 注意力的定量偏差。
+- **平台限制**：已降级为次要问题（RTX 5070 12GB 解释不了 Adding 50% 随机和 CIFAR 35%；欢迎有 A100/H100/TPU 的人复核，但不再是最高优先级）。
 
-#### 问题 5：实现开销
-> 理论1.5×快，实际3×慢。是否应该：
-- 用CUDA重写核心算子？
-- 简化数值积分（目前是RK4）？
-- 使用TorchScript/ONNX优化？
+## 社区实验与 PR 政策
 
-### 如何参与讨论
+- `experiments/<作者或主题>/` 为隔离的社区实验区，不改动原 `src/`。
+- PR #1（`experiments/order_field/`）按社区实验接受；评审回复见 `docs/pr1_review_response.md`。
+- 提交前请先对照上面的新规则检查；不满足对照要求的提交会先要补实验。
 
-1. **开 Issue**：提出你的改良方案
-2. **发 PR**：实现并测试你的想法  
-3. **写分析**：哪怕只是理论分析也欢迎
-4. **做实验**：在特定任务上测试（作者只试了LM和分类）
-
-**奖励**：如果你的改良让WikiText-103 PPL降到100以下，作者请你喝咖啡 ☕
-
----
-
-## 🚀 如何让更多人看到这个项目
-
-### 分享渠道
-
-1. **Reddit**
-   - r/MachineLearning: [分享失败的研究经验]
-   - r/LocalLLaMA: [另类架构探索]
-   - r/CompSci: [从物理第一原理设计神经网络]
-
-2. **Twitter/X**
-   - 标签: #NeuralArchitecture #FailedExperiments #FieldTheory #DeepLearning
-   - 示例推文: "6个定理全部验证，但模型PPL 805 vs GPT-2的18。这就是HormonicFormer——一个从CGL场方程推导出的失败神经网络。"
-
-3. **Hacker News**
-   - 标题: "Show HN: A neural architecture derived from physics that failed spectacularly"
-   - 重点: 透明的失败分析比成功的 PR 更稀缺
-
-4. **中文社区**
-   - 知乎: 如何优雅地失败——一个物理启发的神经网络项目复盘
-   - 小红书: 科研失败案例分享
-   - V2EX: 独立研究项目分享
-
-5. **学术社区**
-   - Papers With Code: 添加为"失败案例"
-   - GitHub Awesome Lists: 提议添加到 awesome-failure 或类似列表
-
-### 引用格式
+## 引用
 
 ```bibtex
 @misc{hormonicformer2026,
   title={HormonicFormer: A Field-Theoretic Framework for Neural Sequence Modeling (Abandoned)},
-  author={[Author]},
+  author={sdk123132},
   year={2026},
-  note={Unpublished. Theoretical results valid; empirical performance insufficient for publication.},
+  note={Unpublished. Theoretical results are archived; empirical claims are not reproducible from the main tree. See experiments/rescue/REPORT.md for matched-control results.},
   howpublished={\url{https://github.com/sdk123132/HormonicFormer}}
 }
 ```
 
-### 相关讨论
-
-- **失败的价值**: [The Importance of Negative Results in Science](https://www.nature.com/articles/s41562-019-0569-3)
-- **物理启发AI**: [Physics-informed neural networks](https://en.wikipedia.org/wiki/Physics-informed_neural_networks)
-- **CGL方程**: [Complex Ginzburg-Landau equation](https://en.wikipedia.org/wiki/Complex_Ginzburg%E2%80%93Landau_equation)
-
 ## License
 
-MIT — Use freely, but manage your expectations.
+MIT — see [LICENSE](LICENSE). Use freely, but manage your expectations.
 
 ---
 
 *"Not all who wander are lost, but this one definitely got lost." — The Author, after seeing PPL 805*
+
+## 修订记录
+
+- **2026-12-24**：重写 README（真实状态、可复现性边界、社区实验结论、新挑战规则）；新增 `LICENSE`、`requirements.txt`、`experiments/rescue/`、`docs/pr1_review_response.md`。
+- **2026-09-30**：目录校订——旧版 `Project Structure` 与实际磁盘不符；实际文档在 `docs/`，代码在 `src/v1/hormonic_v6_fix/` 与 `src/v2/`，第一代产物在 `archive/第一代/`，根目录没有 `论文草稿/` 与 `第一版/`。

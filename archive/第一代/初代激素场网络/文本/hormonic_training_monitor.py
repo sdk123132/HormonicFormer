@@ -11,7 +11,7 @@ from datetime import datetime
 from pathlib import Path
 
 # 配置
-LOG_FILE = r"C:\Users\MR\Desktop\Kimi_Agent_模型评估\hormonic_v3\logs\local_train_20260525_1400.log"
+LOG_FILE = r"C:\Users\MR\Desktop\hormonic_v3\logs\local_train_20260525_1400.log"
 OUTPUT_DIR = r"C:\Users\MR\Desktop\训练报告"
 CHECK_INTERVAL = 60  # 每60秒检查一次
 
